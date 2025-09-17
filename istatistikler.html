@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İstatistikler</title>
+    <link rel="icon" type="image/png" href="images/trendyol_super_lig_logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #000;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+        .top-bar {
+            background-color: #A6A9AA;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo-text {
+            color: rgb(0, 0, 0);
+            font-size: 24px;
+            font-weight: 900;
+            font-family: 'Poppins', sans-serif;
+        }
+        .logo-image {
+            height: 40px;
+            width: auto;
+            display: auto;
+        }
+        .nav-button {
+            display: inline-block;
+            margin: 0 10px;
+            padding: 10px 20px;
+            background-color: rgb(0, 0, 0);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 400;
+            font-family: 'Poppins', sans-serif;
+        }
+        .nav-button:hover:not(.active) {
+            background-color: #D7B85B;
+        }
+        .nav-button.active {
+            background-color: #D7B85B;
+        }
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 90vh;
+            background: #000;
+        }
+        .istatistik-tablo {
+            display: flex;
+            flex-direction: column;
+            border: 4px solid #191F34;
+            border-radius: 16px;
+            background: #101426;
+            padding: 32px 24px;
+            min-width: 700px;
+            max-width: 900px;
+            box-shadow: 0 0 24px #191F3488;
+        }
+        .istatistik-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        .istatistik-header span {
+            flex: 1;
+            text-align: center;
+            font-size: 22px;
+            font-weight: 900;
+            color: #D7B85B;
+            letter-spacing: 1px;
+        }
+        .istatistik-row {
+            display: flex;
+            align-items: center;
+            border-bottom: 2px solid #191F34;
+            padding: 8px 0;
+        }
+        .istatistik-row:last-child {
+            border-bottom: none;
+        }
+        .istatistik-label {
+            flex: 1;
+            text-align: center;
+            font-size: 20px;
+            color: #fff;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        .istatistik-input {
+            width: 160px;
+            height: 48px;
+            border: none;
+            border-radius: 0;
+            background: transparent;
+            color: #fff;
+            font-size: 32px;
+            text-align: center;
+            margin: 0 32px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            letter-spacing: 1px;
+            box-shadow: none;
+            outline: none;
+            transition: color 0.2s;
+            pointer-events: none;
+        }
+        .istatistik-input:focus {
+            color: #D7B85B;
+        }
+        @media (max-width: 900px) {
+            .istatistik-tablo {
+                min-width: 0;
+                width: 98vw;
+                padding: 10px 2vw;
+            }
+        }
+        @media (max-width: 700px) {
+            .logo-section {
+                flex-direction: column;
+                align-items: flex-end;
+                gap: 2px;
+            }
+            .logo-text {
+                font-size: 16px;
+            }
+            .logo-image {
+                height: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <a href="ana-sayfa.html" class="nav-button">Ana Sayfa</a>
+        <div id="istanbul-tarih" style="color: #191F34; font-size: 28px; font-weight: 600; margin-left: 16px; min-width: 180px;"></div>
+        <div class="nav-center">
+            <a href="canli-yayin.html" class="nav-button">Canlı Yayın</a>
+            <a href="istatistikler.html" class="nav-button active">İstatistikler</a>
+            <a href="kontrol-paneli.html" class="nav-button">Kontrol Paneli</a>
+        </div>
+        <div id="istanbul-saat" style="color: #191F34; font-size: 28px; font-weight: 700; margin-right: 16px; min-width: 80px; text-align: right;"></div>
+        <div class="logo-section">
+            <a href="ayarlar.html" class="nav-button">Ayarlar</a>
+            <div class="logo-text">Futbol Yayın Kiti</div>
+            <img src="images/trendyol_super_lig_logo.png" alt="Trendyol Süper Lig" class="logo-image">
+        </div>
+    </div>
+    <div class="main-content">
+        <form class="istatistik-tablo" id="istatistikForm">
+            <div class="istatistik-header" style="position: relative;">
+                <span id="ev-sahibi-header" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 120px; position: relative;">
+                    <img id="ev-sahibi-logo" src="" alt="Ev Sahibi Logo" style="height: 88px; width: auto; margin-bottom: 6px; display: none;">
+                    <span id="ev-sahibi-adi" style="color: #D7B85B; font-size: 22px; font-weight: 700; letter-spacing: 1px;"></span>
+                    <input id="ev-skor" type="text" maxlength="2" style="position: absolute; right: -48px; top: 50%; transform: translateY(-50%); font-size: 70px; color: #fff; font-weight: 900; min-width: 48px; text-align: center; text-shadow: 0 0 8px #191F34; background: transparent; border: none; outline: none; width: 56px;" autocomplete="off" readonly>
+                </span>
+                <span style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                    <span class="mac-sonu-baslik" style="color: #D7B85B; font-size: 32px; font-weight: 900; letter-spacing: 1px; margin-bottom: 8px; text-transform: uppercase; text-align: center;">İLK YARI</span>
+                    <img src="images/trendyol_super_lig_logo.png" alt="Trendyol Süper Lig" style="height: 100px; width: auto; margin-bottom: 4px; filter: brightness(0) invert(1);">
+                </span>
+                <span id="deplasman-header" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 120px; position: relative;">
+                    <input id="dep-skor" type="text" maxlength="2" style="position: absolute; left: -48px; top: 50%; transform: translateY(-50%); font-size: 70px; color: #fff; font-weight: 900; min-width: 48px; text-align: center; text-shadow: 0 0 8px #191F34; background: transparent; border: none; outline: none; width: 56px;" autocomplete="off" readonly>
+                    <img id="deplasman-logo" src="" alt="Deplasman Logo" style="height: 88px; width: auto; margin-bottom: 6px; display: none;">
+                    <span id="deplasman-adi" style="color: #D7B85B; font-size: 22px; font-weight: 700; letter-spacing: 1px;"></span>
+                </span>
+            </div>
+            <div class="istatistik-row">
+                <input type="text" class="istatistik-input" name="ev_topla" autocomplete="off" readonly>
+                <div class="istatistik-label">TOPLA OYNAMA (%)</div>
+                <input type="text" class="istatistik-input" name="dep_topla" autocomplete="off" readonly>
+            </div>
+            <div class="istatistik-row">
+                <input type="text" class="istatistik-input" name="ev_pas" autocomplete="off" readonly>
+                <div class="istatistik-label">PAS</div>
+                <input type="text" class="istatistik-input" name="dep_pas" autocomplete="off" readonly>
+            </div>
+            <div class="istatistik-row">
+                <input type="text" class="istatistik-input" name="ev_sut" autocomplete="off" readonly>
+                <div class="istatistik-label">ŞUT</div>
+                <input type="text" class="istatistik-input" name="dep_sut" autocomplete="off" readonly>
+            </div>
+            <div class="istatistik-row">
+                <input type="text" class="istatistik-input" name="ev_korner" autocomplete="off" readonly>
+                <div class="istatistik-label">KORNER</div>
+                <input type="text" class="istatistik-input" name="dep_korner" autocomplete="off" readonly>
+            </div>
+            <div class="istatistik-row">
+                <input type="text" class="istatistik-input" name="ev_faul" autocomplete="off" readonly>
+                <div class="istatistik-label">FAUL</div>
+                <input type="text" class="istatistik-input" name="dep_faul" autocomplete="off" readonly>
+            </div>
+            <div class="istatistik-row">
+                <input type="text" class="istatistik-input" name="ev_ofsayt" autocomplete="off" readonly>
+                <div class="istatistik-label">OFSAYT</div>
+                <input type="text" class="istatistik-input" name="dep_ofsayt" autocomplete="off" readonly>
+            </div>
+            <div class="istatistik-row">
+                <input type="text" class="istatistik-input" name="ev_sari" autocomplete="off" readonly>
+                <div class="istatistik-label">SARI KART</div>
+                <input type="text" class="istatistik-input" name="dep_sari" autocomplete="off" readonly>
+            </div>
+            <div class="istatistik-row">
+                <input type="text" class="istatistik-input" name="ev_kirmizi" autocomplete="off" readonly>
+                <div class="istatistik-label">KIRMIZI KART</div>
+                <input type="text" class="istatistik-input" name="dep_kirmizi" autocomplete="off" readonly>
+            </div>
+            <div class="istatistik-row">
+                <input type="text" class="istatistik-input" name="ev_penalti" autocomplete="off" readonly>
+                <div class="istatistik-label">PENALTI</div>
+                <input type="text" class="istatistik-input" name="dep_penalti" autocomplete="off" readonly>
+            </div>
+        </form>
+    </div>
+    <script>
+    // İstatistik verilerini kaydet
+    function saveStatsToLocalStorage() {
+        const form = document.getElementById('istatistikForm');
+        const inputs = form.querySelectorAll('.istatistik-input');
+        const stats = {};
+        inputs.forEach(input => {
+            stats[input.name] = input.value;
+        });
+        localStorage.setItem('istatistikler', JSON.stringify(stats));
+    }
+
+    // İstatistik verilerini yükle
+    function loadStatsFromLocalStorage() {
+        const stats = JSON.parse(localStorage.getItem('istatistikler') || '{}');
+        const form = document.getElementById('istatistikForm');
+        const inputs = form.querySelectorAll('.istatistik-input');
+        inputs.forEach(input => {
+            if (stats[input.name] !== undefined) {
+                input.value = stats[input.name];
+            }
+        });
+    }
+
+    // Ev sahibi takım bilgilerini yükle
+    function loadEvSahibiTakim() {
+        const data = JSON.parse(localStorage.getItem('teamSettings') || '{}');
+        if (data.homeTeam) {
+            const logo = data.homeTeam.logo;
+            const name = data.homeTeam.name || '';
+            const logoImg = document.getElementById('ev-sahibi-logo');
+            const nameSpan = document.getElementById('ev-sahibi-adi');
+            if (logo) {
+                logoImg.src = logo;
+                logoImg.style.display = 'block';
+            } else {
+                logoImg.style.display = 'none';
+            }
+            nameSpan.textContent = name.toUpperCase();
+        }
+    }
+
+    // Deplasman takım bilgilerini yükle
+    function loadDeplasmanTakim() {
+        const data = JSON.parse(localStorage.getItem('teamSettings') || '{}');
+        if (data.awayTeam) {
+            const logo = data.awayTeam.logo;
+            const name = data.awayTeam.name || '';
+            const logoImg = document.getElementById('deplasman-logo');
+            const nameSpan = document.getElementById('deplasman-adi');
+            if (logo) {
+                logoImg.src = logo;
+                logoImg.style.display = 'block';
+            } else {
+                logoImg.style.display = 'none';
+            }
+            nameSpan.textContent = name.toUpperCase();
+        }
+    }
+
+    // Skorları güncelle ve kaydet
+    function updateSkorlar() {
+        const evSkorInput = document.getElementById('ev-skor');
+        const depSkorInput = document.getElementById('dep-skor');
+        let stats = JSON.parse(localStorage.getItem('istatistikler') || '{}');
+        // Eğer localStorage'da skorlar yoksa 0 olarak başlat
+        if (!('ev_skor' in stats)) stats.ev_skor = '0';
+        if (!('dep_skor' in stats)) stats.dep_skor = '0';
+        evSkorInput.value = stats.ev_skor;
+        depSkorInput.value = stats.dep_skor;
+    }
+
+    // Skor inputlarını dinle ve kaydet
+    function setupSkorInputs() {
+        const evSkorInput = document.getElementById('ev-skor');
+        const depSkorInput = document.getElementById('dep-skor');
+        function saveSkor() {
+            let stats = JSON.parse(localStorage.getItem('istatistikler') || '{}');
+            stats.ev_skor = evSkorInput.value;
+            stats.dep_skor = depSkorInput.value;
+            localStorage.setItem('istatistikler', JSON.stringify(stats));
+        }
+        evSkorInput.addEventListener('input', saveSkor);
+        depSkorInput.addEventListener('input', saveSkor);
+    }
+
+    function updateIstanbulDateTime() {
+        const now = new Date();
+        const istanbul = new Date(now.toLocaleString('en-US', { timeZone: 'Europe/Istanbul' }));
+        const gunler = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+        const aylar = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+        const gun = gunler[istanbul.getDay()];
+        const tarih = istanbul.getDate() + ' ' + aylar[istanbul.getMonth()] + ' ' + istanbul.getFullYear();
+        document.getElementById('istanbul-tarih').textContent = tarih + ', ' + gun;
+        const saat = istanbul.getHours().toString().padStart(2, '0') + ':' + istanbul.getMinutes().toString().padStart(2, '0') + ':' + istanbul.getSeconds().toString().padStart(2, '0');
+        document.getElementById('istanbul-saat').textContent = saat;
+    }
+    setInterval(updateIstanbulDateTime, 1000);
+    updateIstanbulDateTime();
+
+    // Sadece panelStats ile eşleşen verileri doldur
+    function loadStatsFromPanelStats() {
+        const panelStats = JSON.parse(localStorage.getItem('panelStats') || '{}');
+        // Gol inputlarını doldur
+        if (panelStats.ev_gol !== undefined) document.getElementById('ev-skor').value = panelStats.ev_gol;
+        if (panelStats.dep_gol !== undefined) document.getElementById('dep-skor').value = panelStats.dep_gol;
+        // Diğer istatistik inputlarını doldur
+        const form = document.getElementById('istatistikForm');
+        const inputs = form.querySelectorAll('.istatistik-input');
+        inputs.forEach(input => {
+            if (panelStats[input.name] !== undefined) {
+                input.value = panelStats[input.name];
+            }
+        });
+    }
+
+    window.addEventListener('DOMContentLoaded', function() {
+        loadStatsFromPanelStats();
+        loadEvSahibiTakim();
+        loadDeplasmanTakim();
+        updateIstanbulDateTime();
+    });
+
+    // Otomatik güncelleme için storage eventini dinle
+    window.addEventListener('storage', function(e) {
+        if (e.key === 'panelStats') {
+            loadStatsFromPanelStats();
+        }
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ana Sayfa</title>
+    <link rel="icon" type="image/png" href="images/trendyol_super_lig_logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: black;
+            color: white;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+        }
+        .top-bar {
+            background-color: #A6A9AA;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+        .logo-text {
+            color: rgb(0, 0, 0);
+            font-size: 24px;
+            font-weight: 900;
+            font-family: 'Poppins', sans-serif;
+        }
+        .nav-button {
+            display: inline-block;
+            margin: 0 10px;
+            padding: 10px 20px;
+            background-color: rgb(0, 0, 0);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 400;
+            font-family: 'Poppins', sans-serif;
+        }
+        .nav-button:hover {
+            background-color: #D7B85B;
+        }
+        .nav-button.active {
+            background-color: #D7B85B;
+        }
+        .main-content {
+            display: flex;
+            padding: 20px;
+            font-family: 'Poppins', sans-serif;
+            gap: 20px;
+        }
+        .left-section {
+            flex: 1;
+            text-align: center;
+        }
+        .right-section {
+            width: 400px;
+            background-color: #1a1a1a;
+            border-radius: 10px;
+            padding: 20px;
+        }
+        .main-content h1 {
+            font-weight: 900;
+        }
+        .nav-center {
+            display: flex;
+            align-items: center;
+        }
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo-image {
+            height: 40px;
+            width: auto;
+        }
+        .puan-durumu-header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #D7B85B;
+        }
+        .puan-durumu-header h2 {
+            color: #D7B85B;
+            font-weight: 900;
+            margin: 0 0 5px 0;
+            font-size: 18px;
+        }
+        .puan-durumu-header p {
+            color: #A6A9AA;
+            margin: 0;
+            font-size: 12px;
+        }
+        .puan-tablosu {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+        .puan-tablosu th {
+            background-color: #D7B85B;
+            color: black;
+            padding: 8px 4px;
+            text-align: center;
+            font-weight: 900;
+            font-size: 11px;
+        }
+        .puan-tablosu td {
+            padding: 6px 4px;
+            text-align: center;
+            border-bottom: 1px solid #333;
+        }
+        .puan-tablosu tr:hover {
+            background-color: #2a2a2a;
+        }
+        .takim-adi {
+            text-align: left;
+            font-weight: 600;
+            color: #D7B85B;
+        }
+        .sira {
+            font-weight: 900;
+            color: #A6A9AA;
+        }
+        .puan {
+            font-weight: 900;
+            color: #D7B85B;
+        }
+        .loading {
+            text-align: center;
+            color: #A6A9AA;
+            font-style: italic;
+        }
+        .center-section {
+            width: 100%;
+            max-width: 700px;
+            background-color: #1a1a1a;
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 40px auto 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <a href="ana-sayfa.html" class="nav-button active">Ana Sayfa</a>
+        <div id="istanbul-tarih" style="color: #000000; font-size: 28px; font-weight: 600; margin-left: 16px; min-width: 180px;"></div>
+        <div class="nav-center">
+            <a href="canli-yayin.html" class="nav-button">Canlı Yayın</a>
+            <a href="istatistikler.html" class="nav-button">İstatistikler</a>
+            <a href="kontrol-paneli.html" class="nav-button">Kontrol Paneli</a>
+        </div>
+        <div id="istanbul-saat" style="color: #000000; font-size: 28px; font-weight: 700; margin-right: 16px; min-width: 80px; text-align: right;"></div>
+        <div class="logo-section">
+            <a href="ayarlar.html" class="nav-button">Ayarlar</a>
+            <div class="logo-text">Futbol Yayın Kiti</div>
+            <img src="images/trendyol_super_lig_logo.png" alt="Trendyol Süper Lig" class="logo-image">
+        </div>
+    </div>
+    <div class="main-content">
+        <div class="left-section" style="display: block; align-items: flex-start;">
+            <div class="haftanin-maclari-box" style="background-color: #1a1a1a; border-radius: 10px; padding: 16px; min-width: 370px; max-width: 420px; margin: 0; display: flex; flex-direction: column; align-items: flex-start;">
+                <div class="haftanin-maclari-header" style="margin-bottom: 16px; padding-bottom: 8px; border-bottom: 2px solid #D7B85B; text-align: left; width: 100%;">
+                    <h2 style="color: #D7B85B; font-weight: 900; margin: 0 0 5px 0; font-size: 18px;">HAFTANIN MAÇLARI</h2>
+                </div>
+                <table style="width:100%; border-collapse: collapse; font-size: 13px; text-align: center;">
+                    <thead>
+                        <tr style="color:#A6A9AA; font-size:12px;">
+                            <th style="text-align:center; padding:4px 2px;">Tarih</th>
+                            <th style="text-align:center; padding:4px 2px;">Saat</th>
+                            <th style="text-align:center; padding:4px 2px;">Ev Sahibi</th>
+                            <th style="text-align:center; padding:4px 2px;">Skor</th>
+                            <th style="text-align:center; padding:4px 2px;">Konuk</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Cum 8.08.2025</td>
+                            <td>21:30</td>
+                            <td style="display:flex; align-items:center; gap:4px; justify-content:center;"><img src="images/takim_logolari/gaziantep.png" alt="Gaziantep FK" style="height:20px;"> <span style="color:#D7B85B; font-weight:600;">Gaziantep FK</span></td>
+                            <td style="text-align:center; font-weight:700; color:#D7B85B;">-:-</td>
+                            <td style="display:flex; align-items:center; gap:4px; justify-content:center;"><img src="images/takim_logolari/galatasaray.png" alt="Galatasaray" style="height:20px;"> <span style="color:#D7B85B; font-weight:600;">Galatasaray</span></td>
+                        </tr>
+                        <tr>
+                            <td>Cmt 9.08.2025</td>
+                            <td>19:00</td>
+                            <td style="display:flex; align-items:center; gap:4px; justify-content:center;"><img src="images/takim_logolari/samsunspor.png" alt="Samsunspor" style="height:20px;"> <span style="color:#D7B85B; font-weight:600;">Samsunspor</span></td>
+                            <td style="text-align:center; font-weight:700; color:#D7B85B;">-:-</td>
+                            <td style="display:flex; align-items:center; gap:4px; justify-content:center;"><img src="images/takim_logolari/genclerbirligi.png" alt="Gençlerbirliği" style="height:20px;"> <span style="color:#D7B85B; font-weight:600;">Gençlerbirliği</span></td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td>21:30</td>
+                            <td style="display:flex; align-items:center; gap:4px; justify-content:center;"><img src="images/takim_logolari/antalyaspor.png" alt="Antalyaspor" style="height:20px;"> <span style="color:#D7B85B; font-weight:600;">Antalyaspor</span></td>
+                            <td style="text-align:center; font-weight:700; color:#D7B85B;">-:-</td>
+                            <td style="display:flex; align-items:center; gap:4px; justify-content:center;"><img src="images/takim_logolari/kasimpasa.png" alt="Kasımpaşa" style="height:20px;"> <span style="color:#D7B85B; font-weight:600;">Kasımpaşa</span></td>
+                        </tr>
+                        <tr>
+                            <td>Paz 10.08.2025</td>
+                            <td>19:00</td>
+                            <td style="display:flex; align-items:center; gap:4px; justify-content:center;"><img src="images/takim_logolari/fenerbahce.png" alt="Fenerbahçe" style="height:20px;"> <span style="color:#D7B85B; font-weight:600;">Fenerbahçe</span></td>
+                            <td style="text-align:center; font-weight:700; color:#D7B85B;">-:-</td>
+                            <td style="display:flex; align-items:center; gap:4px; justify-content:center;"><img src="images/takim_logolari/alanyaspor.png" alt="Alanyaspor" style="height:20px;"> <span style="color:#D7B85B; font-weight:600;">Alanyaspor</span></td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td>19:00</td>
+                            <td style="display:flex; align-items:center; gap:4px; justify-content:center;"><img src="images/takim_logolari/eyupspor.png" alt="Eyüpspor" style="height:20px;"> <span style="color:#D7B85B; font-weight:600;">Eyüpspor</span></td>
+                            <td style="text-align:center; font-weight:700; color:#D7B85B;">-:-</td>
+                            <td style="display:flex; align-items:center; gap:4px; justify-content:center;"><img src="images/takim_logolari/konyaspor.png" alt="Konyaspor" style="height:20px;"> <span style="color:#D7B85B; font-weight:600;">Konyaspor</span></td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td>21:30</td>
+                            <td style="display:flex; align-items:center; gap:4px; justify-content:center;"><img src="images/takim_logolari/rizespor.png" alt="Ç. Rizespor" style="height:20px;"> <span style="color:#D7B85B; font-weight:600;">Ç. Rizespor</span></td>
+                            <td style="text-align:center; font-weight:700; color:#D7B85B;">-:-</td>
+                            <td style="display:flex; align-items:center; gap:4px; justify-content:center;"><img src="images/takim_logolari/goztepe.png" alt="Göztepe" style="height:20px;"> <span style="color:#D7B85B; font-weight:600;">Göztepe</span></td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td>21:30</td>
+                            <td style="display:flex; align-items:center; gap:4px; justify-content:center;"><img src="images/takim_logolari/karagumruk.png" alt="Karagümrük" style="height:20px;"> <span style="color:#D7B85B; font-weight:600;">Karagümrük</span></td>
+                            <td style="text-align:center; font-weight:700; color:#D7B85B;">-:-</td>
+                            <td style="display:flex; align-items:center; gap:4px; justify-content:center;"><img src="images/takim_logolari/basaksehir.png" alt="Başakşehir" style="height:20px;"> <span style="color:#D7B85B; font-weight:600;">Başakşehir</span></td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td>21:30</td>
+                            <td style="display:flex; align-items:center; gap:4px; justify-content:center;"><img src="images/takim_logolari/kayserispor.png" alt="Kayserispor" style="height:20px;"> <span style="color:#D7B85B; font-weight:600;">Kayserispor</span></td>
+                            <td style="text-align:center; font-weight:700; color:#D7B85B;">-:-</td>
+                            <td style="display:flex; align-items:center; gap:4px; justify-content:center;"><img src="images/takim_logolari/besiktas.png" alt="Beşiktaş" style="height:20px;"> <span style="color:#D7B85B; font-weight:600;">Beşiktaş</span></td>
+                        </tr>
+                        <tr>
+                            <td>Pzt 11.08.2025</td>
+                            <td>21:30</td>
+                            <td style="display:flex; align-items:center; gap:4px; justify-content:center;"><img src="images/takim_logolari/trabzonspor.png" alt="Trabzonspor" style="height:20px;"> <span style="color:#D7B85B; font-weight:600;">Trabzonspor</span></td>
+                            <td style="text-align:center; font-weight:700; color:#D7B85B;">-:-</td>
+                            <td style="display:flex; align-items:center; gap:4px; justify-content:center;"><img src="images/takim_logolari/kocaelispor.png" alt="Kocaelispor" style="height:20px;"> <span style="color:#D7B85B; font-weight:600;">Kocaelispor</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="center-section">
+            <div class="transferler-header" style="margin-bottom: 16px; padding-bottom: 8px; border-bottom: 2px solid #D7B85B; text-align: center; width: 100%;">
+                <h2 style="color: #D7B85B; font-weight: 900; margin: 0 0 5px 0; font-size: 18px;">Trendyol Süper Lig Son Transferler</h2>
+            </div>
+            <table style="width:100%; border-collapse: collapse; font-size: 13px; text-align: center;">
+                <thead>
+                    <tr style="color:#A6A9AA; font-size:12px;">
+                        <th style="padding:4px 2px;">Oyuncu</th>
+                        <th style="padding:4px 2px;">Yaş</th>
+                        <th style="padding:4px 2px;">Uyruk</th>
+                        <th style="padding:4px 2px;">Önceki kulüp</th>
+                        <th style="padding:4px 2px;">Kulüp</th>
+                        <th style="padding:4px 2px;">Bonservis</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="font-weight:600; color:#D7B85B;">Archie Brown<br><span style='font-size:11px; color:#A6A9AA;'>Sol Bek</span></td>
+                        <td>23</td>
+                        <td><img src="https://flagcdn.com/16x12/gb.png" alt="İngiltere"> <img src="https://flagcdn.com/16x12/jm.png" alt="Jamaika"></td>
+                        <td><span style='color:#A6A9AA;'>Gent</span><br><span style='font-size:11px; color:#A6A9AA;'>Jupiler Pro League</span></td>
+                        <td><span style='color:#D7B85B;'>Fenerbahçe</span><br><span style='font-size:11px; color:#A6A9AA;'>Süper Lig</span></td>
+                        <td>?</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight:600; color:#D7B85B;">Felipe Augusto<br><span style='font-size:11px; color:#A6A9AA;'>Santrafor</span></td>
+                        <td>21</td>
+                        <td><img src="https://flagcdn.com/16x12/br.png" alt="Brezilya"></td>
+                        <td><span style='color:#A6A9AA;'>Cercle</span><br><span style='font-size:11px; color:#A6A9AA;'>Jupiler Pro League</span></td>
+                        <td><span style='color:#D7B85B;'>Trabzonspor</span><br><span style='font-size:11px; color:#A6A9AA;'>Süper Lig</span></td>
+                        <td>5.00 mil. €</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight:600; color:#D7B85B;">Taha Tepe<br><span style='font-size:11px; color:#A6A9AA;'>Kaleci</span></td>
+                        <td>24</td>
+                        <td><img src="https://flagcdn.com/16x12/tr.png" alt="Türkiye"></td>
+                        <td><span style='color:#A6A9AA;'>Trabzonspor</span><br><span style='font-size:11px; color:#A6A9AA;'>Süper Lig</span></td>
+                        <td><span style='color:#D7B85B;'>Kulüpsüz</span></td>
+                        <td>?</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight:600; color:#D7B85B;">Anthony Musaba<br><span style='font-size:11px; color:#A6A9AA;'>Sağ Kanat</span></td>
+                        <td>24</td>
+                        <td><img src="https://flagcdn.com/16x12/nl.png" alt="Hollanda"></td>
+                        <td><span style='color:#A6A9AA;'>Sheff Wed</span><br><span style='font-size:11px; color:#A6A9AA;'>Championship</span></td>
+                        <td><span style='color:#D7B85B;'>Samsunspor</span><br><span style='font-size:11px; color:#A6A9AA;'>Süper Lig</span></td>
+                        <td>?</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight:600; color:#D7B85B;">Jure Balkovec<br><span style='font-size:11px; color:#A6A9AA;'>Sol Bek</span></td>
+                        <td>30</td>
+                        <td><img src="https://flagcdn.com/16x12/si.png" alt="Slovenya"></td>
+                        <td><span style='color:#A6A9AA;'>Alanyaspor</span><br><span style='font-size:11px; color:#A6A9AA;'>Süper Lig</span></td>
+                        <td><span style='color:#D7B85B;'>Karagümrük</span><br><span style='font-size:11px; color:#A6A9AA;'>Süper Lig</span></td>
+                        <td>Bedelsiz</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight:600; color:#D7B85B;">Enis Bardhi<br><span style='font-size:11px; color:#A6A9AA;'>On Numara</span></td>
+                        <td>30</td>
+                        <td><img src="https://flagcdn.com/16x12/mk.png" alt="K. Makedonya"></td>
+                        <td><span style='color:#A6A9AA;'>Bodrum FK</span><br><span style='font-size:11px; color:#A6A9AA;'>1.Lig</span></td>
+                        <td><span style='color:#D7B85B;'>Konyaspor</span><br><span style='font-size:11px; color:#A6A9AA;'>Süper Lig</span></td>
+                        <td>Bedelsiz</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight:600; color:#D7B85B;">Orkun Kökçü<br><span style='font-size:11px; color:#A6A9AA;'>Merkez Orta Saha</span></td>
+                        <td>23</td>
+                        <td><img src="https://flagcdn.com/16x12/tr.png" alt="Türkiye"></td>
+                        <td><span style='color:#A6A9AA;'>Benfica</span><br><span style='font-size:11px; color:#A6A9AA;'>Liga Portugal</span></td>
+                        <td><span style='color:#D7B85B;'>Beşiktaş</span><br><span style='font-size:11px; color:#A6A9AA;'>Süper Lig</span></td>
+                        <td>Kiralık</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight:600; color:#D7B85B;">Nikoloz Ugrekhelidze<br><span style='font-size:11px; color:#A6A9AA;'>Stoper</span></td>
+                        <td>21</td>
+                        <td><img src="https://flagcdn.com/16x12/ge.png" alt="Gürcistan"></td>
+                        <td><span style='color:#A6A9AA;'>Dinamo Tbilisi</span><br><span style='font-size:11px; color:#A6A9AA;'>Erovnuli Liga</span></td>
+                        <td><span style='color:#D7B85B;'>Karagümrük</span><br><span style='font-size:11px; color:#A6A9AA;'>Süper Lig</span></td>
+                        <td>Kiralık</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight:600; color:#D7B85B;">Erkan Eyibil<br><span style='font-size:11px; color:#A6A9AA;'>On Numara</span></td>
+                        <td>24</td>
+                        <td><img src="https://flagcdn.com/16x12/tr.png" alt="Türkiye"></td>
+                        <td><span style='color:#A6A9AA;'>Antalyaspor</span><br><span style='font-size:11px; color:#A6A9AA;'>Süper Lig</span></td>
+                        <td><span style='color:#D7B85B;'>Elazığspor</span><br><span style='font-size:11px; color:#A6A9AA;'>2.Lig Beyaz</span></td>
+                        <td>?</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight:600; color:#D7B85B;">Attila Szalai<br><span style='font-size:11px; color:#A6A9AA;'>Stoper</span></td>
+                        <td>27</td>
+                        <td><img src="https://flagcdn.com/16x12/hu.png" alt="Macaristan"></td>
+                        <td><span style='color:#A6A9AA;'>Hoffenheim</span><br><span style='font-size:11px; color:#A6A9AA;'>Bundesliga</span></td>
+                        <td><span style='color:#D7B85B;'>Kasımpaşa</span><br><span style='font-size:11px; color:#A6A9AA;'>Süper Lig</span></td>
+                        <td>Kiralık</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="right-section">
+            <div class="puan-durumu-header">
+                <h2>TRENDYOL SÜPER LİG 2025/26</h2>
+                <p>CANLI PUAN DURUMU</p>
+            </div>
+            <div id="puan-durumu-container">
+                <div class="loading">Puan durumu yükleniyor...</div>
+            </div>
+        </div>
+    </div>
+    <script>
+    function updateIstanbulDateTime() {
+        const now = new Date();
+        const istanbul = new Date(now.toLocaleString('en-US', { timeZone: 'Europe/Istanbul' }));
+        const gunler = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+        const aylar = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+        const gun = gunler[istanbul.getDay()];
+        const tarih = istanbul.getDate() + ' ' + aylar[istanbul.getMonth()] + ' ' + istanbul.getFullYear();
+        document.getElementById('istanbul-tarih').textContent = tarih + ', ' + gun;
+        const saat = istanbul.getHours().toString().padStart(2, '0') + ':' + istanbul.getMinutes().toString().padStart(2, '0') + ':' + istanbul.getSeconds().toString().padStart(2, '0');
+        document.getElementById('istanbul-saat').textContent = saat;
+    }
+
+    function updatePuanDurumu() {
+        // Transfermarkt'tan alınan güncel veriler (2025/26 sezonu başlangıcı)
+        const puanDurumu = [
+            { sira: 1, takim: 'Galatasaray SK', o: 0, b: 0, m: 0, a: 0, y: 0, av: 0, puan: 0 },
+            { sira: 2, takim: 'Fenerbahçe SK', o: 0, b: 0, m: 0, a: 0, y: 0, av: 0, puan: 0 },
+            { sira: 3, takim: 'Samsunspor', o: 0, b: 0, m: 0, a: 0, y: 0, av: 0, puan: 0 },
+            { sira: 4, takim: 'Beşiktaş JK', o: 0, b: 0, m: 0, a: 0, y: 0, av: 0, puan: 0 },
+            { sira: 5, takim: 'İstanbul Başakşehir FK', o: 0, b: 0, m: 0, a: 0, y: 0, av: 0, puan: 0 },
+            { sira: 6, takim: 'Eyüpspor', o: 0, b: 0, m: 0, a: 0, y: 0, av: 0, puan: 0 },
+            { sira: 7, takim: 'Trabzonspor', o: 0, b: 0, m: 0, a: 0, y: 0, av: 0, puan: 0 },
+            { sira: 8, takim: 'Göztepe', o: 0, b: 0, m: 0, a: 0, y: 0, av: 0, puan: 0 },
+            { sira: 9, takim: 'Çaykur Rizespor', o: 0, b: 0, m: 0, a: 0, y: 0, av: 0, puan: 0 },
+            { sira: 10, takim: 'Kasımpaşa', o: 0, b: 0, m: 0, a: 0, y: 0, av: 0, puan: 0 },
+            { sira: 11, takim: 'Konyaspor', o: 0, b: 0, m: 0, a: 0, y: 0, av: 0, puan: 0 },
+            { sira: 12, takim: 'Alanyaspor', o: 0, b: 0, m: 0, a: 0, y: 0, av: 0, puan: 0 },
+            { sira: 13, takim: 'Kayserispor', o: 0, b: 0, m: 0, a: 0, y: 0, av: 0, puan: 0 },
+            { sira: 14, takim: 'Gaziantep FK', o: 0, b: 0, m: 0, a: 0, y: 0, av: 0, puan: 0 },
+            { sira: 15, takim: 'Antalyaspor', o: 0, b: 0, m: 0, a: 0, y: 0, av: 0, puan: 0 },
+            { sira: 16, takim: 'Kocaelispor', o: 0, b: 0, m: 0, a: 0, y: 0, av: 0, puan: 0 },
+            { sira: 17, takim: 'Gençlerbirliği SK', o: 0, b: 0, m: 0, a: 0, y: 0, av: 0, puan: 0 },
+            { sira: 18, takim: 'Fatih Karagümrük', o: 0, b: 0, m: 0, a: 0, y: 0, av: 0, puan: 0 }
+        ];
+
+        let tableHTML = `
+            <table class="puan-tablosu">
+                <thead>
+                    <tr>
+                        <th>S</th>
+                        <th>Takım</th>
+                        <th>O</th>
+                        <th>G</th>
+                        <th>B</th>
+                        <th>M</th>
+                        <th>A</th>
+                        <th>Y</th>
+                        <th>AV</th>
+                        <th>P</th>
+                    </tr>
+                </thead>
+                <tbody>
+        `;
+
+        puanDurumu.forEach(takim => {
+            tableHTML += `
+                <tr>
+                    <td class="sira">${takim.sira}</td>
+                    <td class="takim-adi">${takim.takim}</td>
+                    <td>${takim.o}</td>
+                    <td>${takim.b}</td>
+                    <td>${takim.b}</td>
+                    <td>${takim.m}</td>
+                    <td>${takim.a}</td>
+                    <td>${takim.y}</td>
+                    <td>${takim.av}</td>
+                    <td class="puan">${takim.puan}</td>
+                </tr>
+            `;
+        });
+
+        tableHTML += `
+                </tbody>
+            </table>
+        `;
+
+        document.getElementById('puan-durumu-container').innerHTML = tableHTML;
+        
+        // Son güncelleme zamanını göster
+        const now = new Date();
+        const istanbul = new Date(now.toLocaleString('en-US', { timeZone: 'Europe/Istanbul' }));
+        const saat = istanbul.getHours().toString().padStart(2, '0') + ':' + istanbul.getMinutes().toString().padStart(2, '0');
+        document.getElementById('son-guncelleme').textContent = `Son güncelleme: ${saat}`;
+    }
+
+    // İlk yükleme
+    updateIstanbulDateTime();
+    updatePuanDurumu();
+
+    // Her saniye saat güncelle
+    setInterval(updateIstanbulDateTime, 1000);
+
+    // Her 10 dakikada bir puan durumu güncelle (600000 ms = 10 dakika)
+    setInterval(updatePuanDurumu, 600000);
+    </script>
+</body>
+</html>

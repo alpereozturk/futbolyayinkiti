@@ -1,0 +1,3038 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontrol Paneli</title>
+    <link rel="icon" type="image/png" href="images/trendyol_super_lig_logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: black;
+            color: white;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+        }
+        .top-bar {
+            background-color: #A6A9AA;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+        .logo-text {
+            color: rgb(0, 0, 0);
+            font-size: 24px;
+            font-weight: 900;
+            font-family: 'Poppins', sans-serif;
+        }
+        .nav-button {
+            display: inline-block;
+            margin: 0 10px;
+            padding: 10px 20px;
+            background-color: rgb(0, 0, 0);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 400;
+            font-family: 'Poppins', sans-serif;
+        }
+        .nav-button:hover {
+            background-color: #D7B85B;
+        }
+        .nav-button.active {
+            background-color: #D7B85B;
+        }
+        
+        @keyframes popupFadeIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) scale(1);
+            }
+        }
+        .main-content {
+            text-align: center;
+            padding: 50px;
+            font-family: 'Poppins', sans-serif;
+        }
+        .main-content h1 {
+            font-weight: 900;
+        }
+        .nav-center {
+            display: flex;
+            align-items: center;
+        }
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo-image {
+            height: 40px;
+            width: auto;
+        }
+        .simple-chrono-container {
+            position: absolute;
+            top: 70px;
+            left: 24px; 
+            z-index: 10;
+        }
+        .simple-chronometer {
+            background: #232323;
+            border: 2px solid #444;
+            border-radius: 8px;
+            padding: 12px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+            min-width: 110px;
+        }
+        #simple-chrono-time {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+        .simple-chrono-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            width: 100%;
+        }
+        .simple-chrono-buttons button {
+            background: #444;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            padding: 5px 0;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+            width: 100%;
+        }
+        .simple-chrono-buttons button:hover {
+            background: #D7B85B;
+            color: #232323;
+        }
+        .extra-time-panel {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+            gap: 0;
+        }
+        #add-extra-time, #hide-extra-time {
+            background: #444;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            padding: 5px 10px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        #add-extra-time:hover, #hide-extra-time:hover {
+            background: #D7B85B;
+            color: #232323;
+        }
+        .scoreboard-flex-row {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            height: 44px;
+            margin-top: 18px;
+            margin-left: 24px;
+            gap: 0;
+            position: relative;
+            z-index: 10;
+        }
+        .scoreboard-chrono {
+            background: #f00515;
+            color: #fff;
+            min-width: 54px;
+            min-height: 44px;
+            height: 44px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px 0 0 6px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            padding: 0 8px 0 8px;
+            box-shadow: none;
+            border: none;
+            position: relative;
+        }
+        .scoreboard-chrono-time {
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #fff;
+            margin: 0;
+            text-align: center;
+            line-height: 1.2;
+        }
+        .scoreboard-chrono-extra {
+            font-size: 0.95rem;
+            color: #fff !important;
+            font-weight: 700;
+            background: transparent;
+            border-radius: 6px;
+            padding: 0 6px;
+            min-width: 24px;
+            text-align: center;
+            box-shadow: none;
+            margin: 0;
+            display: none;
+            position: static;
+            left: unset;
+            transform: none;
+            bottom: unset;
+            line-height: 1.1;
+            align-self: center;
+            opacity: 0.85;
+        }
+        .scoreboard-chrono-extra.active {
+            display: block !important;
+            margin-top: 0px;
+        }
+        .scoreboard-bar {
+            background: rgba(20,20,20,0.85);
+            height: 44px;
+            padding: 0 6px;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            border-radius: 0 6px 6px 0;
+            box-shadow: none;
+            border: none;
+        }
+        .scoreboard-bar-content {
+            display: flex;
+            flex-direction: row;
+            align-items: flex-end;
+            width: 100%;
+            position: relative;
+            gap: 0;
+        }
+        .scoreboard-team {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            min-width: 48px;
+            margin: 0 4px;
+        }
+        .team-short {
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 0;
+            text-align: center;
+        }
+        .team-bar {
+            width: 100%;
+            height: 4px;
+            border-radius: 2px;
+            margin-top: 2px;
+        }
+        .team-bar.home {
+            background: #ffe600;
+        }
+        .team-bar.away {
+            background: #4253e4;
+        }
+        .scoreboard-score {
+            color: #fff;
+            font-size: 1.3rem;
+            font-weight: 700;
+            width: 26px;
+            text-align: center;
+            margin: 0 2px;
+        }
+        .scoreboard-dash {
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            width: 12px;
+            text-align: center;
+            margin: 0 2px;
+        }
+        @media (max-width: 700px) {
+            .scoreboard-flex-row {
+                flex-direction: column;
+                margin-left: 0;
+                align-items: stretch;
+            }
+            .scoreboard-chrono, .scoreboard-bar {
+                min-width: unset;
+                width: 100%;
+                border-radius: 6px 6px 0 0;
+            }
+            .scoreboard-bar {
+                border-radius: 0 0 6px 6px;
+            }
+        }
+        .main-panels {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 32px;
+            align-items: flex-start;
+            margin: 32px 24px 0 24px;
+        }
+        .panel {
+            background: transparent;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #0002;
+            padding: 24px;
+            min-width: 260px;
+            min-height: 180px;
+            flex: 1 1 320px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        @media (max-width: 900px) {
+            .main-panels {
+                flex-direction: column;
+                gap: 24px;
+                margin: 18px 4vw 0 4vw;
+            }
+            .panel {
+                min-width: unset;
+                width: 100%;
+            }
+        }
+        .istatistik-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0px;
+            margin-bottom: 4px;
+        }
+        .istatistik-label {
+            width: 110px;
+            text-align: right;
+            font-size: 1rem;
+            color: #D7B85B;
+            font-weight: 600;
+        }
+        .istatistik-input {
+            width: 48px;
+            height: 32px;
+            border: none;
+            background: #191F34;
+            color: #fff;
+            font-size: 1.1rem;
+            text-align: center;
+            border-radius: 6px;
+            margin: 0 2px;
+        }
+        .istatistik-btn {
+            background: #232323;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            width: 28px;
+            height: 28px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+        .istatistik-btn:hover {
+            background: #D7B85B;
+            color: #191F34;
+        }
+        .istatistik-goster-btn {
+            background: #D7B85B;
+            color: #232323;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 18px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-left: 8px;
+        }
+        .istatistik-goster-popup {
+            position: absolute;
+            left: 0;
+            top: 100%;
+            width: 100%;
+            min-width: 0;
+            max-width: none;
+            height: auto;
+            background: #232323;
+            border-radius: 0 0 6px 6px;
+            box-shadow: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 4px;
+            pointer-events: none;
+            z-index: 10;
+            overflow: hidden;
+            margin: 0;
+            max-height: 0;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: max-height 0.4s cubic-bezier(.4,2,.6,1), opacity 0.3s, transform 0.4s cubic-bezier(.4,2,.6,1);
+        }
+        .istatistik-goster-popup.active {
+            pointer-events: auto;
+            max-height: 100px;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .istatistik-goster-popup .popup-logo {
+            height: 24px;
+            width: 24px;
+            object-fit: contain;
+            border-radius: 8px;
+            background: #fff;
+            margin: 0 4px;
+            flex-shrink: 0;
+        }
+        .istatistik-goster-popup .popup-content {
+            flex: 1;
+            text-align: center;
+            color: #fff;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        @media (max-width: 600px) {
+            .istatistik-goster-popup {
+                padding: 0 1vw;
+                font-size: 0.85rem;
+                height: 28px;
+            }
+            .istatistik-goster-popup .popup-logo {
+                height: 16px;
+                width: 16px;
+                margin: 0 1px;
+            }
+            .istatistik-goster-popup .popup-content {
+                font-size: 0.8rem;
+            }
+        }
+        .scoreboard-flex-row { position:relative; }
+        
+        /* Etkileşim popup stilleri */
+        .etkilesim-popup {
+            position: absolute;
+            left: 0;
+            top: 100%;
+            width: 100%;
+            min-width: 0;
+            max-width: none;
+            height: auto;
+            background: #232323;
+            border-radius: 0 0 6px 6px;
+            box-shadow: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 4px;
+            pointer-events: none;
+            z-index: 10;
+            overflow: hidden;
+            margin: 0;
+            max-height: 0;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: max-height 0.4s cubic-bezier(.4,2,.6,1), opacity 0.3s, transform 0.4s cubic-bezier(.4,2,.6,1);
+        }
+        .etkilesim-popup.active {
+            pointer-events: auto;
+            max-height: 100px;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .etkilesim-popup .popup-logo {
+            height: 24px;
+            width: 24px;
+            object-fit: contain;
+            border-radius: 8px;
+            background: #fff;
+            margin: 0 4px;
+            flex-shrink: 0;
+        }
+        .etkilesim-popup .popup-content {
+            flex: 1;
+            text-align: center;
+            color: #fff;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        @media (max-width: 600px) {
+            .etkilesim-popup {
+                padding: 0 1vw;
+                font-size: 0.85rem;
+                height: 28px;
+            }
+            .etkilesim-popup .popup-logo {
+                height: 16px;
+                width: 16px;
+                margin: 0 1px;
+            }
+            .etkilesim-popup .popup-content {
+                font-size: 0.8rem;
+            }
+        }
+        
+        /* Değişiklik popup stilleri */
+        .degisiklik-popup {
+            position: absolute;
+            left: 0;
+            top: 100%;
+            width: 100%;
+            min-width: 0;
+            max-width: none;
+            height: auto;
+            background: #232323;
+            border-radius: 0 0 6px 6px;
+            box-shadow: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 4px;
+            pointer-events: none;
+            z-index: 10;
+            overflow: hidden;
+            margin: 0;
+            max-height: 0;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: max-height 0.4s cubic-bezier(.4,2,.6,1), opacity 0.3s, transform 0.4s cubic-bezier(.4,2,.6,1);
+        }
+        .degisiklik-popup.active {
+            pointer-events: auto;
+            max-height: 100px;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .degisiklik-popup .popup-logo {
+            height: 24px;
+            width: 24px;
+            object-fit: contain;
+            border-radius: 8px;
+            background: #fff;
+            margin: 0 4px;
+            flex-shrink: 0;
+        }
+        .degisiklik-popup .popup-content {
+            flex: 1;
+            text-align: center;
+            color: #fff;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        @media (max-width: 600px) {
+            .degisiklik-popup {
+                padding: 0 1vw;
+                font-size: 0.85rem;
+                height: 28px;
+            }
+            .degisiklik-popup .popup-logo {
+                height: 16px;
+                width: 16px;
+                margin: 0 1px;
+            }
+            .degisiklik-popup .popup-content {
+                font-size: 0.8rem;
+            }
+        }
+        
+        /* Buton hover efektleri */
+        button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.4) !important;
+        }
+        
+        button:active:not(:disabled) {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3) !important;
+        }
+        
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <a href="ana-sayfa.html" class="nav-button">Ana Sayfa</a>
+        <div id="istanbul-tarih" style="color: #000000; font-size: 28px; font-weight: 600; margin-left: 16px; min-width: 180px;"></div>
+        <div class="nav-center">
+            <a href="canli-yayin.html" class="nav-button">Canlı Yayın</a>
+            <a href="istatistikler.html" class="nav-button">İstatistikler</a>
+            <a href="kontrol-paneli.html" class="nav-button active">Kontrol Paneli</a>
+        </div>
+        <div id="istanbul-saat" style="color: #000000; font-size: 28px; font-weight: 700; margin-right: 16px; min-width: 80px; text-align: right;"></div>
+        <div class="logo-section">
+            <a href="ayarlar.html" class="nav-button">Ayarlar</a>
+            <div class="logo-text">Futbol Yayın Kiti</div>
+            <img src="images/trendyol_super_lig_logo.png" alt="Trendyol Süper Lig" class="logo-image">
+        </div>
+    </div>
+    <div class="main-content">
+        <h1></h1>
+    </div>
+    <div class="main-panels">
+        <!-- YENİ: Büyük Skorboard Paneli EN ALTA TAŞINDI -->
+        <div class="buyuk-skorboard-panel-alt" style="width:100vw; max-width:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; margin:0; padding:0; position:relative; background:transparent;">
+            <div class="buyuk-skorboard-yayin" style="display: flex; align-items: center; justify-content: center; width: 100%; max-width: 820px; background: #a80000; border-radius: 22px 22px 0 0; box-shadow: 0 -2px 24px #0007; padding: 0 0 0 0; margin:0; position:relative; min-height: 92px;">
+                <!-- Ev Takım Logo -->
+                <div style="flex:0 0 80px; display:flex; align-items:center; justify-content:center; height:92px;">
+                    <img id="buyuk-ev-logo" src="images/takim_logolari/galatasaray.png" alt="Ev Logo" style="height: 64px; width: 64px; object-fit: contain; border-radius: 12px; background: #fff; box-shadow: 0 2px 8px #0002;">
+                </div>
+                <!-- Ev Takım Adı (Metin) -->
+                <div style="flex:1; display:flex; align-items:center; justify-content:center; flex-direction:column;">
+                    <div id="ev-gol-panel" style="max-width:260px; min-width:80px; color:#fff; font-size:1rem; font-weight:600; margin-bottom:2px; padding:0; overflow-x:visible; overflow-y:visible; white-space:normal; display:flex; flex-direction:column; align-items:center; gap:2px; background:none; border:none;">
+                        <!-- Gol atan oyuncular buraya gelecek (dikey, dakika kırmızı) -->
+                    </div>
+                    <span id="buyuk-ev-adi" style="font-size: 2.1rem; font-weight: 900; color: #fff; letter-spacing:1px; text-shadow: 0 2px 8px #000a; text-align:center;">GALATASARAY</span>
+                </div>
+                <!-- Ev Skor -->
+                <div style="flex:0 0 70px; display:flex; align-items:center; justify-content:center;">
+                    <span id="buyuk-ev-skor" style="font-size: 2.7rem; font-weight: 900; color: #fff; background: #a80000; border-radius: 12px; min-width: 54px; min-height: 54px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px #0005; border: 3px solid #fff; margin:0 6px;">0</span>
+                </div>
+                <!-- Orta Beyaz Trendyol Logo PNG -->
+                <div style="flex:0 0 90px; display:flex; align-items:center; justify-content:center;">
+                    <img id="buyuk-trendyol-logo" src="images/trendyol_super_lig_logo.png" alt="Trendyol Süper Lig" style="height: 60px; width: 60px; object-fit: contain; filter: brightness(0) invert(1);">
+                </div>
+                <!-- Dep Skor -->
+                <div style="flex:0 0 70px; display:flex; align-items:center; justify-content:center;">
+                    <span id="buyuk-dep-skor" style="font-size: 2.7rem; font-weight: 900; color: #fff; background: #a80000; border-radius: 12px; min-width: 54px; min-height: 54px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px #0005; border: 3px solid #fff; margin:0 6px;">0</span>
+                </div>
+                <!-- Dep Takım Adı (Metin) -->
+                <div style="flex:1; display:flex; align-items:center; justify-content:center; flex-direction:column;">
+                    <div id="dep-gol-panel" style="max-width:260px; min-width:80px; color:#fff; font-size:1rem; font-weight:600; margin-bottom:2px; padding:0; overflow-x:visible; overflow-y:visible; white-space:normal; display:flex; flex-direction:column; align-items:center; gap:2px; background:none; border:none;">
+                        <!-- Gol atan oyuncular buraya gelecek (dikey, dakika kırmızı) -->
+                    </div>
+                    <span id="buyuk-dep-adi" style="font-size: 2.1rem; font-weight: 900; color: #fff; letter-spacing:1px; text-shadow: 0 2px 8px #000a; text-align:center;">FENERBAHÇE</span>
+                </div>
+                <!-- Dep Takım Logo -->
+                <div style="flex:0 0 80px; display:flex; align-items:center; justify-content:center; height:92px;">
+                    <img id="buyuk-dep-logo" src="images/takim_logolari/fenerbahce.png" alt="Dep Logo" style="height: 64px; width: 64px; object-fit: contain; border-radius: 12px; background: #fff; box-shadow: 0 2px 8px #0002;">
+                </div>
+            </div>
+            <!-- Kadro Marquee Paneli -->
+            <div id="kadro-marquee-panel" style="display:none; width:100%; max-width:820px; margin:0 auto; overflow:hidden; height:92px; background:#191919; border-radius:0 0 18px 18px; box-shadow:0 2px 16px #0005; position:relative; z-index:20; align-items:center; justify-content:center; transition:height 0.5s cubic-bezier(.4,2,.6,1), opacity 0.5s; opacity:0;">
+                <div id="kadro-marquee-inner" style="white-space:nowrap; display:inline-block; font-size:1.15rem; color:#fff; font-weight:700; line-height:92px; padding:0 24px; animation:none;"></div>
+            </div>
+        </div>
+        <!-- YENİ: Büyük Skorboard Paneli Bitişi -->
+        <div class="panel">
+            <!-- Kronometre ve uzatma paneli başlangıcı -->
+            <div class="simple-chronometer">
+                <span id="simple-chrono-time">00:00</span>
+                <div class="simple-chrono-buttons">
+                    <button id="simple-chrono-start">Maçı Başlat</button>
+                    <button id="simple-chrono-second">İkinci Yarıyı Başlat</button>
+                </div>
+            </div>
+            <div class="extra-time-panel">
+                <input type="number" id="extra-time-input" min="1" max="99" placeholder="" style="width:50px; font-size:1rem; padding:2px 4px; border-radius:4px; border:1px solid #888; margin-right:6px;">
+                <button id="add-extra-time">Uzatma Dakikası Ekle</button>
+                <button id="hide-extra-time" style="margin-left:6px;">Bitir</button>
+            </div>
+            <div id="extra-time-display" style="display:none; margin-top:8px; font-size:1.2rem; color:#ffffff; font-weight:700;"></div>
+            <!-- Kronometre ve uzatma paneli bitişi -->
+        </div>
+        <div class="panel">
+            <!-- Skorboard başlangıcı -->
+            <div class="scoreboard-flex-row" style="position:relative;">
+                <div class="scoreboard-chrono">
+                    <div class="scoreboard-chrono-time" id="scoreboard-chrono-time">00:00</div>
+                    <div class="scoreboard-chrono-extra" id="scoreboard-chrono-extra" style="display:none;">+0</div>
+                </div>
+                <div class="scoreboard-bar-and-popup" style="display:flex; flex-direction:column; align-items:stretch; flex:1;">
+                    <div class="scoreboard-bar">
+                        <div class="scoreboard-bar-content">
+                            <div class="scoreboard-team">
+                                <span class="team-short home" id="sb-home-short">GS</span>
+                                <div class="team-bar home" id="sb-home-bar"></div>
+                            </div>
+                            <span class="scoreboard-score" id="sb-home-score">0</span>
+                            <span class="scoreboard-dash">-</span>
+                            <span class="scoreboard-score" id="sb-away-score">0</span>
+                            <div class="scoreboard-team">
+                                <span class="team-short away" id="sb-away-short">FB</span>
+                                <div class="team-bar away" id="sb-away-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Popup'ları buraya taşıdım -->
+                <div id="istatistik-goster-popup" class="istatistik-goster-popup" style="display:none;"></div>
+                <div id="etkilesim-popup" class="etkilesim-popup" style="display:none;"></div>
+                <div id="degisiklik-popup" class="degisiklik-popup" style="display:none;"></div>
+            </div>
+            <!-- Skorboard bitişi -->
+        </div>
+        <div class="panel" id="istatistik-panel" style="align-items:center; text-align:center; position:relative;">
+            <h2 style="color:#D7B85B; font-size:22px; margin-bottom:18px;">İstatistikler</h2>
+            <div style="display:flex; justify-content:center; gap:48px; margin-bottom:8px; align-items:center;">
+                <img id="panel-ev-logo" src="" alt="Ev Logo" style="height:38px; width:38px; object-fit:contain; border-radius:8px; background:#fff;">
+                <div style="width:110px;"></div>
+                <img id="panel-dep-logo" src="" alt="Dep Logo" style="height:38px; width:38px; object-fit:contain; border-radius:8px; background:#fff;">
+            </div>
+            <form id="panelStatsForm" style="width:100%; max-width:420px; margin:0 auto; display:flex; flex-direction:column; gap:10px; align-items:center;">
+                <div class="istatistik-row">
+                    <div style="flex:1; display:flex; justify-content:center; align-items:center;">
+                        <input type="text" class="istatistik-input" id="panel_ev_gol" readonly style="background:#444; cursor:not-allowed;">
+                    </div>
+                    <div class="istatistik-label" style="flex:1; text-align:center;">GOL</div>
+                    <div style="flex:1; display:flex; justify-content:center; align-items:center;">
+                        <input type="text" class="istatistik-input" id="panel_dep_gol" readonly style="background:#444; cursor:not-allowed;">
+                    </div>
+                </div>
+                <div class="istatistik-row">
+                    <div style="flex:1; display:flex; justify-content:center; align-items:center;">
+                        <div style="display:flex; align-items:center; gap:2px;">
+                            <input type="text" class="istatistik-input" id="panel_ev_topla" style="width:70px;" oninput="updateDepTopla()" onfocus="this.select()" maxlength="4">
+                            <div style="display:flex; flex-direction:column; gap:1px; margin-left:2px;">
+                                <button type="button" id="ev_topla_up" style="width:22px; height:18px; font-size:13px; padding:0; line-height:1; border-radius:3px; background:#333; color:#fff; border:none; cursor:pointer;">▲</button>
+                                <button type="button" id="ev_topla_down" style="width:22px; height:18px; font-size:13px; padding:0; line-height:1; border-radius:3px; background:#333; color:#fff; border:none; cursor:pointer;">▼</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="istatistik-label" style="flex:1; text-align:center;">TOPLA OYNAMA (%)</div>
+                    <div style="flex:1; display:flex; justify-content:center; align-items:center;">
+                        <input type="text" class="istatistik-input" id="panel_dep_topla" readonly style="width:70px; background:#444; cursor:not-allowed;">
+                    </div>
+                    <button type="button" class="istatistik-goster-btn" data-stat="topla" style="background:#D7B85B; color:#232323; border:none; border-radius:6px; padding:8px 18px; font-weight:700; font-size:1rem; cursor:pointer; margin-left:8px;">Göster</button>
+                </div>
+                <div class="istatistik-row">
+                    <div style="flex:1; display:flex; justify-content:center; align-items:center;">
+                        <input type="text" class="istatistik-input" id="panel_ev_pas" style="width:120px;">
+                    </div>
+                    <div class="istatistik-label" style="flex:1; text-align:center;">PAS</div>
+                    <div style="flex:1; display:flex; justify-content:center; align-items:center;">
+                        <input type="text" class="istatistik-input" id="panel_dep_pas" style="width:120px;">
+                    </div>
+                    <button type="button" class="istatistik-goster-btn" data-stat="pas" style="background:#D7B85B; color:#232323; border:none; border-radius:6px; padding:8px 18px; font-weight:700; font-size:1rem; cursor:pointer; margin-left:8px;">Göster</button>
+                </div>
+                <div class="istatistik-row">
+                    <div style="flex:1; display:flex; justify-content:center; align-items:center;">
+                        <input type="text" class="istatistik-input" id="panel_ev_sut" style="width:120px;">
+                    </div>
+                    <div class="istatistik-label" style="flex:1; text-align:center;">ŞUT</div>
+                    <div style="flex:1; display:flex; justify-content:center; align-items:center;">
+                        <input type="text" class="istatistik-input" id="panel_dep_sut" style="width:120px;">
+                    </div>
+                    <button type="button" class="istatistik-goster-btn" data-stat="sut" style="background:#D7B85B; color:#232323; border:none; border-radius:6px; padding:8px 18px; font-weight:700; font-size:1rem; cursor:pointer; margin-left:8px;">Göster</button>
+                </div>
+                <div class="istatistik-row">
+                    <div style="flex:1; display:flex; justify-content:center; align-items:center;">
+                        <input type="text" class="istatistik-input" id="panel_ev_penalti" style="width:120px;">
+                    </div>
+                    <div class="istatistik-label" style="flex:1; text-align:center;">PENALTI</div>
+                    <div style="flex:1; display:flex; justify-content:center; align-items:center;">
+                        <input type="text" class="istatistik-input" id="panel_dep_penalti" style="width:120px;">
+                    </div>
+                    <button type="button" class="istatistik-goster-btn" data-stat="penalti" style="background:#D7B85B; color:#232323; border:none; border-radius:6px; padding:8px 18px; font-weight:700; font-size:1rem; cursor:pointer; margin-left:8px;">Göster</button>
+                </div>
+                <div class="istatistik-row">
+                    <div style="flex:1; display:flex; justify-content:center; align-items:center;">
+                        <button type="button" class="istatistik-btn" onclick="changePanelStat('ev_korner', -1)">-</button>
+                        <input type="text" class="istatistik-input" id="panel_ev_korner" readonly>
+                        <button type="button" class="istatistik-btn" onclick="changePanelStat('ev_korner', 1)">+</button>
+                    </div>
+                    <div class="istatistik-label" style="flex:1; text-align:center;">KORNER</div>
+                    <div style="flex:1; display:flex; justify-content:center; align-items:center;">
+                        <button type="button" class="istatistik-btn" onclick="changePanelStat('dep_korner', -1)">-</button>
+                        <input type="text" class="istatistik-input" id="panel_dep_korner" readonly>
+                        <button type="button" class="istatistik-btn" onclick="changePanelStat('dep_korner', 1)">+</button>
+                    </div>
+                    <button type="button" class="istatistik-goster-btn" data-stat="korner" style="background:#D7B85B; color:#232323; border:none; border-radius:6px; padding:8px 18px; font-weight:700; font-size:1rem; cursor:pointer; margin-left:8px;">Göster</button>
+                </div>
+                <div class="istatistik-row">
+                    <div style="flex:1; display:flex; justify-content:center; align-items:center;">
+                        <button type="button" class="istatistik-btn" onclick="changePanelStat('ev_faul', -1)">-</button>
+                        <input type="text" class="istatistik-input" id="panel_ev_faul" readonly>
+                        <button type="button" class="istatistik-btn" onclick="changePanelStat('ev_faul', 1)">+</button>
+                    </div>
+                    <div class="istatistik-label" style="flex:1; text-align:center;">FAUL</div>
+                    <div style="flex:1; display:flex; justify-content:center; align-items:center;">
+                        <button type="button" class="istatistik-btn" onclick="changePanelStat('dep_faul', -1)">-</button>
+                        <input type="text" class="istatistik-input" id="panel_dep_faul" readonly>
+                        <button type="button" class="istatistik-btn" onclick="changePanelStat('dep_faul', 1)">+</button>
+                    </div>
+                    <button type="button" class="istatistik-goster-btn" data-stat="faul" style="background:#D7B85B; color:#232323; border:none; border-radius:6px; padding:8px 18px; font-weight:700; font-size:1rem; cursor:pointer; margin-left:8px;">Göster</button>
+                </div>
+                <div class="istatistik-row">
+                    <div style="flex:1; display:flex; justify-content:center; align-items:center;">
+                        <button type="button" class="istatistik-btn" onclick="changePanelStat('ev_ofsayt', -1)">-</button>
+                        <input type="text" class="istatistik-input" id="panel_ev_ofsayt" readonly>
+                        <button type="button" class="istatistik-btn" onclick="changePanelStat('ev_ofsayt', 1)">+</button>
+                    </div>
+                    <div class="istatistik-label" style="flex:1; text-align:center;">OFSAYT</div>
+                    <div style="flex:1; display:flex; justify-content:center; align-items:center;">
+                        <button type="button" class="istatistik-btn" onclick="changePanelStat('dep_ofsayt', -1)">-</button>
+                        <input type="text" class="istatistik-input" id="panel_dep_ofsayt" readonly>
+                        <button type="button" class="istatistik-btn" onclick="changePanelStat('dep_ofsayt', 1)">+</button>
+                    </div>
+                    <button type="button" class="istatistik-goster-btn" data-stat="ofsayt" style="background:#D7B85B; color:#232323; border:none; border-radius:6px; padding:8px 18px; font-weight:700; font-size:1rem; cursor:pointer; margin-left:8px;">Göster</button>
+                </div>
+                <div class="istatistik-row">
+                    <div style="flex:1; display:flex; justify-content:center; align-items:center;">
+                        <input type="text" class="istatistik-input" id="panel_ev_sari" readonly style="background:#444; cursor:not-allowed;">
+                    </div>
+                    <div class="istatistik-label" style="flex:1; text-align:center;">SARI KART</div>
+                    <div style="flex:1; display:flex; justify-content:center; align-items:center;">
+                        <input type="text" class="istatistik-input" id="panel_dep_sari" readonly style="background:#444; cursor:not-allowed;">
+                    </div>
+                    <button type="button" class="istatistik-goster-btn" data-stat="sari" style="background:#D7B85B; color:#232323; border:none; border-radius:6px; padding:8px 18px; font-weight:700; font-size:1rem; cursor:pointer; margin-left:8px;">Göster</button>
+                </div>
+                <div class="istatistik-row">
+                    <div style="flex:1; display:flex; justify-content:center; align-items:center;">
+                        <input type="text" class="istatistik-input" id="panel_ev_kirmizi" readonly style="background:#444; cursor:not-allowed;">
+                    </div>
+                    <div class="istatistik-label" style="flex:1; text-align:center;">KIRMIZI KART</div>
+                    <div style="flex:1; display:flex; justify-content:center; align-items:center;">
+                        <input type="text" class="istatistik-input" id="panel_dep_kirmizi" readonly style="background:#444; cursor:not-allowed;">
+                    </div>
+                </div>
+                <button type="button" id="panel-stats-reset" style="position:absolute; right:18px; bottom:18px; background:#D7B85B; color:#232323; border:none; border-radius:6px; padding:8px 18px; font-weight:700; font-size:1rem; cursor:pointer;">Sıfırla</button>
+            </form>
+        </div>
+        
+        <!-- Etkileşim Paneli -->
+        <div class="panel">
+            <h2 style="color:#D7B85B; font-size:22px; margin-bottom:18px;">Etkileşim Paneli</h2>
+            <div style="display:flex; gap:20px; width:100%;">
+                
+                <!-- Ev Sahibi Etkileşim -->
+                <div style="flex:1; border:2px solid #444; border-radius:12px; padding:20px; background:linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%); box-shadow:0 4px 8px rgba(0,0,0,0.3);">
+                    <h3 style="color:#D7B85B; font-size:20px; margin-bottom:20px; text-align:center; font-weight:700; text-shadow:0 2px 4px rgba(0,0,0,0.5);">Ev Sahibi</h3>
+                    
+                    <!-- Son 5 Maç Göster -->
+                    <div style="margin-bottom:20px;">
+                        <button id="ev-son5mac-goster" style="width:100%; background:linear-gradient(135deg, #D7B85B 0%, #c4a747 100%); color:#232323; border:none; border-radius:8px; padding:12px; font-weight:700; cursor:pointer; font-size:14px; box-shadow:0 2px 4px rgba(0,0,0,0.3); transition:all 0.3s ease;">Son 5 Maç Göster</button>
+                    </div>
+                    
+                    <!-- Teknik Ekip -->
+                    <div style="margin-bottom:20px;">
+                        <div id="ev-td-ya-buttons" style="display:flex; flex-direction:column; gap:8px;">
+                            <!-- Butonlar dinamik olarak eklenecek -->
+                        </div>
+                    </div>
+                    
+                    <!-- Oyuncular -->
+                    <div>
+                        <button id="ev-oyuncular-btn" style="width:100%; background:linear-gradient(135deg, #2196F3 0%, #1976D2 100%); color:#fff; border:none; border-radius:8px; padding:12px; font-weight:700; cursor:pointer; font-size:14px; box-shadow:0 2px 4px rgba(0,0,0,0.3); transition:all 0.3s ease;">OYUNCULAR</button>
+                        <div id="ev-oyuncular-panel" style="display:none; margin-top:15px; padding:15px; background:linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%); border-radius:8px; border:1px solid #444; max-height:400px; overflow-y:auto;">
+                            <div id="ev-oyuncular-list" style="display:flex; flex-direction:column; gap:8px;">
+                                <!-- Oyuncular dinamik olarak eklenecek -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Deplasman Etkileşim -->
+                <div style="flex:1; border:2px solid #444; border-radius:12px; padding:20px; background:linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%); box-shadow:0 4px 8px rgba(0,0,0,0.3);">
+                    <h3 style="color:#D7B85B; font-size:20px; margin-bottom:20px; text-align:center; font-weight:700; text-shadow:0 2px 4px rgba(0,0,0,0.5);">Deplasman</h3>
+                    
+                    <!-- Son 5 Maç Göster -->
+                    <div style="margin-bottom:20px;">
+                        <button id="dep-son5mac-goster" style="width:100%; background:linear-gradient(135deg, #D7B85B 0%, #c4a747 100%); color:#232323; border:none; border-radius:8px; padding:12px; font-weight:700; cursor:pointer; font-size:14px; box-shadow:0 2px 4px rgba(0,0,0,0.3); transition:all 0.3s ease;">Son 5 Maç Göster</button>
+                    </div>
+                    
+                    <!-- Teknik Ekip -->
+                    <div style="margin-bottom:20px;">
+                        <div id="dep-td-ya-buttons" style="display:flex; flex-direction:column; gap:8px;">
+                            <!-- Butonlar dinamik olarak eklenecek -->
+                        </div>
+                    </div>
+                    
+                    <!-- Oyuncular -->
+                    <div>
+                        <button id="dep-oyuncular-btn" style="width:100%; background:linear-gradient(135deg, #2196F3 0%, #1976D2 100%); color:#fff; border:none; border-radius:8px; padding:12px; font-weight:700; cursor:pointer; font-size:14px; box-shadow:0 2px 4px rgba(0,0,0,0.3); transition:all 0.3s ease;">OYUNCULAR</button>
+                        <div id="dep-oyuncular-panel" style="display:none; margin-top:15px; padding:15px; background:linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%); border-radius:8px; border:1px solid #444; max-height:400px; overflow-y:auto;">
+                            <div id="dep-oyuncular-list" style="display:flex; flex-direction:column; gap:8px;">
+                                <!-- Oyuncular dinamik olarak eklenecek -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Kadroları Göster Butonu -->
+            <div style="display:flex; justify-content:center; margin-top:15px;">
+                <button id="kadro-goster-btn" style="background:#2196F3; color:#fff; border:none; border-radius:6px; padding:8px 16px; font-weight:600; cursor:pointer; font-size:1.1rem;">Kadroları Göster</button>
+                <button id="etkilesim-sifirla" style="background:#f44336; color:#fff; border:none; border-radius:6px; padding:8px 16px; font-weight:600; cursor:pointer; margin-left:10px;">Etkileşimler Sıfırla</button>
+            </div>
+        </div>
+        
+        <!-- Oyuncu Değişikliği Paneli -->
+        <div class="panel">
+            <h2 style="color:#D7B85B; font-size:22px; margin-bottom:18px;">Oyuncu Değişikliği</h2>
+            <div style="display:flex; gap:20px; width:100%;">
+                
+                <!-- Ev Sahibi Değişiklik -->
+                <div style="flex:1; border:2px solid #444; border-radius:12px; padding:20px; background:linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%); box-shadow:0 4px 8px rgba(0,0,0,0.3);">
+                    <h3 style="color:#D7B85B; font-size:20px; margin-bottom:20px; text-align:center; font-weight:700; text-shadow:0 2px 4px rgba(0,0,0,0.5);">Ev Sahibi</h3>
+                    
+                    <!-- Değişiklik Sayısı -->
+                    <div style="text-align:center; margin-bottom:20px;">
+                        <span style="color:#fff; font-size:18px; font-weight:700;">Değişiklik: </span>
+                        <span id="ev-degisiklik-sayi" style="color:#D7B85B; font-size:20px; font-weight:700;">0/5</span>
+                    </div>
+                    
+                    <!-- Çıkan Oyuncu -->
+                    <div style="margin-bottom:20px;">
+                        <label style="color:#fff; font-size:14px; font-weight:600; display:block; margin-bottom:8px;">Çıkan Oyuncu:</label>
+                        <select id="ev-cikan-oyuncu" style="width:100%; padding:8px; background:#333; color:#fff; border:1px solid #555; border-radius:6px; font-size:14px;">
+                            <option value="">Oyuncu Seçin</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Giren Oyuncu -->
+                    <div style="margin-bottom:20px;">
+                        <label style="color:#fff; font-size:14px; font-weight:600; display:block; margin-bottom:8px;">Giren Oyuncu:</label>
+                        <select id="ev-giren-oyuncu" style="width:100%; padding:8px; background:#333; color:#fff; border:1px solid #555; border-radius:6px; font-size:14px;">
+                            <option value="">Oyuncu Seçin</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Değişiklik Yap Butonu -->
+                    <div>
+                        <button id="ev-degisiklik-yap" style="width:100%; background:linear-gradient(135deg, #4caf50 0%, #45a049 100%); color:#fff; border:none; border-radius:8px; padding:12px; font-weight:700; cursor:pointer; font-size:14px; box-shadow:0 2px 4px rgba(0,0,0,0.3); transition:all 0.3s ease;">Değişiklik Yap</button>
+                    </div>
+                </div>
+                
+                <!-- Deplasman Değişiklik -->
+                <div style="flex:1; border:2px solid #444; border-radius:12px; padding:20px; background:linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%); box-shadow:0 4px 8px rgba(0,0,0,0.3);">
+                    <h3 style="color:#D7B85B; font-size:20px; margin-bottom:20px; text-align:center; font-weight:700; text-shadow:0 2px 4px rgba(0,0,0,0.5);">Deplasman</h3>
+                    
+                    <!-- Değişiklik Sayısı -->
+                    <div style="text-align:center; margin-bottom:20px;">
+                        <span style="color:#fff; font-size:18px; font-weight:700;">Değişiklik: </span>
+                        <span id="dep-degisiklik-sayi" style="color:#D7B85B; font-size:20px; font-weight:700;">0/5</span>
+                    </div>
+                    
+                    <!-- Çıkan Oyuncu -->
+                    <div style="margin-bottom:20px;">
+                        <label style="color:#fff; font-size:14px; font-weight:600; display:block; margin-bottom:8px;">Çıkan Oyuncu:</label>
+                        <select id="dep-cikan-oyuncu" style="width:100%; padding:8px; background:#333; color:#fff; border:1px solid #555; border-radius:6px; font-size:14px;">
+                            <option value="">Oyuncu Seçin</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Giren Oyuncu -->
+                    <div style="margin-bottom:20px;">
+                        <label style="color:#fff; font-size:14px; font-weight:600; display:block; margin-bottom:8px;">Giren Oyuncu:</label>
+                        <select id="dep-giren-oyuncu" style="width:100%; padding:8px; background:#333; color:#fff; border:1px solid #555; border-radius:6px; font-size:14px;">
+                            <option value="">Oyuncu Seçin</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Değişiklik Yap Butonu -->
+                    <div>
+                        <button id="dep-degisiklik-yap" style="width:100%; background:linear-gradient(135deg, #4caf50 0%, #45a049 100%); color:#fff; border:none; border-radius:8px; padding:12px; font-weight:700; cursor:pointer; font-size:14px; box-shadow:0 2px 4px rgba(0,0,0,0.3); transition:all 0.3s ease;">Değişiklik Yap</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Değişiklik Sıfırla Butonu -->
+            <div style="display:flex; justify-content:center; margin-top:15px;">
+                <button id="degisiklik-sifirla" style="background:#f44336; color:#fff; border:none; border-radius:6px; padding:8px 16px; font-weight:600; cursor:pointer;">Değişiklikleri Sıfırla</button>
+            </div>
+        </div>
+        
+        <!-- Olaylar Paneli -->
+        <div class="panel">
+            <h2 style="color:#D7B85B; font-size:22px; margin-bottom:18px;">Olaylar</h2>
+            <div style="display:flex; flex-direction:column; gap:12px; width:100%;">
+                <div style="max-height:400px; overflow-y:auto; border:1px solid #444; border-radius:6px; padding:10px; background:#1a1a1a;">
+                    <div id="olaylar-listesi" style="display:flex; flex-direction:column; gap:8px;">
+                        <!-- Olaylar buraya dinamik olarak eklenecek -->
+                    </div>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span style="color:#fff; font-size:16px;">Olaylar Sıfırla</span>
+                    <button id="olaylar-sifirla" style="background:#f44336; color:#fff; border:none; border-radius:6px; padding:8px 16px; font-weight:600; cursor:pointer;">Sıfırla</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+    function updateIstanbulDateTime() {
+        const now = new Date();
+        const istanbul = new Date(now.toLocaleString('en-US', { timeZone: 'Europe/Istanbul' }));
+        const gunler = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+        const aylar = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+        const gun = gunler[istanbul.getDay()];
+        const tarih = istanbul.getDate() + ' ' + aylar[istanbul.getMonth()] + ' ' + istanbul.getFullYear();
+        document.getElementById('istanbul-tarih').textContent = tarih + ', ' + gun;
+        const saat = istanbul.getHours().toString().padStart(2, '0') + ':' + istanbul.getMinutes().toString().padStart(2, '0') + ':' + istanbul.getSeconds().toString().padStart(2, '0');
+        document.getElementById('istanbul-saat').textContent = saat;
+    }
+    setInterval(updateIstanbulDateTime, 1000);
+    updateIstanbulDateTime();
+
+    let simpleChronoInterval = null;
+    let simpleChronoSeconds = 0;
+    let simpleChronoState = null; // 'first' veya 'second'
+    let simpleChronoStartTimestamp = null;
+
+    function updateSimpleChronoDisplay() {
+        const mins = String(Math.floor(simpleChronoSeconds / 60)).padStart(2, '0');
+        const secs = String(simpleChronoSeconds % 60).padStart(2, '0');
+        document.getElementById('simple-chrono-time').textContent = `${mins}:${secs}`;
+        // Scoreboard'u da anında güncelle
+        updateScoreboardModern();
+    }
+
+    function startSimpleChrono(state) {
+        clearInterval(simpleChronoInterval);
+        simpleChronoState = state;
+        simpleChronoStartTimestamp = Date.now();
+        let offset = (state === 'first') ? 0 : 45 * 60;
+        // localStorage'a kaydet
+        localStorage.setItem('simpleChronoState', state);
+        localStorage.setItem('simpleChronoStartTimestamp', simpleChronoStartTimestamp);
+        localStorage.setItem('simpleChronoOffset', offset);
+        localStorage.setItem('isSecondHalf', state === 'second' ? 'true' : 'false');
+        simpleChronoSeconds = offset + Math.floor((Date.now() - simpleChronoStartTimestamp) / 1000);
+        updateSimpleChronoDisplay();
+        simpleChronoInterval = setInterval(() => {
+            simpleChronoSeconds = offset + Math.floor((Date.now() - simpleChronoStartTimestamp) / 1000);
+            updateSimpleChronoDisplay();
+        }, 1000);
+    }
+
+    document.getElementById('simple-chrono-start').onclick = function() {
+        startSimpleChrono('first');
+    };
+    document.getElementById('simple-chrono-second').onclick = function() {
+        startSimpleChrono('second');
+    };
+
+    // Sayfa açılışında localStorage'dan devam et
+    window.addEventListener('DOMContentLoaded', function() {
+        const state = localStorage.getItem('simpleChronoState');
+        const startTimestamp = localStorage.getItem('simpleChronoStartTimestamp');
+        const offset = parseInt(localStorage.getItem('simpleChronoOffset') || '0', 10);
+        if (state && startTimestamp) {
+            simpleChronoState = state;
+            simpleChronoStartTimestamp = parseInt(startTimestamp, 10);
+            simpleChronoSeconds = offset + Math.floor((Date.now() - simpleChronoStartTimestamp) / 1000);
+            updateSimpleChronoDisplay();
+            clearInterval(simpleChronoInterval);
+            simpleChronoInterval = setInterval(() => {
+                simpleChronoSeconds = offset + Math.floor((Date.now() - simpleChronoStartTimestamp) / 1000);
+                updateSimpleChronoDisplay();
+            }, 1000);
+        } else {
+            simpleChronoSeconds = 0;
+            updateSimpleChronoDisplay();
+            localStorage.setItem('isSecondHalf', 'false');
+        }
+        
+        // Scoreboard'ı hemen güncelle
+        updateScoreboardModern();
+
+        // Top bar logosunu hemen yükle (gerekirse dinamik)
+        const topBarLogo = document.querySelector('.logo-section .logo-image');
+        if (topBarLogo) {
+            let anaLogo = 'images/trendyol_super_lig_logo.png';
+            try {
+                const teamSettings = localStorage.getItem('teamSettings');
+                if (teamSettings) {
+                    const data = JSON.parse(teamSettings);
+                    if (data.mainLogo) anaLogo = data.mainLogo;
+                }
+            } catch(e) {}
+            topBarLogo.src = anaLogo;
+        }
+    });
+
+    document.getElementById('add-extra-time').onclick = function() {
+        const val = parseInt(document.getElementById('extra-time-input').value, 10);
+        if (!isNaN(val) && val > 0) {
+            document.getElementById('extra-time-display').textContent = `+${val}`;
+            document.getElementById('extra-time-display').style.display = '';
+            localStorage.setItem('extraTimeValue', val);
+            // Scoreboard'ı hemen güncelle
+            updateScoreboardModern();
+        }
+    };
+    document.getElementById('hide-extra-time').onclick = function() {
+        document.getElementById('extra-time-display').style.display = 'none';
+        localStorage.removeItem('extraTimeValue');
+        // Scoreboard'ı hemen güncelle
+        updateScoreboardModern();
+    };
+
+    // Sayfa açılışında uzatma dakikasını yükle
+    window.addEventListener('DOMContentLoaded', function() {
+        const extraTime = localStorage.getItem('extraTimeValue');
+        const extraTimeInput = document.getElementById('extra-time-input');
+        if (extraTime) {
+            document.getElementById('extra-time-display').textContent = `+${extraTime}`;
+            document.getElementById('extra-time-display').style.display = '';
+            extraTimeInput.value = extraTime;
+            // Scoreboard'ı hemen güncelle
+            updateScoreboardModern();
+        } else {
+            // localStorage'da yoksa inputa 1 yaz
+            if (extraTimeInput) extraTimeInput.value = 1;
+        }
+    });
+
+    // Scoreboard ile kronometre entegrasyonu
+    function updateScoreboardModern() {
+        // Kronometreyi göster
+        const t = document.getElementById('simple-chrono-time').textContent;
+        document.getElementById('scoreboard-chrono-time').textContent = t;
+        
+        // Uzatma dakikası gösterimi - localStorage'dan al
+        const extraTimeValue = localStorage.getItem('extraTimeValue');
+        const chronoExtra = document.getElementById('scoreboard-chrono-extra');
+        if (extraTimeValue && extraTimeValue !== '0') {
+            chronoExtra.textContent = `+${extraTimeValue}`;
+            chronoExtra.classList.add('active');
+            // Kronometre panelindeki uzatma gösterimini de güncelle
+            const extraDisplay = document.getElementById('extra-time-display');
+            if (extraDisplay) {
+                extraDisplay.textContent = `+${extraTimeValue}`;
+                extraDisplay.style.display = '';
+            }
+        } else {
+            chronoExtra.classList.remove('active');
+            // Kronometre panelindeki uzatma gösterimini gizle
+            const extraDisplay = document.getElementById('extra-time-display');
+            if (extraDisplay) {
+                extraDisplay.style.display = 'none';
+            }
+        }
+        // Takım kısaltmaları ve forma renkleri localStorage'dan
+        let homeShort = 'GS';
+        let awayShort = 'FB';
+        let homeColor = '#ffe600';
+        let awayColor = '#0033ff';
+        const teamSettings = localStorage.getItem('teamSettings');
+        if (teamSettings) {
+            try {
+                const data = JSON.parse(teamSettings);
+                if (data.homeTeam) {
+                    homeShort = data.homeTeam.short || homeShort;
+                    homeColor = data.homeTeam.primaryColor || homeColor;
+                }
+                if (data.awayTeam) {
+                    awayShort = data.awayTeam.short || awayShort;
+                    awayColor = data.awayTeam.primaryColor || awayColor;
+                }
+            } catch(e) {}
+        }
+        document.getElementById('sb-home-short').textContent = homeShort;
+        document.getElementById('sb-away-short').textContent = awayShort;
+        document.getElementById('sb-home-bar').style.background = homeColor;
+        document.getElementById('sb-away-bar').style.background = awayColor;
+        // Skorlar (örnek veri, ileride ayarlardan alınacak)
+        const evSkor = localStorage.getItem('evSkor') || '0';
+        const depSkor = localStorage.getItem('deplasmanSkor') || '0';
+        document.getElementById('sb-home-score').textContent = evSkor;
+        document.getElementById('sb-away-score').textContent = depSkor;
+        
+        // Kontrol panelindeki gol inputlarını da güncelle
+        const panelEvGol = document.getElementById('panel_ev_gol');
+        const panelDepGol = document.getElementById('panel_dep_gol');
+        if (panelEvGol) panelEvGol.value = evSkor;
+        if (panelDepGol) panelDepGol.value = depSkor;
+    }
+    setInterval(updateScoreboardModern, 500);
+
+    function updateDepTopla() {
+        var evInput = document.getElementById('panel_ev_topla');
+        // Sadece sayı girilmesine izin ver
+        var val = evInput.value.replace(/[^\d]/g, '');
+        var ev = parseInt(val, 10);
+        if(isNaN(ev) || ev < 0) ev = 0;
+        if(ev > 100) ev = 100;
+        evInput.value = '%' + ev;
+        document.getElementById('panel_dep_topla').value = '%' + (100 - ev);
+        savePanelStats();
+    }
+    document.getElementById('panel_ev_topla').addEventListener('keydown', function(e) {
+        // Sadece rakam, backspace, delete, sol/sağ ok, tab, yukarı/aşağı ok tuşlarına izin ver
+        if (!((e.key >= '0' && e.key <= '9') || [8, 9, 37, 38, 39, 40, 46].includes(e.keyCode))) {
+            e.preventDefault();
+        }
+        // Yukarı ok: yüzdeyi artır
+        if (e.keyCode === 38) {
+            e.preventDefault();
+            var evInput = this;
+            var val = parseInt(evInput.value.replace(/[^\d]/g, ''), 10);
+            if(isNaN(val)) val = 0;
+            if(val < 100) val++;
+            evInput.value = '%' + val;
+            updateDepTopla();
+        }
+        // Aşağı ok: yüzdeyi azalt
+        if (e.keyCode === 40) {
+            e.preventDefault();
+            var evInput = this;
+            var val = parseInt(evInput.value.replace(/[^\d]/g, ''), 10);
+            if(isNaN(val)) val = 0;
+            if(val > 0) val--;
+            evInput.value = '%' + val;
+            updateDepTopla();
+        }
+    });
+    function changePanelStat(name, delta) {
+        if(name==='ev_sari'||name==='dep_sari'||name==='ev_kirmizi'||name==='dep_kirmizi') return;
+        const input = document.getElementById('panel_' + name);
+        let val = parseInt(input.value, 10);
+        if (isNaN(val)) val = 0;
+        val += delta;
+        if (val < 0) val = 0;
+        input.value = val;
+        savePanelStats();
+    }
+    function savePanelStats() {
+        const statNames = ['ev_gol','dep_gol','ev_topla','dep_topla','ev_korner','dep_korner','ev_faul','dep_faul','ev_ofsayt','dep_ofsayt','ev_sari','dep_sari','ev_kirmizi','dep_kirmizi','ev_pas','dep_pas','ev_sut','dep_sut','ev_penalti','dep_penalti'];
+        const stats = {};
+        statNames.forEach(function(name) {
+            const input = document.getElementById('panel_' + name);
+            if (input) {
+                if(['ev_pas','dep_pas','ev_sut','dep_sut','ev_penalti','dep_penalti'].includes(name) && (!input.value || input.value==='0')) {
+                    stats[name] = '0/0';
+                } else if(name==='ev_topla' && (!input.value || input.value==='%0')) {
+                    stats[name] = '%50';
+                } else if(name==='dep_topla' && (!input.value || input.value==='%0')) {
+                    stats[name] = '%50';
+                } else {
+                    stats[name] = input.value;
+                }
+            }
+        });
+        localStorage.setItem('panelStats', JSON.stringify(stats));
+    }
+    function loadPanelStats() {
+        const stats = JSON.parse(localStorage.getItem('panelStats') || '{}');
+        const statNames = ['ev_gol','dep_gol','ev_topla','dep_topla','ev_korner','dep_korner','ev_faul','dep_faul','ev_ofsayt','dep_ofsayt','ev_sari','dep_sari','ev_kirmizi','dep_kirmizi','ev_pas','dep_pas','ev_sut','dep_sut','ev_penalti','dep_penalti'];
+        statNames.forEach(function(name) {
+            const input = document.getElementById('panel_' + name);
+            if (input) {
+                if(['ev_pas','dep_pas','ev_sut','dep_sut','ev_penalti','dep_penalti'].includes(name)) {
+                    input.value = stats[name] || '0/0';
+                } else if(name==='ev_topla') {
+                    input.value = stats[name] || '%50';
+                } else if(name==='dep_topla') {
+                    input.value = stats[name] || '%50';
+                } else if(name==='ev_gol') {
+                    // Gol değerini scoreboard'dan al
+                    input.value = localStorage.getItem('evSkor') || '0';
+                } else if(name==='dep_gol') {
+                    // Gol değerini scoreboard'dan al
+                    input.value = localStorage.getItem('deplasmanSkor') || '0';
+                } else {
+                    input.value = stats[name] || '0';
+                }
+            }
+        });
+        // Topla oynama inputlarını her zaman % ile başlat
+        var evInput = document.getElementById('panel_ev_topla');
+        var depInput = document.getElementById('panel_dep_topla');
+        if(evInput && !/^%\d+$/.test(evInput.value)) evInput.value = '%50';
+        if(depInput && !/^%\d+$/.test(depInput.value)) depInput.value = '%50';
+        updateDepTopla();
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+        loadPanelStats();
+        
+        // Scoreboard'ı hemen güncelle
+        updateScoreboardModern();
+        
+        // Elle girilen inputlar için otomatik kaydet
+        ['ev_pas','dep_pas','ev_sut','dep_sut','ev_penalti','dep_penalti','ev_topla'].forEach(function(name) {
+            const input = document.getElementById('panel_' + name);
+            if (input) input.addEventListener('input', savePanelStats);
+        });
+        // Takım logolarını ayarlardan çek
+        const teamSettings = localStorage.getItem('teamSettings');
+        let evLogo = '';
+        let depLogo = '';
+        if(teamSettings){
+            try{
+                const data = JSON.parse(teamSettings);
+                if(data.homeTeam && data.homeTeam.logo) evLogo = data.homeTeam.logo;
+                if(data.awayTeam && data.awayTeam.logo) depLogo = data.awayTeam.logo;
+            }catch(e){}
+        }
+        document.getElementById('panel-ev-logo').src = evLogo;
+        document.getElementById('panel-dep-logo').src = depLogo;
+        // Sıfırla butonu
+        document.getElementById('panel-stats-reset').onclick = function(){
+            const statNames = ['ev_gol','dep_gol','ev_topla','dep_topla','ev_korner','dep_korner','ev_faul','dep_faul','ev_ofsayt','dep_ofsayt','ev_sari','dep_sari','ev_kirmizi','dep_kirmizi','ev_pas','dep_pas','ev_sut','dep_sut','ev_penalti','dep_penalti'];
+            statNames.forEach(function(name){
+                const input = document.getElementById('panel_' + name);
+                if(input) {
+                    if(['ev_pas','dep_pas','ev_sut','dep_sut','ev_penalti','dep_penalti'].includes(name)) {
+                        input.value = '0/0';
+                    } else if(name==='ev_topla' || name==='dep_topla') {
+                        input.value = '%50';
+                    } else {
+                        input.value = '0';
+                    }
+                }
+            });
+            updateDepTopla();
+            savePanelStats();
+        };
+        // Yüzde artır/azalt butonları
+        var evInput = document.getElementById('panel_ev_topla');
+        var upBtn = document.getElementById('ev_topla_up');
+        var downBtn = document.getElementById('ev_topla_down');
+        if(upBtn && downBtn && evInput) {
+            upBtn.onclick = function() {
+                var val = parseInt(evInput.value.replace(/[^\d]/g, ''), 10);
+                if(isNaN(val)) val = 0;
+                if(val < 100) val++;
+                evInput.value = '%' + val;
+                updateDepTopla();
+            };
+            downBtn.onclick = function() {
+                var val = parseInt(evInput.value.replace(/[^\d]/g, ''), 10);
+                if(isNaN(val)) val = 0;
+                if(val > 0) val--;
+                evInput.value = '%' + val;
+                updateDepTopla();
+            };
+        }
+    });
+
+    // Göster butonları ve popup animasyonu
+    function getTeamLogos() {
+        let evLogo = 'images/trendyol_super_lig_logo.png';
+        let depLogo = 'images/trendyol_super_lig_logo.png';
+        try {
+            const teamSettings = localStorage.getItem('teamSettings');
+            if (teamSettings) {
+                const data = JSON.parse(teamSettings);
+                if (data.homeTeam && data.homeTeam.logo) evLogo = data.homeTeam.logo;
+                if (data.awayTeam && data.awayTeam.logo) depLogo = data.awayTeam.logo;
+            }
+        } catch(e) {}
+        return { evLogo, depLogo };
+    }
+
+    function getStatLabel(stat) {
+        switch(stat) {
+            case 'topla': return 'TOPLA OYNAMA (%)';
+            case 'pas': return 'PAS';
+            case 'sut': return 'ŞUT';
+            case 'penalti': return 'PENALTI';
+            case 'korner': return 'KORNER';
+            case 'faul': return 'FAUL';
+            case 'ofsayt': return 'OFSAYT';
+            case 'sari': return 'SARI KART';
+            default: return stat.toUpperCase();
+        }
+    }
+
+    function getStatValues(stat) {
+        let ev = '', dep = '';
+        if(stat === 'topla') {
+            ev = document.getElementById('panel_ev_topla').value;
+            dep = document.getElementById('panel_dep_topla').value;
+        } else if(stat === 'pas') {
+            ev = document.getElementById('panel_ev_pas').value;
+            dep = document.getElementById('panel_dep_pas').value;
+        } else if(stat === 'sut') {
+            ev = document.getElementById('panel_ev_sut').value;
+            dep = document.getElementById('panel_dep_sut').value;
+        } else if(stat === 'penalti') {
+            ev = document.getElementById('panel_ev_penalti').value;
+            dep = document.getElementById('panel_dep_penalti').value;
+        } else if(stat === 'korner') {
+            ev = document.getElementById('panel_ev_korner').value;
+            dep = document.getElementById('panel_dep_korner').value;
+        } else if(stat === 'faul') {
+            ev = document.getElementById('panel_ev_faul').value;
+            dep = document.getElementById('panel_dep_faul').value;
+        } else if(stat === 'ofsayt') {
+            ev = document.getElementById('panel_ev_ofsayt').value;
+            dep = document.getElementById('panel_dep_ofsayt').value;
+        } else if(stat === 'sari') {
+            ev = document.getElementById('panel_ev_sari').value;
+            dep = document.getElementById('panel_dep_sari').value;
+        }
+        return { ev, dep };
+    }
+
+    let popupTimeout = null;
+    function showIstatistikPopup(stat, remainingTime) {
+        const popup = document.getElementById('istatistik-goster-popup');
+        const { evLogo, depLogo } = getTeamLogos();
+        popup.innerHTML = `<img class='popup-logo' src='${evLogo}' alt='Ev Logo'><div class='popup-content'>${getStatLabel(stat)}<br><span style='font-size:1.1rem;color:#D7B85B;'>${getStatValues(stat).ev} - ${getStatValues(stat).dep}</span></div><img class='popup-logo' src='${depLogo}' alt='Dep Logo'>`;
+        popup.style.display = 'flex';
+        // Animasyonun düzgün başlaması için .active class'ı bir sonraki frame'de eklensin
+        requestAnimationFrame(() => popup.classList.add('active'));
+        document.querySelectorAll('.istatistik-goster-btn').forEach(btn => btn.disabled = true);
+        clearTimeout(popupTimeout);
+        const duration = typeof remainingTime === 'number' ? remainingTime : 5000;
+        localStorage.setItem('istatistikPopup', JSON.stringify({stat, start: Date.now(), duration}));
+        popupTimeout = setTimeout(() => {
+            popup.classList.remove('active');
+            setTimeout(() => {
+                popup.style.display = 'none';
+                document.querySelectorAll('.istatistik-goster-btn').forEach(btn => btn.disabled = false);
+                localStorage.removeItem('istatistikPopup');
+            }, 400);
+        }, duration);
+    }
+
+    // Sayfa yüklendiğinde popup state kontrolü
+    window.addEventListener('DOMContentLoaded', function() {
+        const popupState = localStorage.getItem('istatistikPopup');
+        if (popupState) {
+            try {
+                const {stat, start, duration} = JSON.parse(popupState);
+                const elapsed = Date.now() - start;
+                if (elapsed < duration) {
+                    showIstatistikPopup(stat, duration - elapsed);
+                } else {
+                    localStorage.removeItem('istatistikPopup');
+                }
+            } catch(e) { localStorage.removeItem('istatistikPopup'); }
+        }
+    });
+
+    document.querySelectorAll('.istatistik-goster-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            if(!btn.disabled) showIstatistikPopup(btn.getAttribute('data-stat'));
+        });
+    });
+
+    // Etkileşim Paneli Fonksiyonları
+    let olaylarListesi = JSON.parse(localStorage.getItem('olaylarListesi') || '[]');
+    let etkilesimVerileri = JSON.parse(localStorage.getItem('etkilesimVerileri') || '{}');
+
+    // Mevcut zamanı al (dakikaları yukarı yuvarlayarak)
+    function getCurrentTime() {
+        const chronoTime = document.getElementById('simple-chrono-time').textContent;
+        const [mins, secs] = chronoTime.split(':').map(Number);
+        const isSecondHalf = localStorage.getItem('isSecondHalf') === 'true';
+        
+        // Saniye varsa dakikayı yukarı yuvarla
+        let roundedMinute = secs > 0 ? mins + 1 : mins;
+        
+        if (!isSecondHalf) {
+            // İlk yarı
+            if (roundedMinute > 45) {
+                const extra = roundedMinute - 45;
+                return `45+${extra}`;
+            } else {
+                return `${roundedMinute}`;
+            }
+        } else {
+            // İkinci yarı
+            if (roundedMinute > 90) {
+                const extra = roundedMinute - 90;
+                return `90+${extra}`;
+            } else if (roundedMinute > 45) {
+                return `${roundedMinute}`;
+            } else {
+                // İkinci yarıda 45 dakikadan sonra başlar
+                return `${roundedMinute}`;
+            }
+        }
+    }
+
+    // Olay ekle
+    function addOlay(description, time) {
+        olaylarListesi.unshift({
+            description,
+            time,
+            timestamp: Date.now()
+        });
+        
+        // Son 50 olayı tut
+        if (olaylarListesi.length > 50) {
+            olaylarListesi = olaylarListesi.slice(0, 50);
+        }
+        
+        localStorage.setItem('olaylarListesi', JSON.stringify(olaylarListesi));
+        updateOlaylarListesi();
+    }
+
+    // Olaylar listesini güncelle
+    function updateOlaylarListesi() {
+        const olaylarContainer = document.getElementById('olaylar-listesi');
+        if (!olaylarContainer) return;
+        
+        olaylarContainer.innerHTML = '';
+        
+        olaylarListesi.forEach(olay => {
+            const olayDiv = document.createElement('div');
+            olayDiv.style.cssText = 'display:flex; justify-content:space-between; align-items:center; padding:12px; background:linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%); border-radius:6px; border-left:4px solid #D7B85B; margin-bottom:4px; box-shadow:0 2px 4px rgba(0,0,0,0.3);';
+            olayDiv.innerHTML = `
+                <span style="color:#fff; font-size:13px; font-weight:500; flex:1;">${olay.description}</span>
+                <span style="color:#D7B85B; font-size:14px; font-weight:bold; background:#333; padding:4px 8px; border-radius:4px; min-width:50px; text-align:center;">${olay.time}</span>
+            `;
+            olaylarContainer.appendChild(olayDiv);
+        });
+    }
+
+    // Ayarlardan veri çekme fonksiyonu
+    function loadEtkilesimVerileri() {
+        const teamSettings = JSON.parse(localStorage.getItem('teamSettings') || '{}');
+        const savedEtkilesimVerileri = JSON.parse(localStorage.getItem('etkilesimVerileri') || '{}');
+        
+        // Teknik ekip verilerini yükle
+        const evTeknikEkip = [];
+        const depTeknikEkip = [];
+        
+        // Ev sahibi teknik ekip
+        if (teamSettings.coaches) {
+            if (teamSettings.coaches.homeCoachName && teamSettings.coaches.homeCoachRole) {
+                const savedData = savedEtkilesimVerileri[`ev_${teamSettings.coaches.homeCoachName}`];
+                evTeknikEkip.push({
+                    id: `ev_${teamSettings.coaches.homeCoachName}`,
+                    name: teamSettings.coaches.homeCoachName,
+                    role: teamSettings.coaches.homeCoachRole,
+                    cards: savedData ? savedData.cards : { sari: 0, ikinciSari: 0, kirmizi: 0 }
+                });
+            }
+            if (teamSettings.coaches.homeAssistantCoachName && teamSettings.coaches.homeAssistantCoachRole) {
+                const savedData = savedEtkilesimVerileri[`ev_${teamSettings.coaches.homeAssistantCoachName}`];
+                evTeknikEkip.push({
+                    id: `ev_${teamSettings.coaches.homeAssistantCoachName}`,
+                    name: teamSettings.coaches.homeAssistantCoachName,
+                    role: teamSettings.coaches.homeAssistantCoachRole,
+                    cards: savedData ? savedData.cards : { sari: 0, ikinciSari: 0, kirmizi: 0 }
+                });
+            }
+        }
+        
+        // Deplasman teknik ekip
+        if (teamSettings.coaches) {
+            if (teamSettings.coaches.awayCoachName && teamSettings.coaches.awayCoachRole) {
+                const savedData = savedEtkilesimVerileri[`dep_${teamSettings.coaches.awayCoachName}`];
+                depTeknikEkip.push({
+                    id: `dep_${teamSettings.coaches.awayCoachName}`,
+                    name: teamSettings.coaches.awayCoachName,
+                    role: teamSettings.coaches.awayCoachRole,
+                    cards: savedData ? savedData.cards : { sari: 0, ikinciSari: 0, kirmizi: 0 }
+                });
+            }
+            if (teamSettings.coaches.awayAssistantCoachName && teamSettings.coaches.awayAssistantCoachRole) {
+                const savedData = savedEtkilesimVerileri[`dep_${teamSettings.coaches.awayAssistantCoachName}`];
+                depTeknikEkip.push({
+                    id: `dep_${teamSettings.coaches.awayAssistantCoachName}`,
+                    name: teamSettings.coaches.awayAssistantCoachName,
+                    role: teamSettings.coaches.awayAssistantCoachRole,
+                    cards: savedData ? savedData.cards : { sari: 0, ikinciSari: 0, kirmizi: 0 }
+                });
+            }
+        }
+
+        // Oyuncu verilerini yükle
+        const evOyuncular = [];
+        const depOyuncular = [];
+
+        // Ev sahibi oyuncular - tüm tabloları kontrol et
+        if (teamSettings.homeTeam && teamSettings.homeTeam.squad) {
+            Object.keys(teamSettings.homeTeam.squad).forEach(tableName => {
+                const players = teamSettings.homeTeam.squad[tableName];
+                if (Array.isArray(players)) {
+                    players.forEach(player => {
+                        // Sadece forma numarası ve ismi olan oyuncuları ekle
+                        if (player.number && player.number.trim() !== '' && player.name && player.name.trim() !== '') {
+                            const savedData = savedEtkilesimVerileri[`ev_${player.number}`];
+                            evOyuncular.push({
+                                id: `ev_${player.number}`,
+                                number: player.number,
+                                name: player.name,
+                                mevki: player.mevki || '',
+                                match: parseInt(player.match) || 0, // Maç sayısını ekle
+                                cards: savedData ? savedData.cards : { sari: 0, ikinciSari: 0, kirmizi: 0 },
+                                stats: savedData ? savedData.stats : { gol: parseInt(player.goal) || 0, asist: parseInt(player.assist) || 0, kendiKalesine: 0 }
+                            });
+                        }
+                    });
+                }
+            });
+        }
+        
+        // Deplasman oyuncular - tüm tabloları kontrol et
+        if (teamSettings.awayTeam && teamSettings.awayTeam.squad) {
+            Object.keys(teamSettings.awayTeam.squad).forEach(tableName => {
+                const players = teamSettings.awayTeam.squad[tableName];
+                if (Array.isArray(players)) {
+                    players.forEach(player => {
+                        // Sadece forma numarası ve ismi olan oyuncuları ekle
+                        if (player.number && player.number.trim() !== '' && player.name && player.name.trim() !== '') {
+                            const savedData = savedEtkilesimVerileri[`dep_${player.number}`];
+                            depOyuncular.push({
+                                id: `dep_${player.number}`,
+                                number: player.number,
+                                name: player.name,
+                                mevki: player.mevki || '',
+                                match: parseInt(player.match) || 0, // Maç sayısını ekle
+                                cards: savedData ? savedData.cards : { sari: 0, ikinciSari: 0, kirmizi: 0 },
+                                stats: savedData ? savedData.stats : { gol: parseInt(player.goal) || 0, asist: parseInt(player.assist) || 0, kendiKalesine: 0 }
+                            });
+                        }
+                    });
+                }
+            });
+        }
+
+        // Mevcut verileri koru
+        evTeknikEkip.forEach(staff => {
+            if (savedEtkilesimVerileri[staff.id]) {
+                staff.cards = savedEtkilesimVerileri[staff.id].cards;
+            }
+        });
+
+        depTeknikEkip.forEach(staff => {
+            if (savedEtkilesimVerileri[staff.id]) {
+                staff.cards = savedEtkilesimVerileri[staff.id].cards;
+            }
+        });
+
+        evOyuncular.forEach(player => {
+            if (savedEtkilesimVerileri[player.id]) {
+                player.cards = savedEtkilesimVerileri[player.id].cards;
+                player.stats = savedEtkilesimVerileri[player.id].stats;
+            }
+        });
+
+        depOyuncular.forEach(player => {
+            if (savedEtkilesimVerileri[player.id]) {
+                player.cards = savedEtkilesimVerileri[player.id].cards;
+                player.stats = savedEtkilesimVerileri[player.id].stats;
+            }
+        });
+
+        return { evTeknikEkip, depTeknikEkip, evOyuncular, depOyuncular };
+    }
+
+    // Teknik ekip panelini oluştur (küçük TD/YA butonu, yanında isim)
+    function createTeknikEkipPanel(team) {
+        const { evTeknikEkip, depTeknikEkip } = loadEtkilesimVerileri();
+        const teknikEkip = team === 'ev' ? evTeknikEkip : depTeknikEkip;
+        const panelId = team === 'ev' ? 'ev-td-ya-buttons' : 'dep-td-ya-buttons';
+        const container = document.getElementById(panelId);
+        if (!container) return;
+        container.innerHTML = '';
+        teknikEkip.forEach(staff => {
+            const staffDiv = document.createElement('div');
+            staffDiv.style.cssText = 'display:flex; align-items:center; gap:8px; margin-bottom:6px;';
+            // Küçük TD/YA butonu
+            let roleLabel = '';
+            if (staff.role === 'Teknik Direktör' || staff.role === 'TD') {
+                roleLabel = 'TD';
+            } else if (staff.role === 'Yardımcı Antrenör' || staff.role === 'YA') {
+                roleLabel = 'YA';
+            } else {
+                roleLabel = staff.role;
+            }
+            const roleBtn = document.createElement('button');
+            roleBtn.textContent = roleLabel;
+            roleBtn.style.cssText = roleLabel === 'TD'
+                ? 'background:linear-gradient(135deg, #D7B85B 0%, #c4a747 100%); color:#232323; border:none; border-radius:4px; padding:2px 7px; font-size:12px; cursor:pointer; font-weight:700;'
+                : 'background:linear-gradient(135deg, #2196f3 0%, #1976D2 100%); color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:12px; cursor:pointer; font-weight:700;';
+            roleBtn.onclick = () => showStaffInteractionPanel(staff, team, roleBtn);
+            // Sadece isim
+            const nameSpan = document.createElement('span');
+            nameSpan.style.cssText = 'color:#fff; font-size:14px; font-weight:600; margin-left:2px;';
+            nameSpan.textContent = staff.name;
+            staffDiv.appendChild(roleBtn);
+            staffDiv.appendChild(nameSpan);
+            container.appendChild(staffDiv);
+        });
+    }
+
+    // Teknik ekip etkileşim paneli (görseldeki gibi, kart sınırı kontrolü)
+    function showStaffInteractionPanel(staff, team, buttonElement) {
+        const existingPanels = document.querySelectorAll('.player-interaction-panel');
+        existingPanels.forEach(panel => panel.remove());
+        const panel = document.createElement('div');
+        panel.className = 'player-interaction-panel';
+        panel.style.cssText = `
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #232323 0%, #191919 100%);
+            border: 2px solid #555;
+            border-radius: 12px;
+            padding: 20px 18px 18px 18px;
+            z-index: 1000;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+            min-width: 350px;
+            white-space:nowrap;
+            animation: popupFadeIn 0.3s ease-out;
+        `;
+        const staffInfo = document.createElement('div');
+        staffInfo.style.cssText = 'color:#fff; font-size:15px; font-weight:bold; text-align:center; margin-bottom:10px; border-bottom:1px solid #555; padding-bottom:6px;';
+        staffInfo.textContent = `${staff.name} - ${staff.role}`;
+        panel.appendChild(staffInfo);
+        const buttonsContainer = document.createElement('div');
+        buttonsContainer.style.cssText = 'display:flex; flex-wrap:nowrap; gap:8px; justify-content:center;';
+        // Kart sınırı kontrolü - sadece kırmızı kart varsa cezalı
+        const teamSettings = JSON.parse(localStorage.getItem('teamSettings') || '{}');
+        const isYellowCardLimitChecked = checkYellowCardLimitStatus(staff, teamSettings);
+        const cezali = staff.cards.kirmizi > 0; // Sadece kırmızı kart varsa cezalı
+        // Kart butonları
+        const sariBtn = document.createElement('button');
+        sariBtn.textContent = 'Sarı';
+        sariBtn.style.cssText = 'background:#ffe066; color:#222; border:none; border-radius:4px; padding:6px 14px; font-size:15px; font-weight:700;';
+        sariBtn.disabled = cezali;
+        sariBtn.onclick = () => { handleCard(staff.id, 'sari'); panel.remove(); };
+        const ikinciSariBtn = document.createElement('button');
+        ikinciSariBtn.textContent = '2. Sarı';
+        ikinciSariBtn.style.cssText = 'background:#b8860b; color:#fff; border:none; border-radius:4px; padding:6px 14px; font-size:15px; font-weight:700;';
+        ikinciSariBtn.disabled = cezali;
+        ikinciSariBtn.onclick = () => { handleCard(staff.id, 'ikinciSari'); panel.remove(); };
+        const kirmiziBtn = document.createElement('button');
+        kirmiziBtn.textContent = 'Kırmızı';
+        kirmiziBtn.style.cssText = 'background:#e74c3c; color:#fff; border:none; border-radius:4px; padding:6px 14px; font-size:15px; font-weight:700;';
+        kirmiziBtn.disabled = cezali;
+        kirmiziBtn.onclick = () => { handleCard(staff.id, 'kirmizi'); panel.remove(); };
+        // Bilgi butonu
+        const bilgiBtn = document.createElement('button');
+        bilgiBtn.textContent = 'Bilgi';
+        bilgiBtn.style.cssText = 'background:#d7b85b; color:#232323; border:none; border-radius:4px; padding:6px 14px; font-size:15px; font-weight:700;';
+        bilgiBtn.onclick = () => { showStaffInfo(staff, team); panel.remove(); };
+        buttonsContainer.appendChild(sariBtn);
+        buttonsContainer.appendChild(ikinciSariBtn);
+        buttonsContainer.appendChild(kirmiziBtn);
+        buttonsContainer.appendChild(bilgiBtn);
+        panel.appendChild(buttonsContainer);
+        // Cezalı popup - sadece kırmızı kart varsa göster
+        if (cezali) {
+            const cezaliDiv = document.createElement('div');
+            cezaliDiv.style.cssText = 'color:#ffeb3b; font-size:14px; font-weight:700; text-align:center; margin-top:10px;';
+            cezaliDiv.textContent = 'Gelecek Maç Cezalı';
+            panel.appendChild(cezaliDiv);
+        }
+        buttonElement.style.position = 'relative';
+        buttonElement.appendChild(panel);
+        setTimeout(() => {
+            document.addEventListener('click', function closePanel(e) {
+                if (!panel.contains(e.target) && !buttonElement.contains(e.target)) {
+                    panel.remove();
+                    document.removeEventListener('click', closePanel);
+                }
+            });
+        }, 100);
+    }
+
+    // Oyuncu paneli (sadece forma numarası, açılır panelde geniş butonlar, kart sınırı kontrolü)
+    function createOyuncularPanel(team) {
+        const { evOyuncular, depOyuncular } = loadEtkilesimVerileri();
+        const oyuncular = team === 'ev' ? evOyuncular : depOyuncular;
+        const panelId = team === 'ev' ? 'ev-oyuncular-list' : 'dep-oyuncular-list';
+        const container = document.getElementById(panelId);
+        if (!container) { console.error(`${team} panel container bulunamadı!`); return; }
+        container.innerHTML = '';
+        if (oyuncular.length === 0) {
+            const noPlayersDiv = document.createElement('div');
+            noPlayersDiv.style.cssText = 'color:#ccc; text-align:center; padding:20px; font-style:italic;';
+            noPlayersDiv.textContent = 'Henüz oyuncu verisi girilmemiş. Lütfen ayarlar sayfasından oyuncu bilgilerini girin.';
+            container.appendChild(noPlayersDiv);
+            return;
+        }
+        oyuncular.sort((a, b) => parseInt(a.number) - parseInt(b.number));
+        const buttonsContainer = document.createElement('div');
+        buttonsContainer.style.cssText = 'display:flex; flex-wrap:wrap; gap:6px; justify-content:center; position:relative;';
+        oyuncular.forEach(player => {
+            const playerBtn = document.createElement('button');
+            playerBtn.textContent = player.number;
+            playerBtn.style.cssText = 'background:linear-gradient(135deg, #4caf50 0%, #45a049 100%); color:#fff; border:none; border-radius:8px; padding:10px 14px; font-size:16px; cursor:pointer; font-weight:700; box-shadow:0 3px 8px rgba(0,0,0,0.3); transition:all 0.3s ease; min-width:45px; position:relative; transform:scale(1);';
+            playerBtn.onmouseenter = () => { playerBtn.style.transform = 'scale(1.05)'; playerBtn.style.boxShadow = '0 4px 12px rgba(0,0,0,0.4)'; };
+            playerBtn.onmouseleave = () => { playerBtn.style.transform = 'scale(1)'; playerBtn.style.boxShadow = '0 3px 8px rgba(0,0,0,0.3)'; };
+            playerBtn.onclick = () => showPlayerInteractionPanel(player, team, playerBtn);
+            buttonsContainer.appendChild(playerBtn);
+        });
+        container.appendChild(buttonsContainer);
+    }
+
+    // Oyuncu etkileşim paneli (görseldeki gibi, kart sınırı kontrolü, istatistik güncelleme)
+    function showPlayerInteractionPanel(player, team, buttonElement) {
+        const existingPanels = document.querySelectorAll('.player-interaction-panel');
+        existingPanels.forEach(panel => panel.remove());
+        const panel = document.createElement('div');
+        panel.className = 'player-interaction-panel';
+        panel.style.cssText = `
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #232323 0%, #191919 100%);
+            border: 2px solid #555;
+            border-radius: 12px;
+            padding: 24px 24px 20px 24px;
+            z-index: 2000;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.7);
+            min-width: 370px;
+            max-width: 95vw;
+            white-space:normal;
+            animation: popupFadeIn 0.3s ease-out;
+        `;
+        const playerInfo = document.createElement('div');
+        playerInfo.style.cssText = 'color:#fff; font-size:17px; font-weight:bold; text-align:center; margin-bottom:14px; border-bottom:1px solid #555; padding-bottom:8px;';
+        playerInfo.textContent = `${player.number} - ${player.name}`;
+        panel.appendChild(playerInfo);
+        const buttonsContainer = document.createElement('div');
+        buttonsContainer.style.cssText = 'display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-bottom:8px;';
+        // Kart sınırı kontrolü - sadece kırmızı kart varsa cezalı
+        const teamSettings = JSON.parse(localStorage.getItem('teamSettings') || '{}');
+        const isYellowCardLimitChecked = checkYellowCardLimitStatus(player, teamSettings);
+        const cezali = player.cards.kirmizi > 0; // Sadece kırmızı kart varsa cezalı
+        // Kart butonları
+        const sariBtn = document.createElement('button');
+        sariBtn.textContent = 'Sarı';
+        sariBtn.style.cssText = 'background:#ffe066; color:#222; border:none; border-radius:4px; padding:8px 24px; font-size:16px; font-weight:700;';
+        sariBtn.disabled = cezali;
+        sariBtn.onclick = () => { handleCard(player.id, 'sari'); panel.remove(); };
+        const ikinciSariBtn = document.createElement('button');
+        ikinciSariBtn.textContent = '2. Sarı';
+        ikinciSariBtn.style.cssText = 'background:#b8860b; color:#fff; border:none; border-radius:4px; padding:8px 24px; font-size:16px; font-weight:700;';
+        ikinciSariBtn.disabled = cezali;
+        ikinciSariBtn.onclick = () => { handleCard(player.id, 'ikinciSari'); panel.remove(); };
+        const kirmiziBtn = document.createElement('button');
+        kirmiziBtn.textContent = 'Kırmızı';
+        kirmiziBtn.style.cssText = 'background:#e74c3c; color:#fff; border:none; border-radius:4px; padding:8px 24px; font-size:16px; font-weight:700;';
+        kirmiziBtn.disabled = cezali;
+        kirmiziBtn.onclick = () => { handleCard(player.id, 'kirmizi'); panel.remove(); };
+        // Gol, asist, KK gol butonları
+        const golBtn = document.createElement('button');
+        golBtn.textContent = 'Gol';
+        golBtn.style.cssText = 'background:linear-gradient(135deg, #4caf50 0%, #45a049 100%); color:#fff; border:none; border-radius:4px; padding:8px 24px; font-size:16px; font-weight:700;';
+        golBtn.onclick = () => { handleStat(player.id, 'gol'); panel.remove(); };
+        const asistBtn = document.createElement('button');
+        asistBtn.textContent = 'Asist';
+        asistBtn.style.cssText = 'background:linear-gradient(135deg, #2196f3 0%, #1976D2 100%); color:#fff; border:none; border-radius:4px; padding:8px 24px; font-size:16px; font-weight:700;';
+        asistBtn.onclick = () => { handleStat(player.id, 'asist'); panel.remove(); };
+        const kendiKalesineBtn = document.createElement('button');
+        kendiKalesineBtn.textContent = 'KK Gol';
+        kendiKalesineBtn.style.cssText = 'background:linear-gradient(135deg, #9c27b0 0%, #7b1fa2 100%); color:#fff; border:none; border-radius:4px; padding:8px 24px; font-size:16px; font-weight:700;';
+        kendiKalesineBtn.onclick = () => { handleStat(player.id, 'kendiKalesine'); panel.remove(); };
+        // Bilgi butonu
+        const bilgiBtn = document.createElement('button');
+        bilgiBtn.textContent = 'Bilgi';
+        bilgiBtn.style.cssText = 'background:#d7b85b; color:#232323; border:none; border-radius:4px; padding:8px 24px; font-size:16px; font-weight:700;';
+        bilgiBtn.onclick = () => { showPlayerStats(player, team); panel.remove(); };
+        buttonsContainer.appendChild(sariBtn);
+        buttonsContainer.appendChild(ikinciSariBtn);
+        buttonsContainer.appendChild(kirmiziBtn);
+        buttonsContainer.appendChild(golBtn);
+        buttonsContainer.appendChild(asistBtn);
+        buttonsContainer.appendChild(kendiKalesineBtn);
+        buttonsContainer.appendChild(bilgiBtn);
+        panel.appendChild(buttonsContainer);
+        // Cezalı popup - sadece kırmızı kart varsa göster
+        if (cezali) {
+            const cezaliDiv = document.createElement('div');
+            cezaliDiv.style.cssText = 'color:#ffeb3b; font-size:15px; font-weight:700; text-align:center; margin-top:12px;';
+            cezaliDiv.textContent = 'Gelecek Maç Cezalı';
+            panel.appendChild(cezaliDiv);
+        }
+        document.body.appendChild(panel);
+        setTimeout(() => {
+            document.addEventListener('click', function closePanel(e) {
+                if (!panel.contains(e.target)) {
+                    panel.remove();
+                    document.removeEventListener('click', closePanel);
+                }
+            });
+        }, 100);
+    }
+
+    // handleCard fonksiyonu: kart sınırı ve kırmızı kontrolü, 2. sarı kart kırmızıya eklenmesi, istatistik güncelleme
+    function handleCard(personId, cardType) {
+        const { evTeknikEkip, depTeknikEkip, evOyuncular, depOyuncular } = loadEtkilesimVerileri();
+        const allPeople = [...evTeknikEkip, ...depTeknikEkip, ...evOyuncular, ...depOyuncular];
+        const person = allPeople.find(p => p.id === personId);
+        if (!person) return;
+        const isStaff = evTeknikEkip.includes(person) || depTeknikEkip.includes(person);
+        const team = personId.startsWith('ev_') ? 'ev' : 'dep';
+        
+        // Ayarlardan sarı kart sınırı kutusu durumunu kontrol et
+        const teamSettings = JSON.parse(localStorage.getItem('teamSettings') || '{}');
+        const isYellowCardLimitChecked = checkYellowCardLimitStatus(person, teamSettings);
+        
+        if (cardType === 'sari') {
+            // Sarı kart: Sadece sarı kart sayısını artır
+            if (!person.cards) person.cards = { sari: 0, ikinciSari: 0, kirmizi: 0 };
+            person.cards.sari = (parseInt(person.cards.sari) || 0) + 1;
+            console.log(`🎯 ${person.name} sarı kart aldı. Yeni kart durumu:`, person.cards);
+            addOlay(`${person.name} (${person.number || person.role}) - Sarı Kart`, getCurrentTime());
+            
+            // Sarı kart sınırı kutusu işaretliyse direkt ceza ver
+            if (isYellowCardLimitChecked) {
+                showCardPopup(person.name, 'Sarı Kart', team, 2500);
+                setTimeout(() => {
+                    showCardPopup(person.name, 'Gelecek Maç Cezalı', team, 2500);
+                }, 2500);
+            } else {
+                showCardPopup(person.name, 'Sarı Kart', team, 5000);
+            }
+            
+            if (!isStaff) {
+                console.log('🔄 updateCardStats çağrılıyor (sarı kart)');
+                updateCardStats();
+            }
+        } else if (cardType === 'ikinciSari') {
+            // 2. Sarı kart: Sarı kart sayısını artır + kırmızı kart ekle (futbol kuralları)
+            if (!person.cards) person.cards = { sari: 0, ikinciSari: 0, kirmizi: 0 };
+            person.cards.sari = (parseInt(person.cards.sari) || 0) + 1;
+            person.cards.ikinciSari = (parseInt(person.cards.ikinciSari) || 0) + 1;
+            person.cards.kirmizi = (parseInt(person.cards.kirmizi) || 0) + 1;
+            console.log(`🎯 ${person.name} 2. sarı kart aldı. Yeni kart durumu:`, person.cards);
+            addOlay(`${person.name} (${person.number || person.role}) - 2. Sarı Kart (Kırmızı)`, getCurrentTime());
+            showCardPopup(person.name, '2. Sarı Kart (Kırmızı)', team, 2500);
+            setTimeout(() => {
+                showCardPopup(person.name, 'Gelecek Maç Cezalı', team, 2500);
+            }, 2500);
+            if (!isStaff) {
+                console.log('🔄 updateCardStats çağrılıyor (2. sarı kart)');
+                updateCardStats();
+            }
+        } else if (cardType === 'kirmizi') {
+            // Direkt kırmızı kart: Sadece kırmızı kart sayısını artır
+            if (!person.cards) person.cards = { sari: 0, ikinciSari: 0, kirmizi: 0 };
+            person.cards.kirmizi = (parseInt(person.cards.kirmizi) || 0) + 1;
+            console.log(`🎯 ${person.name} kırmızı kart aldı. Yeni kart durumu:`, person.cards);
+            addOlay(`${person.name} (${person.number || person.role}) - Kırmızı Kart`, getCurrentTime());
+            showCardPopup(person.name, 'Kırmızı Kart', team, 2500);
+            setTimeout(() => {
+                showCardPopup(person.name, 'Gelecek Maç Cezalı', team, 2500);
+            }, 2500);
+            if (!isStaff) {
+                console.log('🔄 updateCardStats çağrılıyor (kırmızı kart)');
+                updateCardStats();
+            }
+        }
+        saveEtkilesimVerileri();
+        createTeknikEkipPanel('ev');
+        createTeknikEkipPanel('dep');
+        createOyuncularPanel('ev');
+        createOyuncularPanel('dep');
+    }
+    
+    // Sarı kart sınırı kutusu durumunu kontrol et
+    function checkYellowCardLimitStatus(person, teamSettings) {
+        // Oyuncu ise forma numarasına göre kontrol et
+        if (person.number) {
+            const team = person.id.startsWith('ev_') ? 'homeTeam' : 'awayTeam';
+            if (teamSettings[team] && teamSettings[team].squad) {
+                const squad = teamSettings[team].squad;
+                
+                // Tüm tabloları kontrol et
+                for (const tableName in squad) {
+                    const players = squad[tableName];
+                    if (Array.isArray(players)) {
+                        const player = players.find(p => p.number === person.number);
+                        if (player && player.yellowCard) {
+                            return true; // Sarı kart sınırı kutusu işaretli
+                        }
+                    }
+                }
+            }
+        }
+        
+        // Teknik ekip ise isme göre kontrol et
+        if (person.role) {
+            if (teamSettings.coaches) {
+                const coaches = teamSettings.coaches;
+                const personName = person.name;
+                
+                if ((coaches.homeCoachName === personName && coaches.homeCoachYellow) ||
+                    (coaches.awayCoachName === personName && coaches.awayCoachYellow) ||
+                    (coaches.homeAssistantCoachName === personName && coaches.homeAssistantCoachYellow) ||
+                    (coaches.awayAssistantCoachName === personName && coaches.awayAssistantCoachYellow)) {
+                    return true; // Sarı kart sınırı kutusu işaretli
+                }
+            }
+        }
+        
+        return false; // Sarı kart sınırı kutusu işaretli değil
+    }
+
+    // updateCardStats fonksiyonu: Futbol kurallarına göre kart istatistiklerini güncelle
+    function updateCardStats() {
+        console.log('=== updateCardStats BAŞLADI ===');
+        
+        try {
+            // localStorage'dan güncel etkileşim verilerini al
+            const etkilesimVerileri = JSON.parse(localStorage.getItem('etkilesimVerileri') || '{}');
+            console.log('Etkileşim verileri:', etkilesimVerileri);
+            
+            // Oyuncu verilerini yükle
+            const { evTeknikEkip, depTeknikEkip, evOyuncular, depOyuncular } = loadEtkilesimVerileri();
+            console.log('Ev oyuncuları sayısı:', evOyuncular.length);
+            console.log('Dep oyuncuları sayısı:', depOyuncular.length);
+            
+            let evSari = 0, evKirmizi = 0, depSari = 0, depKirmizi = 0;
+            
+            // Ev sahibi oyuncuların kartlarını say
+            evOyuncular.forEach((player, index) => {
+                console.log(`Ev oyuncu ${index + 1}:`, player);
+                
+                // localStorage'dan güncel kart verilerini al
+                const playerData = etkilesimVerileri[player.id];
+                console.log(`${player.name} (${player.id}) localStorage verisi:`, playerData);
+                
+                if (playerData && playerData.cards) {
+                    const sari = parseInt(playerData.cards.sari) || 0;
+                    const kirmizi = parseInt(playerData.cards.kirmizi) || 0;
+                    const ikinciSari = parseInt(playerData.cards.ikinciSari) || 0;
+                    
+                    evSari += sari;
+                    evKirmizi += kirmizi;
+                    
+                    // 2. sarı kart kırmızıya eklenir (futbol kuralları)
+                    if (ikinciSari > 0) {
+                        evKirmizi += ikinciSari;
+                    }
+                    
+                    console.log(`${player.name} kartları: Sarı=${sari}, Kırmızı=${kirmizi}, 2.Sarı=${ikinciSari}`);
+                } else {
+                    console.log(`${player.name} için kart verisi bulunamadı`);
+                }
+            });
+            
+            // Deplasman oyuncuların kartlarını say
+            depOyuncular.forEach((player, index) => {
+                console.log(`Dep oyuncu ${index + 1}:`, player);
+                
+                // localStorage'dan güncel kart verilerini al
+                const playerData = etkilesimVerileri[player.id];
+                console.log(`${player.name} (${player.id}) localStorage verisi:`, playerData);
+                
+                if (playerData && playerData.cards) {
+                    const sari = parseInt(playerData.cards.sari) || 0;
+                    const kirmizi = parseInt(playerData.cards.kirmizi) || 0;
+                    const ikinciSari = parseInt(playerData.cards.ikinciSari) || 0;
+                    
+                    depSari += sari;
+                    depKirmizi += kirmizi;
+                    
+                    // 2. sarı kart kırmızıya eklenir (futbol kuralları)
+                    if (ikinciSari > 0) {
+                        depKirmizi += ikinciSari;
+                    }
+                    
+                    console.log(`${player.name} kartları: Sarı=${sari}, Kırmızı=${kirmizi}, 2.Sarı=${ikinciSari}`);
+                } else {
+                    console.log(`${player.name} için kart verisi bulunamadı`);
+                }
+            });
+            
+            console.log('HESAPLANAN TOPLAM KARTLAR:', { evSari, evKirmizi, depSari, depKirmizi });
+            
+            // İstatistik panelindeki kart sayılarını güncelle
+            const evSariInput = document.getElementById('panel_ev_sari');
+            const evKirmiziInput = document.getElementById('panel_ev_kirmizi');
+            const depSariInput = document.getElementById('panel_dep_sari');
+            const depKirmiziInput = document.getElementById('panel_dep_kirmizi');
+            
+            console.log('BULUNAN INPUT ELEMENTLERİ:');
+            console.log('- evSariInput:', evSariInput);
+            console.log('- evKirmiziInput:', evKirmiziInput);
+            console.log('- depSariInput:', depSariInput);
+            console.log('- depKirmiziInput:', depKirmiziInput);
+            
+            // Input değerlerini güncelle
+            if (evSariInput) {
+                evSariInput.value = evSari;
+                console.log('✅ Ev sarı input güncellendi:', evSari);
+            } else {
+                console.log('❌ Ev sarı input bulunamadı!');
+            }
+            
+            if (evKirmiziInput) {
+                evKirmiziInput.value = evKirmizi;
+                console.log('✅ Ev kırmızı input güncellendi:', evKirmizi);
+            } else {
+                console.log('❌ Ev kırmızı input bulunamadı!');
+            }
+            
+            if (depSariInput) {
+                depSariInput.value = depSari;
+                console.log('✅ Dep sarı input güncellendi:', depSari);
+            } else {
+                console.log('❌ Dep sarı input bulunamadı!');
+            }
+            
+            if (depKirmiziInput) {
+                depKirmiziInput.value = depKirmizi;
+                console.log('✅ Dep kırmızı input güncellendi:', depKirmizi);
+            } else {
+                console.log('❌ Dep kırmızı input bulunamadı!');
+            }
+            
+            // Panel istatistiklerini kaydet
+            savePanelStats();
+            console.log('✅ Panel istatistikleri kaydedildi');
+            
+        } catch (error) {
+            console.error('❌ updateCardStats hatası:', error);
+        }
+        
+        console.log('=== updateCardStats TAMAMLANDI ===');
+    }
+
+    // İstatistik işleme fonksiyonu
+    function handleStat(playerId, statType) {
+        const { evTeknikEkip, depTeknikEkip, evOyuncular, depOyuncular } = loadEtkilesimVerileri();
+        const allPeople = [...evTeknikEkip, ...depTeknikEkip, ...evOyuncular, ...depOyuncular];
+        const player = allPeople.find(p => p.id === playerId);
+        
+        if (!player || !player.stats) return;
+        
+        if (statType === 'gol') {
+            player.stats.gol++;
+            addOlay(`${player.name} (${player.number}) - Gol`, getCurrentTime());
+            
+            // Gol popup'ını göster
+            const team = playerId.startsWith('ev_') ? 'ev' : 'dep';
+            showCardPopup(player.name, 'GOL!', team, 5000);
+            
+            // Skoru güncelle
+            if (playerId.startsWith('ev_')) {
+                const currentScore = parseInt(localStorage.getItem('evSkor') || '0');
+                localStorage.setItem('evSkor', (currentScore + 1).toString());
+            } else {
+                const currentScore = parseInt(localStorage.getItem('deplasmanSkor') || '0');
+                localStorage.setItem('deplasmanSkor', (currentScore + 1).toString());
+            }
+            
+            // Ayarlardaki gol sayısını güncelle
+            updatePlayerStatsInSettings(playerId, 'gol');
+            
+        } else if (statType === 'asist') {
+            player.stats.asist++;
+            addOlay(`${player.name} (${player.number}) - Asist`, getCurrentTime());
+            
+            // Ayarlardaki asist sayısını güncelle
+            updatePlayerStatsInSettings(playerId, 'asist');
+            
+        } else if (statType === 'kendiKalesine') {
+            player.stats.kendiKalesine++;
+            addOlay(`${player.name} (${player.number}) - Kendi Kalesine Gol`, getCurrentTime());
+            
+            // Kendi kalesine gol popup'ını göster - rakip takım logosu ile
+            const team = playerId.startsWith('ev_') ? 'ev' : 'dep';
+            showKKPopup(player.name, team, 5000);
+            
+            // Rakip takımın skorunu artır
+            if (playerId.startsWith('ev_')) {
+                const currentScore = parseInt(localStorage.getItem('deplasmanSkor') || '0');
+                localStorage.setItem('deplasmanSkor', (currentScore + 1).toString());
+            } else {
+                const currentScore = parseInt(localStorage.getItem('evSkor') || '0');
+                localStorage.setItem('evSkor', (currentScore + 1).toString());
+            }
+        }
+        
+        // Verileri kaydet
+        saveEtkilesimVerileri();
+        
+        // Scoreboard'u güncelle
+        updateScoreboardModern();
+        
+        // Panelleri yeniden oluştur
+        createTeknikEkipPanel('ev');
+        createTeknikEkipPanel('dep');
+        createOyuncularPanel('ev');
+        createOyuncularPanel('dep');
+    }
+
+    // Ayarlardaki oyuncu istatistiklerini güncelle
+    function updatePlayerStatsInSettings(playerId, statType) {
+        const teamSettings = JSON.parse(localStorage.getItem('teamSettings') || '{}');
+        const [team, number] = playerId.split('_');
+        
+        if (team === 'ev' && teamSettings.homeTeam && teamSettings.homeTeam.squad) {
+            const squad = teamSettings.homeTeam.squad;
+            
+            // Tüm tabloları kontrol et
+            Object.keys(squad).forEach(tableName => {
+                const players = squad[tableName];
+                if (Array.isArray(players)) {
+                    const player = players.find(p => p.number === number);
+                    if (player) {
+                        if (statType === 'gol') {
+                            player.goal = (parseInt(player.goal) || 0) + 1;
+                            console.log(`✅ Ev sahibi ${player.name} (${number}) gol sayısı güncellendi: ${player.goal}`);
+                        } else if (statType === 'asist') {
+                            player.assist = (parseInt(player.assist) || 0) + 1;
+                            console.log(`✅ Ev sahibi ${player.name} (${number}) asist sayısı güncellendi: ${player.assist}`);
+                        }
+                    }
+                }
+            });
+        } else if (team === 'dep' && teamSettings.awayTeam && teamSettings.awayTeam.squad) {
+            const squad = teamSettings.awayTeam.squad;
+            
+            // Tüm tabloları kontrol et
+            Object.keys(squad).forEach(tableName => {
+                const players = squad[tableName];
+                if (Array.isArray(players)) {
+                    const player = players.find(p => p.number === number);
+                    if (player) {
+                        if (statType === 'gol') {
+                            player.goal = (parseInt(player.goal) || 0) + 1;
+                            console.log(`✅ Deplasman ${player.name} (${number}) gol sayısı güncellendi: ${player.goal}`);
+                        } else if (statType === 'asist') {
+                            player.assist = (parseInt(player.assist) || 0) + 1;
+                            console.log(`✅ Deplasman ${player.name} (${number}) asist sayısı güncellendi: ${player.assist}`);
+                        }
+                    }
+                }
+            });
+        }
+        
+        localStorage.setItem('teamSettings', JSON.stringify(teamSettings));
+        console.log(`💾 Ayarlar menüsü güncellendi - ${statType} istatistiği kaydedildi`);
+    }
+
+    // Kart istatistiklerini güncelle (futbol kurallarına uygun)
+    function updateCardStats() {
+        const { evTeknikEkip, depTeknikEkip, evOyuncular, depOyuncular } = loadEtkilesimVerileri();
+        
+        let evSari = 0, evKirmizi = 0, depSari = 0, depKirmizi = 0;
+        
+        evOyuncular.forEach(player => {
+            evSari += player.cards.sari;
+            evKirmizi += player.cards.kirmizi;
+            if (player.cards.ikinciSari) evKirmizi += player.cards.ikinciSari; // 2. sarı kırmızıya eklenir
+        });
+        
+        depOyuncular.forEach(player => {
+            depSari += player.cards.sari;
+            depKirmizi += player.cards.kirmizi;
+            if (player.cards.ikinciSari) depKirmizi += player.cards.ikinciSari;
+        });
+        
+        // İstatistik panelindeki kart sayılarını güncelle
+        const evSariInput = document.getElementById('panel_ev_sari');
+        const evKirmiziInput = document.getElementById('panel_ev_kirmizi');
+        const depSariInput = document.getElementById('panel_dep_sari');
+        const depKirmiziInput = document.getElementById('panel_dep_kirmizi');
+        
+        if (evSariInput) evSariInput.value = evSari;
+        if (evKirmiziInput) evKirmiziInput.value = evKirmizi;
+        if (depSariInput) depSariInput.value = depSari;
+        if (depKirmiziInput) depKirmiziInput.value = depKirmizi;
+        
+        // Panel istatistiklerini kaydet
+        savePanelStats();
+    }
+
+    // Kart istatistiklerini sıfırla
+    function resetCardStats() {
+        // İstatistik panelindeki kart sayılarını sıfırla
+        const evSariInput = document.getElementById('panel_ev_sari');
+        const evKirmiziInput = document.getElementById('panel_ev_kirmizi');
+        const depSariInput = document.getElementById('panel_dep_sari');
+        const depKirmiziInput = document.getElementById('panel_dep_kirmizi');
+        
+        if (evSariInput) evSariInput.value = '0';
+        if (evKirmiziInput) evKirmiziInput.value = '0';
+        if (depSariInput) depSariInput.value = '0';
+        if (depKirmiziInput) depKirmiziInput.value = '0';
+        
+        // Panel istatistiklerini kaydet
+        savePanelStats();
+    }
+
+    // İstatistikleri sıfırla
+    function resetIstatistikler() {
+        // Gol sayılarını sıfırla
+        const evGolInput = document.getElementById('panel_ev_gol');
+        const depGolInput = document.getElementById('panel_dep_gol');
+        
+        if (evGolInput) evGolInput.value = '0';
+        if (depGolInput) depGolInput.value = '0';
+        
+        // Skorları sıfırla
+        localStorage.setItem('evSkor', '0');
+        localStorage.setItem('deplasmanSkor', '0');
+        
+        // Scoreboard'u güncelle
+        updateScoreboardModern();
+        
+        // Panel istatistiklerini kaydet
+        savePanelStats();
+    }
+
+    // Verileri kaydet
+    function saveEtkilesimVerileri() {
+        console.log('💾 saveEtkilesimVerileri başladı');
+        
+        try {
+            const { evTeknikEkip, depTeknikEkip, evOyuncular, depOyuncular } = loadEtkilesimVerileri();
+            const allPeople = [...evTeknikEkip, ...depTeknikEkip, ...evOyuncular, ...depOyuncular];
+            const currentEtkilesimVerileri = JSON.parse(localStorage.getItem('etkilesimVerileri') || '{}');
+            
+            console.log('Kaydedilecek kişi sayısı:', allPeople.length);
+            
+            allPeople.forEach(person => {
+                // Kart verilerini güvenli şekilde hazırla
+                const cards = person.cards || { sari: 0, ikinciSari: 0, kirmizi: 0 };
+                const stats = person.stats || { gol: 0, asist: 0, kendiKalesine: 0 };
+                
+                currentEtkilesimVerileri[person.id] = {
+                    cards: {
+                        sari: parseInt(cards.sari) || 0,
+                        ikinciSari: parseInt(cards.ikinciSari) || 0,
+                        kirmizi: parseInt(cards.kirmizi) || 0
+                    },
+                    stats: {
+                        gol: parseInt(stats.gol) || 0,
+                        asist: parseInt(stats.asist) || 0,
+                        kendiKalesine: parseInt(stats.kendiKalesine) || 0
+                    }
+                };
+                
+                console.log(`💾 ${person.name} verisi kaydedildi:`, currentEtkilesimVerileri[person.id]);
+            });
+            
+            localStorage.setItem('etkilesimVerileri', JSON.stringify(currentEtkilesimVerileri));
+            console.log('✅ Etkileşim verileri localStorage\'a kaydedildi');
+            
+        } catch (error) {
+            console.error('❌ saveEtkilesimVerileri hatası:', error);
+        }
+    }
+
+    // Kart popup göster
+    function showCardPopup(name, cardType, team, duration = 5000) {
+        const { evLogo, depLogo } = getTeamLogos();
+        const popup = document.getElementById('etkilesim-popup');
+        let html = '';
+        if (team === 'ev') {
+            html = `<img class='popup-logo' src='${evLogo}' alt='Logo'><div class='popup-content'>${name}<br><span style='font-size:1.05rem;color:#D7B85B;'>${cardType}</span></div>`;
+        } else {
+            html = `<div class='popup-content'>${name}<br><span style='font-size:1.05rem;color:#D7B85B;'>${cardType}</span></div><img class='popup-logo' src='${depLogo}' alt='Logo'>`;
+        }
+        popup.innerHTML = html;
+        popup.style.display = 'flex';
+        requestAnimationFrame(() => popup.classList.add('active'));
+        setTimeout(() => {
+            popup.classList.remove('active');
+            setTimeout(() => { popup.style.display = 'none'; }, 400);
+        }, duration);
+    }
+
+    // Kendi kalesine gol popup göster - rakip takım logosu ile
+    function showKKPopup(playerName, team, duration = 5000) {
+        const { evLogo, depLogo } = getTeamLogos();
+        const popup = document.getElementById('etkilesim-popup');
+        let html = '';
+        
+        // Kendi kalesine golde rakip takımın logosu gösterilir
+        if (team === 'ev') {
+            // Ev sahibi oyuncu KK attığında deplasman logosu sağda
+            html = `<div class='popup-content'>${playerName} (KK)<br><span style='font-size:1.05rem;color:#D7B85B;'>GOL!</span></div><img class='popup-logo' src='${depLogo}' alt='Logo'>`;
+        } else {
+            // Deplasman oyuncu KK attığında ev sahibi logosu solda
+            html = `<img class='popup-logo' src='${evLogo}' alt='Logo'><div class='popup-content'>${playerName} (KK)<br><span style='font-size:1.05rem;color:#D7B85B;'>GOL!</span></div>`;
+        }
+        
+        popup.innerHTML = html;
+        popup.style.display = 'flex';
+        requestAnimationFrame(() => popup.classList.add('active'));
+        setTimeout(() => {
+            popup.classList.remove('active');
+            setTimeout(() => { popup.style.display = 'none'; }, 400);
+        }, duration);
+    }
+
+    // Teknik ekip bilgilerini göster
+    function showStaffInfo(staff, team) {
+        const { evLogo, depLogo } = getTeamLogos();
+        const popup = document.getElementById('etkilesim-popup');
+        let html = '';
+        if (team === 'ev') {
+            html = `<img class='popup-logo' src='${evLogo}' alt='Logo'><div class='popup-content'>${staff.name}<br><span style='font-size:1.05rem;color:#D7B85B;'>${staff.role}</span></div>`;
+        } else {
+            html = `<div class='popup-content'>${staff.name}<br><span style='font-size:1.05rem;color:#D7B85B;'>${staff.role}</span></div><img class='popup-logo' src='${depLogo}' alt='Logo'>`;
+        }
+        popup.innerHTML = html;
+        popup.style.display = 'flex';
+        requestAnimationFrame(() => popup.classList.add('active'));
+        setTimeout(() => {
+            popup.classList.remove('active');
+            setTimeout(() => { popup.style.display = 'none'; }, 400);
+        }, 5000);
+    }
+
+    // Oyuncu istatistiklerini göster
+    function showPlayerStats(player, team) {
+        const { evLogo, depLogo } = getTeamLogos();
+        let logoHtml = '';
+        let statsHtml = '';
+        
+        // En güncel verileri al
+        const teamSettings = JSON.parse(localStorage.getItem('teamSettings') || '{}');
+        const [teamType, number] = player.id.split('_');
+        let currentGol = player.stats?.gol || 0;
+        let currentAsist = player.stats?.asist || 0;
+        let currentMac = player.match || 0;
+        
+        // Ayarlardaki güncel verileri kontrol et
+        if (teamType === 'ev' && teamSettings.homeTeam && teamSettings.homeTeam.squad) {
+            Object.keys(teamSettings.homeTeam.squad).forEach(tableName => {
+                const players = teamSettings.homeTeam.squad[tableName];
+                if (Array.isArray(players)) {
+                    const settingsPlayer = players.find(p => p.number === number);
+                    if (settingsPlayer) {
+                        currentGol = parseInt(settingsPlayer.goal) || 0;
+                        currentAsist = parseInt(settingsPlayer.assist) || 0;
+                        currentMac = parseInt(settingsPlayer.match) || 0;
+                    }
+                }
+            });
+        } else if (teamType === 'dep' && teamSettings.awayTeam && teamSettings.awayTeam.squad) {
+            Object.keys(teamSettings.awayTeam.squad).forEach(tableName => {
+                const players = teamSettings.awayTeam.squad[tableName];
+                if (Array.isArray(players)) {
+                    const settingsPlayer = players.find(p => p.number === number);
+                    if (settingsPlayer) {
+                        currentGol = parseInt(settingsPlayer.goal) || 0;
+                        currentAsist = parseInt(settingsPlayer.assist) || 0;
+                        currentMac = parseInt(settingsPlayer.match) || 0;
+                    }
+                }
+            });
+        }
+        
+        statsHtml = `<span style='font-size:0.95rem;color:#D7B85B;'>Maç: ${currentMac} | Gol: ${currentGol} | Asist: ${currentAsist}</span>`;
+        let html = '';
+        if (team === 'ev') {
+            logoHtml = `<img class='popup-logo' src='${evLogo}' alt='Logo' style='margin-right:10px;'>`;
+            html = `${logoHtml}<div class='popup-content' style='font-size:0.95rem;'>${player.name}<br>${statsHtml}</div>`;
+        } else {
+            logoHtml = `<img class='popup-logo' src='${depLogo}' alt='Logo' style='margin-left:10px;'>`;
+            html = `<div class='popup-content' style='font-size:0.95rem;'>${player.name}<br>${statsHtml}</div>${logoHtml}`;
+        }
+        const popup = document.getElementById('etkilesim-popup');
+        popup.innerHTML = html;
+        popup.style.display = 'flex';
+        requestAnimationFrame(() => popup.classList.add('active'));
+        setTimeout(() => {
+            popup.classList.remove('active');
+            setTimeout(() => { popup.style.display = 'none'; }, 400);
+        }, 5000);
+    }
+
+    // Son 5 maç göster
+    function showLast5Matches(team) {
+        const { evLogo, depLogo } = getTeamLogos();
+        const teamSettings = JSON.parse(localStorage.getItem('teamSettings') || '{}');
+        let last5Matches = '-----';
+        if (team === 'ev' && teamSettings.homeTeam && teamSettings.homeTeam.last5Matches) {
+            last5Matches = teamSettings.homeTeam.last5Matches.join('');
+        } else if (team === 'dep' && teamSettings.awayTeam && teamSettings.awayTeam.last5Matches) {
+            last5Matches = teamSettings.awayTeam.last5Matches.join('');
+        }
+        const popup = document.getElementById('etkilesim-popup');
+        let html = '';
+        if (team === 'ev') {
+            html = `<img class='popup-logo' src='${evLogo}' alt='Logo'><div class='popup-content'>SON 5 MAÇ<br><span style='font-size:1.05rem;color:#D7B85B;'>${last5Matches}</span></div>`;
+        } else {
+            html = `<div class='popup-content'>SON 5 MAÇ<br><span style='font-size:1.05rem;color:#D7B85B;'>${last5Matches}</span></div><img class='popup-logo' src='${depLogo}' alt='Logo'>`;
+        }
+        popup.innerHTML = html;
+        popup.style.display = 'flex';
+        requestAnimationFrame(() => popup.classList.add('active'));
+        setTimeout(() => {
+            popup.classList.remove('active');
+            setTimeout(() => { popup.style.display = 'none'; }, 400);
+        }, 5000);
+    }
+
+    // Oyuncu Değişikliği Fonksiyonları
+    let evDegisiklikSayisi = 0;
+    let depDegisiklikSayisi = 0;
+    
+    // Değişiklik sayılarını localStorage'dan yükle
+    function loadDegisiklikSayilari() {
+        evDegisiklikSayisi = parseInt(localStorage.getItem('evDegisiklikSayisi') || '0');
+        depDegisiklikSayisi = parseInt(localStorage.getItem('depDegisiklikSayisi') || '0');
+        updateDegisiklikSayilari();
+    }
+    
+    // Değişiklik sayılarını güncelle
+    function updateDegisiklikSayilari() {
+        document.getElementById('ev-degisiklik-sayi').textContent = `${evDegisiklikSayisi}/5`;
+        document.getElementById('dep-degisiklik-sayi').textContent = `${depDegisiklikSayisi}/5`;
+    }
+    
+    // Değişiklik sayılarını localStorage'a kaydet
+    function saveDegisiklikSayilari() {
+        localStorage.setItem('evDegisiklikSayisi', evDegisiklikSayisi.toString());
+        localStorage.setItem('depDegisiklikSayisi', depDegisiklikSayisi.toString());
+    }
+    
+    // Oyuncu listelerini dropdown'lara yükle
+    function loadOyuncuDropdowns() {
+        const { evOyuncular, depOyuncular } = loadEtkilesimVerileri();
+        
+        // Ev sahibi dropdown'ları
+        const evCikanSelect = document.getElementById('ev-cikan-oyuncu');
+        const evGirenSelect = document.getElementById('ev-giren-oyuncu');
+        
+        if (evCikanSelect && evGirenSelect) {
+            evCikanSelect.innerHTML = '<option value="">Oyuncu Seçin</option>';
+            evGirenSelect.innerHTML = '<option value="">Yedek Oyuncu Seçin</option>';
+            
+            // Çıkan oyuncu listesi - tüm oyuncular
+            evOyuncular.forEach(player => {
+                const option1 = document.createElement('option');
+                option1.value = player.id;
+                option1.textContent = `${player.number} - ${player.name}`;
+                evCikanSelect.appendChild(option1);
+            });
+            
+            // Giren oyuncu listesi - sadece yedekler (12-25 arası forma numaraları)
+            evOyuncular.forEach(player => {
+                const playerNumber = parseInt(player.number);
+                if (playerNumber >= 12 && playerNumber <= 25) {
+                    const option2 = document.createElement('option');
+                    option2.value = player.id;
+                    option2.textContent = `${player.number} - ${player.name}`;
+                    evGirenSelect.appendChild(option2);
+                }
+            });
+        }
+        
+        // Deplasman dropdown'ları
+        const depCikanSelect = document.getElementById('dep-cikan-oyuncu');
+        const depGirenSelect = document.getElementById('dep-giren-oyuncu');
+        
+        if (depCikanSelect && depGirenSelect) {
+            depCikanSelect.innerHTML = '<option value="">Oyuncu Seçin</option>';
+            depGirenSelect.innerHTML = '<option value="">Yedek Oyuncu Seçin</option>';
+            
+            // Çıkan oyuncu listesi - tüm oyuncular
+            depOyuncular.forEach(player => {
+                const option1 = document.createElement('option');
+                option1.value = player.id;
+                option1.textContent = `${player.number} - ${player.name}`;
+                depCikanSelect.appendChild(option1);
+            });
+            
+            // Giren oyuncu listesi - sadece yedekler (12-25 arası forma numaraları)
+            depOyuncular.forEach(player => {
+                const playerNumber = parseInt(player.number);
+                if (playerNumber >= 12 && playerNumber <= 25) {
+                    const option2 = document.createElement('option');
+                    option2.value = player.id;
+                    option2.textContent = `${player.number} - ${player.name}`;
+                    depGirenSelect.appendChild(option2);
+                }
+            });
+        }
+    }
+    
+    // Değişiklik popup'ını göster
+    function showDegisiklikPopup(team, cikanOyuncu, girenOyuncu) {
+        const { evLogo, depLogo } = getTeamLogos();
+        const popup = document.getElementById('degisiklik-popup');
+        
+        // Değişiklik sayısını al
+        const degisiklikSayisi = team === 'ev' ? evDegisiklikSayisi : depDegisiklikSayisi;
+        
+        let html = '';
+        if (team === 'ev') {
+            html = `<img class='popup-logo' src='${evLogo}' alt='Logo'><div class='popup-content'>OYUNCU DEĞİŞİKLİĞİ (${degisiklikSayisi}/5)<br><span style='font-size:1.05rem;color:#D7B85B;'>${cikanOyuncu}<br>⇅<br>${girenOyuncu}</span></div>`;
+        } else {
+            html = `<div class='popup-content'>OYUNCU DEĞİŞİKLİĞİ (${degisiklikSayisi}/5)<br><span style='font-size:1.05rem;color:#D7B85B;'>${cikanOyuncu}<br>⇅<br>${girenOyuncu}</span></div><img class='popup-logo' src='${depLogo}' alt='Logo'>`;
+        }
+        
+        popup.innerHTML = html;
+        popup.style.display = 'flex';
+        requestAnimationFrame(() => popup.classList.add('active'));
+        
+        setTimeout(() => {
+            popup.classList.remove('active');
+            setTimeout(() => { popup.style.display = 'none'; }, 400);
+        }, 5000);
+    }
+    
+    // Değişiklik yap
+    function handleDegisiklik(team) {
+        const cikanSelect = document.getElementById(`${team}-cikan-oyuncu`);
+        const girenSelect = document.getElementById(`${team}-giren-oyuncu`);
+        
+        const cikanValue = cikanSelect.value;
+        const girenValue = girenSelect.value;
+        
+        if (!cikanValue || !girenValue) {
+            alert('Lütfen hem çıkan hem de giren oyuncuyu seçin!');
+            return;
+        }
+        
+        if (cikanValue === girenValue) {
+            alert('Çıkan ve giren oyuncu aynı olamaz!');
+            return;
+        }
+        
+        // Değişiklik sayısını kontrol et
+        const degisiklikSayisi = team === 'ev' ? evDegisiklikSayisi : depDegisiklikSayisi;
+        if (degisiklikSayisi >= 5) {
+            alert('Maksimum değişiklik sayısına ulaştınız!');
+            return;
+        }
+        
+        // Oyuncu isimlerini al
+        const { evOyuncular, depOyuncular } = loadEtkilesimVerileri();
+        const oyuncular = team === 'ev' ? evOyuncular : depOyuncular;
+        
+        const cikanOyuncu = oyuncular.find(p => p.id === cikanValue);
+        const girenOyuncu = oyuncular.find(p => p.id === girenValue);
+        
+        if (!cikanOyuncu || !girenOyuncu) {
+            alert('Oyuncu bilgileri bulunamadı!');
+            return;
+        }
+        
+        // Değişiklik sayısını artır
+        if (team === 'ev') {
+            evDegisiklikSayisi++;
+        } else {
+            depDegisiklikSayisi++;
+        }
+        
+        // Değişiklik sayılarını güncelle ve kaydet
+        updateDegisiklikSayilari();
+        saveDegisiklikSayilari();
+        
+        // Popup göster
+        showDegisiklikPopup(team, `${cikanOyuncu.number} - ${cikanOyuncu.name}`, `${girenOyuncu.number} - ${girenOyuncu.name}`);
+        
+        // Olay ekle
+        addOlay(`${cikanOyuncu.name} (${cikanOyuncu.number}) ↔ ${girenOyuncu.name} (${girenOyuncu.number})`, getCurrentTime());
+        
+        // Dropdown'ları sıfırla
+        cikanSelect.value = '';
+        girenSelect.value = '';
+    }
+    
+    // Değişiklikleri sıfırla
+    function resetDegisiklikler() {
+        evDegisiklikSayisi = 0;
+        depDegisiklikSayisi = 0;
+        updateDegisiklikSayilari();
+        saveDegisiklikSayilari();
+        
+        // Dropdown'ları sıfırla
+        document.getElementById('ev-cikan-oyuncu').value = '';
+        document.getElementById('ev-giren-oyuncu').value = '';
+        document.getElementById('dep-cikan-oyuncu').value = '';
+        document.getElementById('dep-giren-oyuncu').value = '';
+    }
+
+    // Event listeners
+    document.addEventListener('DOMContentLoaded', function() {
+        // Test fonksiyonu - oyuncu verilerini kontrol et
+        function testOyuncuVerileri() {
+            console.log('🧪 TEST FONKSİYONU BAŞLADI');
+            
+            const teamSettings = JSON.parse(localStorage.getItem('teamSettings') || '{}');
+            console.log('TeamSettings:', teamSettings);
+            
+            if (teamSettings.homeTeam && teamSettings.homeTeam.squad) {
+                console.log('Ev sahibi takım squad:', teamSettings.homeTeam.squad);
+                Object.keys(teamSettings.homeTeam.squad).forEach(tableName => {
+                    const players = teamSettings.homeTeam.squad[tableName];
+                    console.log(`Ev sahibi ${tableName}:`, players);
+                });
+            }
+            
+            if (teamSettings.awayTeam && teamSettings.awayTeam.squad) {
+                console.log('Deplasman takım squad:', teamSettings.awayTeam.squad);
+                Object.keys(teamSettings.awayTeam.squad).forEach(tableName => {
+                    const players = teamSettings.awayTeam.squad[tableName];
+                    console.log(`Deplasman ${tableName}:`, players);
+                });
+            }
+            
+            const { evOyuncular, depOyuncular } = loadEtkilesimVerileri();
+            console.log('Yüklenen ev sahibi oyuncular:', evOyuncular);
+            console.log('Yüklenen deplasman oyuncular:', depOyuncular);
+            
+            // Test için localStorage'daki etkileşim verilerini kontrol et
+            const etkilesimVerileri = JSON.parse(localStorage.getItem('etkilesimVerileri') || '{}');
+            console.log('Mevcut etkileşim verileri:', etkilesimVerileri);
+            
+            // Test için bir oyuncuya kart ver
+            if (evOyuncular.length > 0) {
+                const testPlayer = evOyuncular[0];
+                console.log('🧪 Test oyuncusu:', testPlayer);
+                
+                // Test kartı ver
+                if (!testPlayer.cards) testPlayer.cards = { sari: 0, ikinciSari: 0, kirmizi: 0 };
+                testPlayer.cards.sari = 1;
+                console.log('🧪 Test oyuncusuna sarı kart verildi:', testPlayer.cards);
+                
+                // Veriyi kaydet
+                saveEtkilesimVerileri();
+                
+                // Kart istatistiklerini güncelle
+                updateCardStats();
+                
+                console.log('🧪 TEST TAMAMLANDI');
+            } else {
+                console.log('❌ Test için oyuncu bulunamadı!');
+            }
+        }
+        
+        // Test fonksiyonunu çağır
+        testOyuncuVerileri();
+        
+        // Olaylar listesini güncelle
+        updateOlaylarListesi();
+        
+        // Etkileşim verilerini yükle ve panelleri oluştur
+        setTimeout(() => {
+            createOyuncularPanel('ev');
+            createOyuncularPanel('dep');
+            // Kart istatistiklerini güncelle
+            updateCardStats();
+        }, 100);
+        
+        // Teknik ekip panellerini hemen oluştur
+        createTeknikEkipPanel('ev');
+        createTeknikEkipPanel('dep');
+        
+        // Sayfa yüklendiğinde kart istatistiklerini güncelle
+        console.log('🚀 Sayfa yüklendi, updateCardStats çağrılıyor...');
+        updateCardStats();
+        
+        // Test için daha sık kontrol et
+        setTimeout(() => {
+            console.log('⏰ 1 saniye sonra updateCardStats tekrar çağrılıyor...');
+            updateCardStats();
+        }, 1000);
+        
+        setTimeout(() => {
+            console.log('⏰ 3 saniye sonra updateCardStats tekrar çağrılıyor...');
+            updateCardStats();
+        }, 3000);
+        
+        setTimeout(() => {
+            console.log('⏰ 5 saniye sonra updateCardStats tekrar çağrılıyor...');
+            updateCardStats();
+        }, 5000);
+        
+        // Oyuncular butonları
+        const evOyuncularBtn = document.getElementById('ev-oyuncular-btn');
+        const depOyuncularBtn = document.getElementById('dep-oyuncular-btn');
+        
+        if (evOyuncularBtn) {
+            evOyuncularBtn.onclick = function() {
+                const panel = document.getElementById('ev-oyuncular-panel');
+                if (panel.style.display === 'none') {
+                    panel.style.display = 'block';
+                    createOyuncularPanel('ev');
+                } else {
+                    panel.style.display = 'none';
+                }
+            };
+        }
+        
+        if (depOyuncularBtn) {
+            depOyuncularBtn.onclick = function() {
+                const panel = document.getElementById('dep-oyuncular-panel');
+                if (panel.style.display === 'none') {
+                    panel.style.display = 'block';
+                    createOyuncularPanel('dep');
+                } else {
+                    panel.style.display = 'none';
+                }
+            };
+        }
+        
+        // Son 5 maç göster butonları
+        const evSon5macBtn = document.getElementById('ev-son5mac-goster');
+        const depSon5macBtn = document.getElementById('dep-son5mac-goster');
+        
+        if (evSon5macBtn) {
+            evSon5macBtn.onclick = () => showLast5Matches('ev');
+        }
+        
+        if (depSon5macBtn) {
+            depSon5macBtn.onclick = () => showLast5Matches('dep');
+        }
+        
+        // Etkileşim sıfırla butonu
+        const etkilesimSifirlaBtn = document.getElementById('etkilesim-sifirla');
+        if (etkilesimSifirlaBtn) {
+            etkilesimSifirlaBtn.onclick = function() {
+                // Etkileşim verilerini sıfırla
+                localStorage.setItem('etkilesimVerileri', JSON.stringify({}));
+                
+                // İstatistikleri sıfırla
+                resetCardStats();
+                
+                // Panelleri yeniden oluştur
+                createTeknikEkipPanel('ev');
+                createTeknikEkipPanel('dep');
+                createOyuncularPanel('ev');
+                createOyuncularPanel('dep');
+                
+                // Kart istatistiklerini güncelle
+                updateCardStats();
+            };
+        }
+        
+        // Olaylar sıfırla butonu
+        const olaylarSifirlaBtn = document.getElementById('olaylar-sifirla');
+        if (olaylarSifirlaBtn) {
+            olaylarSifirlaBtn.onclick = function() {
+                olaylarListesi = [];
+                localStorage.setItem('olaylarListesi', JSON.stringify(olaylarListesi));
+                updateOlaylarListesi();
+                
+                // Etkileşim verilerini de sıfırla
+                localStorage.setItem('etkilesimVerileri', JSON.stringify({}));
+                
+                // İstatistikleri sıfırla
+                resetCardStats();
+                resetIstatistikler();
+                
+                // Panelleri yeniden oluştur
+                createTeknikEkipPanel('ev');
+                createTeknikEkipPanel('dep');
+                createOyuncularPanel('ev');
+                createOyuncularPanel('dep');
+                
+                // Kart istatistiklerini güncelle
+                updateCardStats();
+            };
+        }
+        
+        // Değişiklik sayılarını yükle
+        loadDegisiklikSayilari();
+        
+        // Oyuncu dropdown'larını yükle
+        setTimeout(() => {
+            loadOyuncuDropdowns();
+        }, 200);
+        
+        // Değişiklik yap butonları
+        const evDegisiklikYapBtn = document.getElementById('ev-degisiklik-yap');
+        const depDegisiklikYapBtn = document.getElementById('dep-degisiklik-yap');
+        
+        if (evDegisiklikYapBtn) {
+            evDegisiklikYapBtn.onclick = () => handleDegisiklik('ev');
+        }
+        
+        if (depDegisiklikYapBtn) {
+            depDegisiklikYapBtn.onclick = () => handleDegisiklik('dep');
+        }
+        
+        // Değişiklik sıfırla butonu
+        const degisiklikSifirlaBtn = document.getElementById('degisiklik-sifirla');
+        if (degisiklikSifirlaBtn) {
+            degisiklikSifirlaBtn.onclick = function() {
+                resetDegisiklikler();
+            };
+        }
+    });
+
+    // Büyük Skorboard'u güncelleyen fonksiyon
+    function updateBuyukSkorboard() {
+        // Takım logoları ve isimleri localStorage'dan
+        let homeLogo = 'images/takim_logolari/galatasaray.png';
+        let awayLogo = 'images/takim_logolari/fenerbahce.png';
+        let homeName = 'GALATASARAY';
+        let awayName = 'FENERBAHÇE';
+        let homeScore = localStorage.getItem('evSkor') || '0';
+        let awayScore = localStorage.getItem('deplasmanSkor') || '0';
+        let trendyolLogo = 'images/trendyol_super_lig_logo.png';
+        const teamSettings = localStorage.getItem('teamSettings');
+        if (teamSettings) {
+            try {
+                const data = JSON.parse(teamSettings);
+                if (data.homeTeam) {
+                    homeLogo = data.homeTeam.logo || homeLogo;
+                    homeName = data.homeTeam.name || homeName;
+                }
+                if (data.awayTeam) {
+                    awayLogo = data.awayTeam.logo || awayLogo;
+                    awayName = data.awayTeam.name || awayName;
+                }
+            } catch(e) {}
+        }
+        document.getElementById('buyuk-ev-logo').src = homeLogo;
+        document.getElementById('buyuk-ev-adi').textContent = homeName;
+        document.getElementById('buyuk-ev-skor').textContent = homeScore;
+        document.getElementById('buyuk-dep-logo').src = awayLogo;
+        document.getElementById('buyuk-dep-adi').textContent = awayName;
+        document.getElementById('buyuk-dep-skor').textContent = awayScore;
+        document.getElementById('buyuk-trendyol-logo').src = trendyolLogo;
+        // Gol olaylarını olaylarListesi'nden çek
+        let olaylarListesi = [];
+        try { olaylarListesi = JSON.parse(localStorage.getItem('olaylarListesi') || '[]'); } catch(e) {}
+        // Takım kadrolarını çek
+        const { evOyuncular = [], depOyuncular = [] } = (typeof loadEtkilesimVerileri === 'function' ? loadEtkilesimVerileri() : {});
+        // Gol olaylarını ayıkla
+        const evGoller = [];
+        const depGoller = [];
+        olaylarListesi.forEach(olay => {
+            if (typeof olay.description === 'string' && olay.description.trim().endsWith('Gol')) {
+                // description: "Oyuncu Adı (Numara) - Gol"
+                const match = olay.description.match(/^(.*?) \((.*?)\) - Gol$/);
+                if (match) {
+                    const oyuncuAd = match[1].trim();
+                    const oyuncuNo = match[2].trim();
+                    // Oyuncunun hangi takımda olduğunu bul
+                    const evMi = evOyuncular.some(p => p.number == oyuncuNo && p.name == oyuncuAd);
+                    const depMi = depOyuncular.some(p => p.number == oyuncuNo && p.name == oyuncuAd);
+                    const dakika = olay.time ? `<span style=\"color:#fff;font-weight:900;margin-left:6px;\">${olay.time}'</span>` : '';
+                    const golMetni = `<span style=\"color:#fff;\">${oyuncuAd.toUpperCase()}${dakika}</span>`;
+                    if (evMi) evGoller.push(golMetni);
+                    else if (depMi) depGoller.push(golMetni);
+                }
+            }
+        });
+        // Son gol en üstte olacak şekilde sırala
+        document.getElementById('ev-gol-panel').innerHTML = evGoller.reverse().join('');
+        document.getElementById('dep-gol-panel').innerHTML = depGoller.reverse().join('');
+    }
+    setInterval(updateBuyukSkorboard, 500);
+    // Sayfa yüklenir yüklenmez scoreboard'u hemen güncelle
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', updateBuyukSkorboard);
+    } else {
+      updateBuyukSkorboard();
+    }
+
+    // Kadroları Göster Butonu ve Marquee Paneli
+    function getKadroMarqueeHTML() {
+        // Ayarlardan kadro ve diziliş çek
+        const teamSettings = JSON.parse(localStorage.getItem('teamSettings') || '{}');
+        let evAd = teamSettings.homeTeam?.name || 'EV SAHİBİ';
+        let depAd = teamSettings.awayTeam?.name || 'DEPLASMAN';
+        let evDizilis = teamSettings.homeTeam?.formation || '4-2-3-1';
+        let depDizilis = teamSettings.awayTeam?.formation || '4-2-3-1';
+        
+        // İlk 11 oyuncuları alma fonksiyonu (ayarlar sırasına göre)
+        function getIlk11Oyuncular(team) {
+            if (!teamSettings[team]?.squad) return [];
+            const all = Object.values(teamSettings[team].squad).flat();
+            const oyuncular = all.filter(p => 
+                typeof p.name === 'string' && p.name.trim().length > 0 &&
+                (typeof p.number === 'string' || typeof p.number === 'number') &&
+                !isNaN(Number(p.number)) && Number(p.number) > 0 && Number(p.number) < 100 &&
+                !p.role && !p.rol && !p.isStaff
+            ).slice(0,11); // Ayarlar sayfasındaki sıraya göre ilk 11
+            return oyuncular.map(p => p.name);
+        }
+        
+        // Dizilişe göre gruplama fonksiyonu
+        function dizilisGrupla(dizilis, oyuncular) {
+            const parcalar = dizilis.split('-').map(x => parseInt(x));
+            if (parcalar.length < 2 || oyuncular.length === 0) return oyuncular.join(' | ');
+            
+            let sonuc = [];
+            let idx = 0;
+            
+            // Kaleci (ilk oyuncu)
+            if (oyuncular.length > 0) {
+                sonuc.push(`<span style='font-weight:900;'>${oyuncular[0]}</span>`);
+                idx = 1;
+            }
+            
+            // Dizilişe göre gruplar
+            for (let i = 0; i < parcalar.length; i++) {
+                let grup = oyuncular.slice(idx, idx + parcalar[i]);
+                if (grup.length) sonuc.push(grup.join(' - '));
+                idx += parcalar[i];
+            }
+            
+            return sonuc.join(' | ');
+        }
+        
+        const evOyuncular = getIlk11Oyuncular('homeTeam');
+        const depOyuncular = getIlk11Oyuncular('awayTeam');
+        
+        // Format: EV TAKIM ADI: OYUNCU ADLARI (DİZİLİŞE GÖRE) BOŞLUK DEPLASMAN TAKIM ADI: OYUNCU ADLARI (DİZİLİŞE GÖRE)
+        let evHTML = `<span style='color:#fff; font-weight:900;'>${evAd}:</span> ` + dizilisGrupla(evDizilis, evOyuncular);
+        let depHTML = `<span style='color:#fff; font-weight:900;'>${depAd}:</span> ` + dizilisGrupla(depDizilis, depOyuncular);
+        return evHTML + "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;" + depHTML;
+    }
+    
+    function showKadroMarquee() {
+        const panel = document.getElementById('kadro-marquee-panel');
+        const inner = document.getElementById('kadro-marquee-inner');
+        inner.innerHTML = getKadroMarqueeHTML();
+        panel.style.display = 'flex';
+        panel.style.opacity = '1';
+        panel.style.height = '44px';
+        inner.style.animation = 'marqueeKadro 35s linear 1';
+        
+        // Animasyon bitince paneli kapat
+        inner.addEventListener('animationend', ()=>{
+            panel.style.opacity = '0';
+            panel.style.height = '0px';
+            setTimeout(()=>{ panel.style.display = 'none'; inner.style.animation = 'none'; }, 500);
+        }, {once:true});
+    }
+    
+    // Marquee animasyonu CSS'i ekle
+    const style = document.createElement('style');
+    style.innerHTML = `@keyframes marqueeKadro { 0%{transform:translateX(100%);} 100%{transform:translateX(-100%);} }`;
+    document.head.appendChild(style);
+    
+    // Buton click - gecikme olmadan
+    const btn = document.getElementById('kadro-goster-btn');
+    if(btn) btn.onclick = showKadroMarquee;
+    </script>
+</body>
+</html>

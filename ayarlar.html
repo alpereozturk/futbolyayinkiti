@@ -1,0 +1,2098 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayarlar</title>
+    <link rel="icon" type="image/png" href="images/trendyol_super_lig_logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: black;
+            color: white;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+        }
+        .top-bar {
+            background-color: #A6A9AA;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+        .logo-text {
+            color: rgb(0, 0, 0);
+            font-size: 24px;
+            font-weight: 900;
+            font-family: 'Poppins', sans-serif;
+        }
+        .nav-button {
+            display: inline-block;
+            margin: 0 10px;
+            padding: 10px 20px;
+            background-color: rgb(0, 0, 0);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 400;
+            font-family: 'Poppins', sans-serif;
+        }
+        .nav-button:hover:not(.active) {
+            background-color: #D7B85B;
+        }
+        .nav-button.active {
+            background-color: #D7B85B;
+        }
+        .main-content {
+            text-align: center;
+            padding: 50px;
+            font-family: 'Poppins', sans-serif;
+        }
+        .main-content h1 {
+            font-weight: 900;
+        }
+        .nav-center {
+            display: flex;
+            align-items: center;
+        }
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo-image {
+            height: 40px;
+            width: auto;
+        }
+        .split-container {
+            display: flex;
+            width: 100%;
+            height: calc(100vh - 140px);
+            gap: 20px;
+            overflow: hidden;
+        }
+        .left-section, .right-section {
+            flex: 1;
+            background-color:  #000000;
+            border: 2px solid #ffffff;
+            border-radius: 10px;
+            padding: 20px 30px 10px 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            overflow-y: auto;
+            max-height: 100%;
+        }
+        .left-section h2, .right-section h2 {
+            color: #D7B85B;
+            margin-top: 0;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 28px;
+            font-weight: 900;
+        }
+        .team-form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+            width: 100%;
+            max-width: 550px;
+        }
+        .team-form label {
+            align-self: flex-start;
+            margin-bottom: 6px;
+            font-size: 18px;
+        }
+        .team-form input[type="text"] {
+            width: 100%;
+            margin-bottom: 10px;
+            font-size: 18px;
+            height: 44px;
+        }
+        .team-form input[type="url"] {
+            width: 100%;
+            margin-bottom: 10px;
+            font-size: 18px;
+            height: 44px;
+        }
+        .team-form > div[style*="display: flex"] {
+            width: 100%;
+            justify-content: center;
+        }
+        .team-form input[type="color"] {
+            width: 48px !important;
+            height: 48px !important;
+        }
+        .team-form label[for$="color"] {
+            font-size: 16px;
+        }
+        .team-form input::placeholder {
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+        }
+        .squad-section {
+            margin-top: 30px;
+            width: 100%;
+        }
+        .squad-section h3 {
+            color: #D7B85B;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 22px;
+            font-weight: 900;
+        }
+        .squad-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .squad-table {
+            background-color: #000000;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #D7B85B;
+        }
+        .squad-table h4 {
+            color: white;
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .player-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        .player-table th {
+            background-color: #D7B85B;
+            color: white;
+            padding: 8px;
+            text-align: center;
+            font-weight: 600;
+            border: 1px solid #ffffff;
+        }
+        .player-table td {
+            padding: 4px;
+            border: 1px solid #ffffff;
+            text-align: center;
+        }
+        .number-input {
+            width: 40px;
+            height: 25px;
+            background-color: #ffffff;
+            border: 1px solid #ffffff;
+            border-radius: 3px;
+            color: rgb(0, 0, 0);
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        /* Forma numarası dokunulamaz stil */
+        .number-input[readonly] {
+            background-color: #ffffff;
+            border: 1px solid #ffffff;
+            color: #000000;
+            cursor: not-allowed;
+            pointer-events: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+        .name-input {
+            width: 120px;
+            height: 25px;
+            background-color: #ffffff;
+            border: 1px solid #ffffff;
+            border-radius: 3px;
+            color: rgb(0, 0, 0);
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+        }
+
+        .number-input:focus, .name-input:focus {
+            outline: none;
+            border-color: #ffffff;
+            background-color: #ffffff;
+        }
+        .number-input::placeholder, .name-input::placeholder {
+            color: #000000;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        /* Logo seçme alanı stilleri */
+        .logo-upload-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 15px;
+            gap: 20px;
+        }
+        .logo-upload-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo-preview {
+            width: 60px;
+            height: 60px;
+            border: 2px dashed #ffffff;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(0, 0, 0, 0);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .logo-preview:hover {
+            border-color: #ffffff;
+            background-color: #00000000;
+        }
+        .logo-preview img {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 4px;
+        }
+        .logo-preview.has-image {
+            border-style: solid;
+            background-color: transparent;
+        }
+        .logo-upload-text {
+            font-size: 12px;
+            color: #D7B85B;
+            text-align: center;
+            margin-top: 5px;
+        }
+        .logo-upload-input {
+            display: none;
+        }
+        .logo-remove-btn {
+            background-color: #f00515;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 4px 8px;
+            font-size: 10px;
+            cursor: pointer;
+            margin-top: 5px;
+            font-family: 'Poppins', sans-serif;
+        }
+        .logo-remove-btn:hover {
+            background-color: #D7B85B;
+        }
+        
+        /* Son 5 maç stilleri */
+        .last-matches-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        .last-matches-container label {
+            font-size: 14px;
+            color: #ffffff;
+            font-weight: 600;
+            margin-bottom: 0;
+        }
+        .matches-row {
+            display: flex;
+            gap: 4px;
+        }
+        .match-result {
+            width: 32px;
+            height: 32px;
+            border: 2px solid #ffffff;
+            border-radius: 4px;
+            background-color: #000000;
+            color: #ffffff;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            outline: none;
+        }
+        .match-result:hover {
+            border-color: #ffffff;
+            background-color: #000000;
+        }
+        .match-result:focus {
+            outline: none;
+            border-color: #ffffff;
+            background-color: #000000;
+        }
+        .match-result option {
+            background-color: #000000;
+            color: #ffffff;
+        }
+        .match-result option:hover {
+            background-color: #000000;
+        }
+        .match-result option:checked {
+            background-color: #000000;
+        }
+        .match-result.result-G {
+            background-color: #28a745;
+            color: white;
+            font-weight: 400;
+        }
+        .match-result.result-B {
+            background-color: #ffc107;
+            color: white;
+            font-weight: 400;
+        }
+        .match-result.result-M {
+            background-color: #dc3545;
+            color: white;
+            font-weight: 400;
+        }
+        
+        /* Oyuncu seçim stilleri */
+        .player-select {
+            width: 120px;
+            height: 25px;
+            background-color: #ffffff;
+            border: 1px solid #ffffff;
+            border-radius: 3px;
+            color: rgb(0, 0, 0);
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .player-select:focus {
+            outline: none;
+            border-color: #D7B85B;
+            background-color: #ffffff;
+        }
+        .player-select option {
+            background-color: #ffffff;
+            color: rgb(0, 0, 0);
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+        }
+        
+        /* Mevki seçim stilleri - sadece metin */
+        .mevki-select {
+            width: 120px;
+            height: 25px;
+            background-color: #ffffff;
+            border: 1px solid #ffffff;
+            border-radius: 3px;
+            color: rgb(0, 0, 0);
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            cursor: pointer;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+        .mevki-select:focus {
+            outline: none;
+            border-color: #D7B85B;
+            background-color: #ffffff;
+        }
+        
+        /* Mevki select disabled stil - forma numarasıyla aynı */
+        .mevki-select:disabled {
+            background-color: #ffffff;
+            border: 1px solid #ffffff;
+            color: #000000;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+        .mevki-select option {
+            background-color: #ffffff;
+            color: rgb(0, 0, 0);
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+        }
+        
+        /* Teknik kadro seçim stilleri */
+        .coach-role-select {
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+        }
+        
+        /* Tarih ve saat input stilleri */
+        input[type="datetime-local"] {
+            font-family: 'Poppins', sans-serif;
+        }
+        .match-result:focus {
+            outline: none;
+            border-color: #D7B85B;
+        }
+        .match-result option[value="G"] {
+            background-color: #28a745;
+            color: white;
+        }
+        .match-result option[value="B"] {
+            background-color: #ffc107;
+            color: black;
+        }
+        .match-result option[value="M"] {
+            background-color: #dc3545;
+            color: white;
+        }
+        .match-info-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            margin-top: 32px;
+            margin-bottom: 32px;
+        }
+        .settings-section {
+            background: #D7B85B;
+            border-radius: 10px;
+            padding: 24px 32px;
+            min-width: 320px;
+            max-width: 420px;
+            margin: 0 auto;
+            text-align: center;
+            color: #000000;
+        }
+        .settings-section label, .settings-section h3 {
+            color: #000000;
+        }
+        .settings-section input {
+            margin-bottom: 12px;
+            padding: 6px 10px;
+            border-radius: 5px;
+            border: 1px solid #000000;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            width: 70%;
+            max-width: 220px;
+            margin-left: 8px;
+            color: #000000;
+            background: #ffffff;
+        }
+        
+        /* Transfermarkt link container */
+        .transfermarkt-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        
+        .transfermarkt-container input {
+            flex: 1;
+            margin-bottom: 0;
+            margin-left: 0;
+        }
+        
+        /* Güncelleme butonu */
+        .update-btn {
+            background-color: #D7B85B;
+            color: #000000;
+            border: 1px solid #000000;
+            border-radius: 5px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+        
+        .update-btn:hover {
+            background-color: #c4a84a;
+        }
+        
+        .update-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .update-btn:disabled {
+            background-color: #cccccc;
+            color: #666666;
+            cursor: not-allowed;
+            transform: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <a href="ana-sayfa.html" class="nav-button">Ana Sayfa</a>
+        <div id="istanbul-tarih" style="color: #000000; font-size: 28px; font-weight: 600; margin-left: 16px; min-width: 180px;"></div>
+        <div class="nav-center">
+            <a href="canli-yayin.html" class="nav-button">Canlı Yayın</a>
+            <a href="istatistikler.html" class="nav-button">İstatistikler</a>
+            <a href="kontrol-paneli.html" class="nav-button">Kontrol Paneli</a>
+        </div>
+        <div id="istanbul-saat" style="color: #000000; font-size: 28px; font-weight: 700; margin-right: 16px; min-width: 80px; text-align: right;"></div>
+        <div class="logo-section">
+            <a href="ayarlar.html" class="nav-button active">Ayarlar</a>
+            <div class="logo-text">Futbol Yayın Kiti</div>
+            <img src="images/trendyol_super_lig_logo.png" alt="Trendyol Süper Lig" class="logo-image">
+        </div>
+    </div>
+    <div class="main-content">
+        <div class="split-container">
+            <div class="left-section">
+                <h2>Ev Sahibi</h2>
+                <form class="team-form">
+                    <label for="home-team-name">Takım Adı</label>
+                    <input type="text" id="home-team-name" name="home-team-name" class="text-input" placeholder="Ev sahibi takımın adını giriniz">
+
+                    <label for="home-team-short">Takım Adı Kısaltması</label>
+                    <input type="text" id="home-team-short" name="home-team-short" class="text-input" placeholder="örn: GS (En fazla 3 karakter)">
+
+                    <label for="home-team-transfermarkt">Transfermarkt Linki (Örnekteki formatı kullanın!)</label>
+                    <div class="transfermarkt-container">
+                        <input type="url" id="home-team-transfermarkt" name="home-team-transfermarkt" class="text-input" placeholder="https://www.transfermarkt.com/takim-adi/startseite/verein/XXXX" pattern="https://www\.transfermarkt\.com/.*" title="Sadece Transfermarkt linkleri kabul edilir">
+                        <button type="button" class="update-btn" onclick="fetchTransfermarktPlayers('home')">Güncelle</button>
+                    </div>
+
+                    <div class="logo-upload-section">
+                        <div>
+                            <label for="home-primary-color">Forma Rengi</label><br>
+                            <input type="color" id="home-primary-color" name="home-primary-color" value="#ffcc00" style="width: 40px; height: 40px; border: none;">
+                        </div>
+                        <div class="logo-upload-container">
+                            <label for="home-team-logo">Takım Logosu</label>
+                            <div class="logo-preview" onclick="document.getElementById('home-team-logo').click()">
+                                <span style="color: #D7B85B; font-size: 24px;">+</span>
+                            </div>
+                            <input type="file" id="home-team-logo" class="logo-upload-input" accept="image/png">
+                            <div class="logo-upload-text">Seçmek için tıklayın</div>
+                            <button type="button" class="logo-remove-btn" onclick="removeLogo('home')" style="display: none;">Logoyu Kaldır</button>
+                        </div>
+                        <div class="last-matches-container">
+                            <label>Son 5 Maç</label>
+                            <div class="matches-row">
+                                <select class="match-result" id="home-match-1">
+                                    <option value="">-</option>
+                                    <option value="G">G</option>
+                                    <option value="B">B</option>
+                                    <option value="M">M</option>
+                                </select>
+                                <select class="match-result" id="home-match-2">
+                                    <option value="">-</option>
+                                    <option value="G">G</option>
+                                    <option value="B">B</option>
+                                    <option value="M">M</option>
+                                </select>
+                                <select class="match-result" id="home-match-3">
+                                    <option value="">-</option>
+                                    <option value="G">G</option>
+                                    <option value="B">B</option>
+                                    <option value="M">M</option>
+                                </select>
+                                <select class="match-result" id="home-match-4">
+                                    <option value="">-</option>
+                                    <option value="G">G</option>
+                                    <option value="B">B</option>
+                                    <option value="M">M</option>
+                                </select>
+                                <select class="match-result" id="home-match-5">
+                                    <option value="">-</option>
+                                    <option value="G">G</option>
+                                    <option value="B">B</option>
+                                    <option value="M">M</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="squad-section">
+                    <h3>Kadro</h3>
+                    <div class="squad-container">
+                        <div style="display:flex; align-items:center; gap:12px; margin-bottom:8px;">
+                            <label for="home-formation" style="font-weight:700; color:#fff;">Diziliş:</label>
+                            <select id="home-formation" style="font-size:1rem; font-family: 'Poppins', sans-serif; padding:4px 10px; border-radius:6px;">
+                                <option value="">Seçiniz</option>
+                                <option value="4-4-2">4-4-2</option>
+                                <option value="4-3-3">4-3-3</option>
+                                <option value="3-5-2">3-5-2</option>
+                                <option value="4-2-3-1">4-2-3-1</option>
+                                <option value="3-4-3">3-4-3</option>
+                                <option value="5-3-2">5-3-2</option>
+                                <option value="4-5-1">4-5-1</option>
+                                <option value="4-1-4-1">4-1-4-1</option>
+                                <option value="4-1-2-3">4-1-2-3</option>
+                                <option value="4-3-1-2">4-3-1-2</option>
+                                <option value="3-4-2-1">3-4-2-1</option>
+                                <option value="3-3-3-1">3-3-3-1</option>
+                                <option value="3-6-1">3-6-1</option>
+                                <option value="4-2-2-2">4-2-2-2</option>
+                                <option value="4-2-4">4-2-4</option>
+                                <option value="5-4-1">5-4-1</option>
+                                <option value="3-2-4-1">3-2-4-1</option>
+                                <option value="3-1-4-2">3-1-4-2</option>
+                            </select>
+                        </div>
+                        <div class="squad-table">
+                            <h4>Teknik Kadro</h4>
+                            <table class="player-table">
+                                <thead>
+                                    <tr>
+                                        <th>Görev</th>
+                                        <th>Ad Soyad</th>
+                                        <th>Sarı Kart Sınırı</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <select class="coach-role-select" id="home-coach-role">
+                                                <option value="">Seçiniz</option>
+                                                <option value="Teknik Direktör">Teknik Direktör</option>
+                                                <option value="Yardımcı Antrenör">Yardımcı Antrenör</option>
+                                            </select>
+                                        </td>
+                                        <td><input type="text" class="name-input" id="home-coach-name" placeholder="Ad Soyad"></td>
+                                        <td><input type="checkbox" class="yellow-card" id="home-coach-yellow"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <select class="coach-role-select" id="home-assistant-coach-role">
+                                                <option value="">Seçiniz</option>
+                                                <option value="Teknik Direktör">Teknik Direktör</option>
+                                                <option value="Yardımcı Antrenör">Yardımcı Antrenör</option>
+                                            </select>
+                                        </td>
+                                        <td><input type="text" class="name-input" id="home-assistant-coach-name" placeholder="Ad Soyad"></td>
+                                        <td><input type="checkbox" class="yellow-card" id="home-assistant-coach-yellow"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="squad-table">
+                            <h4>İlk 11</h4>
+                            <table class="player-table">
+                                <thead>
+                                    <tr>
+                                        <th>Forma No</th>
+                                        <th>Oyuncu</th>
+                                        <th>Mevki</th>
+                                        <th>Sarı Kart Sınırı</th>
+                                        <th>Maç</th>
+                                        <th>Gol</th>
+                                        <th>Asist</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><input type="text" class="number-input" placeholder="1" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                    <tr><td><input type="text" class="number-input" placeholder="2" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu Adı"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                    <tr><td><input type="text" class="number-input" placeholder="3" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu Adı"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                    <tr><td><input type="text" class="number-input" placeholder="4" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu Adı"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                    <tr><td><input type="text" class="number-input" placeholder="5" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu Adı"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                    <tr><td><input type="text" class="number-input" placeholder="6" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu Adı"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                    <tr><td><input type="text" class="number-input" placeholder="7" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu Adı"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                    <tr><td><input type="text" class="number-input" placeholder="8" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu Adı"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                    <tr><td><input type="text" class="number-input" placeholder="9" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu Adı"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                    <tr><td><input type="text" class="number-input" placeholder="10" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu Adı"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                    <tr><td><input type="text" class="number-input" placeholder="11" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu Adı"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="squad-table">
+                            <h4>Yedekler</h4>
+                            <table class="player-table">
+                                <thead>
+                                    <tr>
+                                        <th>Forma No</th>
+                                        <th>Oyuncu Adı</th>
+                                        <th>Mevki</th>
+                                        <th>Sarı Kart Sınırı</th>
+                                        <th>Maç</th>
+                                        <th>Gol</th>
+                                        <th>Asist</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><input type="text" class="number-input" placeholder="12" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu Adı"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                    <tr><td><input type="text" class="number-input" placeholder="13" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu Adı"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                    <tr><td><input type="text" class="number-input" placeholder="14" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu Adı"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                    <tr><td><input type="text" class="number-input" placeholder="15" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu Adı"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                    <tr><td><input type="text" class="number-input" placeholder="16" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu Adı"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                    <tr><td><input type="text" class="number-input" placeholder="17" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu Adı"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                    <tr><td><input type="text" class="number-input" placeholder="18" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu Adı"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                    <tr><td><input type="text" class="number-input" placeholder="19" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu Adı"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                    <tr><td><input type="text" class="number-input" placeholder="20" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu Adı"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                    <tr><td><input type="text" class="number-input" placeholder="21" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu Adı"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                    <tr><td><input type="text" class="number-input" placeholder="22" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu Adı"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="right-section">
+                <h2>Deplasman</h2>
+                <form class="team-form">
+                    <label for="away-team-name">Takım Adı</label>
+                    <input type="text" id="away-team-name" name="away-team-name" class="text-input" placeholder="Deplasman takımının adını giriniz">
+
+                    <label for="away-team-short">Takım Adı Kısaltması</label>
+                    <input type="text" id="away-team-short" name="away-team-short" class="text-input" placeholder="örn: GS (En fazla 3 karakter)">
+
+                    <label for="away-team-transfermarkt">Transfermarkt Linki (Örnekteki formatı kullanın!)</label>
+                    <div class="transfermarkt-container">
+                        <input type="url" id="away-team-transfermarkt" name="away-team-transfermarkt" class="text-input" placeholder="https://www.transfermarkt.com/takim-adi/startseite/verein/XXXX" pattern="https://www\.transfermarkt\.com/.*" title="Sadece Transfermarkt linkleri kabul edilir">
+                        <button type="button" class="update-btn" onclick="fetchTransfermarktPlayers('away')">Güncelle</button>
+                    </div>
+
+                    <div class="logo-upload-section">
+                        <div>
+                            <label for="away-primary-color">Forma Rengi</label><br>
+                            <input type="color" id="away-primary-color" name="away-primary-color" value="#0033ff" style="width: 40px; height: 40px; border: none;">
+                        </div>
+                        <div class="logo-upload-container">
+                            <label for="away-team-logo">Takım Logosu</label>
+                            <div class="logo-preview" onclick="document.getElementById('away-team-logo').click()">
+                                <span style="color: #D7B85B; font-size: 24px;">+</span>
+                            </div>
+                            <input type="file" id="away-team-logo" class="logo-upload-input" accept="image/png">
+                            <div class="logo-upload-text">Seçmek için tıklayın</div>
+                            <button type="button" class="logo-remove-btn" onclick="removeLogo('away')" style="display: none;">Logoyu Kaldır</button>
+                        </div>
+                        <div class="last-matches-container">
+                            <label>Son 5 Maç</label>
+                            <div class="matches-row">
+                                <select class="match-result" id="away-match-1">
+                                    <option value="">-</option>
+                                    <option value="G">G</option>
+                                    <option value="B">B</option>
+                                    <option value="M">M</option>
+                                </select>
+                                <select class="match-result" id="away-match-2">
+                                    <option value="">-</option>
+                                    <option value="G">G</option>
+                                    <option value="B">B</option>
+                                    <option value="M">M</option>
+                                </select>
+                                <select class="match-result" id="away-match-3">
+                                    <option value="">-</option>
+                                    <option value="G">G</option>
+                                    <option value="B">B</option>
+                                    <option value="M">M</option>
+                                </select>
+                                <select class="match-result" id="away-match-4">
+                                    <option value="">-</option>
+                                    <option value="G">G</option>
+                                    <option value="B">B</option>
+                                    <option value="M">M</option>
+                                </select>
+                                <select class="match-result" id="away-match-5">
+                                    <option value="">-</option>
+                                    <option value="G">G</option>
+                                    <option value="B">B</option>
+                                    <option value="M">M</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="squad-section">
+                    <h3>Kadro</h3>
+                    <div class="squad-container">
+                        <div style="display:flex; align-items:center; gap:12px; margin-bottom:8px;">
+                            <label for="away-formation" style="font-weight:700; color:#fff;">Diziliş:</label>
+                            <select id="away-formation" style="font-size:1rem; font-family: 'Poppins', sans-serif; padding:4px 10px; border-radius:6px;">
+                                <option value="">Seçiniz</option>
+                                <option value="4-4-2">4-4-2</option>
+                                <option value="4-3-3">4-3-3</option>
+                                <option value="3-5-2">3-5-2</option>
+                                <option value="4-2-3-1">4-2-3-1</option>
+                                <option value="3-4-3">3-4-3</option>
+                                <option value="5-3-2">5-3-2</option>
+                                <option value="4-5-1">4-5-1</option>
+                                <option value="4-1-4-1">4-1-4-1</option>
+                                <option value="4-1-2-3">4-1-2-3</option>
+                                <option value="4-3-1-2">4-3-1-2</option>
+                                <option value="3-4-2-1">3-4-2-1</option>
+                                <option value="3-3-3-1">3-3-3-1</option>
+                                <option value="3-6-1">3-6-1</option>
+                                <option value="4-2-2-2">4-2-2-2</option>
+                                <option value="4-2-4">4-2-4</option>
+                                <option value="5-4-1">5-4-1</option>
+                                <option value="3-2-4-1">3-2-4-1</option>
+                                <option value="3-1-4-2">3-1-4-2</option>
+                            </select>
+                        </div>
+                        <div class="squad-table">
+                            <h4>Teknik Kadro</h4>
+                            <table class="player-table">
+                                <thead>
+                                    <tr>
+                                        <th>Görev</th>
+                                        <th>Ad Soyad</th>
+                                        <th>Sarı Kart Sınırı</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <select class="coach-role-select" id="away-coach-role">
+                                                <option value="">Seçiniz</option>
+                                                <option value="Teknik Direktör">Teknik Direktör</option>
+                                                <option value="Yardımcı Antrenör">Yardımcı Antrenör</option>
+                                            </select>
+                                        </td>
+                                        <td><input type="text" class="name-input" id="away-coach-name" placeholder="Ad Soyad"></td>
+                                        <td><input type="checkbox" class="yellow-card" id="away-coach-yellow"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <select class="coach-role-select" id="away-assistant-coach-role">
+                                                <option value="">Seçiniz</option>
+                                                <option value="Teknik Direktör">Teknik Direktör</option>
+                                                <option value="Yardımcı Antrenör">Yardımcı Antrenör</option>
+                                            </select>
+                                        </td>
+                                        <td><input type="text" class="name-input" id="away-assistant-coach-name" placeholder="Ad Soyad"></td>
+                                        <td><input type="checkbox" class="yellow-card" id="away-assistant-coach-yellow"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="squad-table">
+                            <h4>İlk 11</h4>
+                            <table class="player-table">
+                                <thead>
+                                    <tr>
+                                        <th>Forma No</th>
+                                        <th>Oyuncu Adı</th>
+                                        <th>Mevki</th>
+                                        <th>Sarı Kart Sınırı</th>
+                                        <th>Maç</th>
+                                        <th>Gol</th>
+                                        <th>Asist</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><input type="text" class="number-input" placeholder="1" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu Adı"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                    <tr><td><input type="text" class="number-input" placeholder="2" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu Adı"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                    <tr><td><input type="text" class="number-input" placeholder="3" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu Adı"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                    <tr><td><input type="text" class="number-input" placeholder="4" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu Adı"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                    <tr><td><input type="text" class="number-input" placeholder="5" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu Adı"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                    <tr><td><input type="text" class="number-input" placeholder="6" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu Adı"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                    <tr><td><input type="text" class="number-input" placeholder="7" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu Adı"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                    <tr><td><input type="text" class="number-input" placeholder="8" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu Adı"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                    <tr><td><input type="text" class="number-input" placeholder="9" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu Adı"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                    <tr><td><input type="text" class="number-input" placeholder="10" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu Adı"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                    <tr><td><input type="text" class="number-input" placeholder="11" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu Adı"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="squad-table">
+                            <h4>Yedekler</h4>
+                            <table class="player-table">
+                                <thead>
+                                    <tr>
+                                        <th>Forma No</th>
+                                        <th>Oyuncu Adı</th>
+                                        <th>Mevki</th>
+                                        <th>Sarı Kart Sınırı</th>
+                                        <th>Maç</th>
+                                        <th>Gol</th>
+                                        <th>Asist</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><input type="text" class="number-input" placeholder="12" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu Adı"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                    <tr><td><input type="text" class="number-input" placeholder="13" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu Adı"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                    <tr><td><input type="text" class="number-input" placeholder="14" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu Adı"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                    <tr><td><input type="text" class="number-input" placeholder="15" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu Adı"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                    <tr><td><input type="text" class="number-input" placeholder="16" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu Adı"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                    <tr><td><input type="text" class="number-input" placeholder="17" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu Adı"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                    <tr><td><input type="text" class="number-input" placeholder="18" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu Adı"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                    <tr><td><input type="text" class="number-input" placeholder="19" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu Adı"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                    <tr><td><input type="text" class="number-input" placeholder="20" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu Adı"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                    <tr><td><input type="text" class="number-input" placeholder="21" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu Adı"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                    <tr><td><input type="text" class="number-input" placeholder="22" maxlength="2"></td><td><input type="text" class="name-input" placeholder="Oyuncu Adı"></td><td><select class="mevki-select">
+</select></td><td><input type="checkbox" class="yellow-card"></td><td><input type="number" class="match-input" min="0" style="width:48px;"></td><td><input type="number" class="goal-input" min="0" style="width:48px;"></td><td><input type="number" class="assist-input" min="0" style="width:48px;"></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="match-info-center">
+            <div class="settings-section">
+                <h3>Maç Bilgileri</h3>
+                <label for="ev-stadyum">Stadyum:</label>
+                <input type="text" id="ev-stadyum" name="ev-stadyum" placeholder="Giriniz">
+                <br/>
+                <label for="mac-tarihi">Tarih ve Saat:</label>
+                <input type="datetime-local" id="mac-tarihi" name="mac-tarihi">
+                <br/>
+                <label for="hava-durumu">Hava Durumu:</label>
+                <select id="hava-durumu" name="hava-durumu" style="margin-bottom: 12px; padding: 6px 10px; border-radius: 5px; border: 1px solid #000000; font-size: 1rem; font-family: 'Poppins', sans-serif; width: 70%; max-width: 220px; margin-left: 8px; color: #000000; background: #ffffff;">
+                    <option value="">Seçiniz</option>
+                    <option value="Güneşli">Güneşli</option>
+                    <option value="Bulutlu">Bulutlu</option>
+                    <option value="Yağmurlu">Yağmurlu</option>
+                    <option value="Karlı">Karlı</option>
+                    <option value="Rüzgarlı">Rüzgarlı</option>
+                    <option value="Sisli">Sisli</option>
+                    <option value="Parçalı Bulutlu">Parçalı Bulutlu</option>
+                    <option value="Fırtınalı">Fırtınalı</option>
+                </select>
+                <br/>
+                <label for="orta-hakem">Orta Hakem:</label>
+                <input type="text" id="orta-hakem" name="orta-hakem" placeholder="Ad Soyad">
+                <br/>
+                <label for="yardimci-hakem-1">1. Yardımcı Hakem:</label>
+                <input type="text" id="yardimci-hakem-1" name="yardimci-hakem-1" placeholder="Ad Soyad">
+                <br/>
+                <label for="yardimci-hakem-2">2. Yardımcı Hakem:</label>
+                <input type="text" id="yardimci-hakem-2" name="yardimci-hakem-2" placeholder="Ad Soyad">
+                <br/>
+                <label for="dorduncu-hakem">4. Hakem:</label>
+                <input type="text" id="dorduncu-hakem" name="dorduncu-hakem" placeholder="Ad Soyad">
+                <br/>
+                <label for="var-hakem">VAR:</label>
+                <input type="text" id="var-hakem" name="var-hakem" placeholder="Ad Soyad">
+                <br/>
+                <label for="avar-hakem">AVAR:</label>
+                <input type="text" id="avar-hakem" name="avar-hakem" placeholder="Ad Soyad">
+                <br/>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Logo yükleme fonksiyonu
+        function handleLogoUpload(team) {
+            const input = document.getElementById(`${team}-team-logo`);
+            const preview = input.parentElement.querySelector('.logo-preview');
+            const removeBtn = input.parentElement.querySelector('.logo-remove-btn');
+            const uploadText = input.parentElement.querySelector('.logo-upload-text');
+            
+            input.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        preview.innerHTML = `<img src="${e.target.result}" alt="Takım Logosu">`;
+                        preview.classList.add('has-image');
+                        removeBtn.style.display = 'block';
+                        uploadText.textContent = 'Logo yüklendi';
+                        saveFormData();
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+
+        // Logo kaldırma fonksiyonu
+        function removeLogo(team) {
+            const input = document.getElementById(`${team}-team-logo`);
+            const preview = input.parentElement.querySelector('.logo-preview');
+            const removeBtn = input.parentElement.querySelector('.logo-remove-btn');
+            const uploadText = input.parentElement.querySelector('.logo-upload-text');
+            
+            input.value = '';
+            preview.innerHTML = '<span style="color: #D7B85B; font-size: 24px;">+</span>';
+            preview.classList.remove('has-image');
+            removeBtn.style.display = 'none';
+            uploadText.textContent = 'Logo seçmek için tıklayın';
+            saveFormData();
+        }
+
+        // Tüm form verilerini kaydetme fonksiyonu
+        function saveFormData() {
+            const formData = {
+                homeTeam: {
+                    name: document.getElementById('home-team-name').value,
+                    short: document.getElementById('home-team-short').value,
+                    transfermarkt: document.getElementById('home-team-transfermarkt').value,
+                    primaryColor: document.getElementById('home-primary-color').value,
+                    logo: getTeamLogo('home'),
+                    squad: getSquadData('home'),
+                    formation: document.getElementById('home-formation').value,
+                    last5Matches: getLast5Matches('home')
+                },
+                awayTeam: {
+                    name: document.getElementById('away-team-name').value,
+                    short: document.getElementById('away-team-short').value,
+                    transfermarkt: document.getElementById('away-team-transfermarkt').value,
+                    primaryColor: document.getElementById('away-primary-color').value,
+                    logo: getTeamLogo('away'),
+                    squad: getSquadData('away'),
+                    formation: document.getElementById('away-formation').value,
+                    last5Matches: getLast5Matches('away')
+                },
+                matchInfo: {
+                    evStadyum: document.getElementById('ev-stadyum').value,
+                    ortaHakem: document.getElementById('orta-hakem').value,
+                    yardimciHakem1: document.getElementById('yardimci-hakem-1').value,
+                    yardimciHakem2: document.getElementById('yardimci-hakem-2').value,
+                    dorduncuHakem: document.getElementById('dorduncu-hakem').value,
+                    varHakem: document.getElementById('var-hakem').value,
+                    avarHakem: document.getElementById('avar-hakem').value,
+                    havaDurumu: document.getElementById('hava-durumu').value,
+                    macTarihi: document.getElementById('mac-tarihi').value
+                },
+                coaches: {
+                    homeCoachRole: document.getElementById('home-coach-role').value,
+                    awayCoachRole: document.getElementById('away-coach-role').value,
+                    homeAssistantCoachRole: document.getElementById('home-assistant-coach-role').value,
+                    awayAssistantCoachRole: document.getElementById('away-assistant-coach-role').value,
+                    homeCoachName: document.getElementById('home-coach-name').value,
+                    awayCoachName: document.getElementById('away-coach-name').value,
+                    homeAssistantCoachName: document.getElementById('home-assistant-coach-name').value,
+                    awayAssistantCoachName: document.getElementById('away-assistant-coach-name').value,
+                    homeCoachYellow: document.getElementById('home-coach-yellow').checked,
+                    awayCoachYellow: document.getElementById('away-coach-yellow').checked,
+                    homeAssistantCoachYellow: document.getElementById('home-assistant-coach-yellow').checked,
+                    awayAssistantCoachYellow: document.getElementById('away-assistant-coach-yellow').checked
+                },
+                lastSaved: new Date().toISOString()
+            };
+            
+            localStorage.setItem('teamSettings', JSON.stringify(formData));
+        }
+
+        // Takım logosunu alma fonksiyonu
+        function getTeamLogo(team) {
+            const preview = document.getElementById(`${team}-team-logo`).parentElement.querySelector('.logo-preview');
+            const img = preview.querySelector('img');
+            return img ? img.src : null;
+        }
+
+        // Kadro verilerini toplama fonksiyonu
+        function getSquadData(team) {
+            const squadData = {};
+            const sectionClass = team === 'home' ? 'left-section' : 'right-section';
+            const squadTables = document.querySelectorAll(`.${sectionClass} .squad-table`);
+            
+            squadTables.forEach((table, idx) => {
+                const tableTitle = table.querySelector('h4') ? table.querySelector('h4').textContent.trim() : `Tablo${idx+1}`;
+                const rows = table.querySelectorAll('tbody tr');
+                
+                squadData[tableTitle] = [];
+                rows.forEach((row, rowIndex) => {
+                    const numberInput = row.querySelector('.number-input');
+                    let nameInput = row.querySelector('.name-input');
+                    let playerSelect = row.querySelector('.player-select');
+                    let name = '';
+                    if (nameInput) {
+                        name = nameInput.value;
+                    } else if (playerSelect) {
+                        name = playerSelect.value;
+                    }
+                    const mevkiSelect = row.querySelector('.mevki-select');
+                    const matchInput = row.querySelector('.match-input');
+                    const goalInput = row.querySelector('.goal-input');
+                    const assistInput = row.querySelector('.assist-input');
+                    const yellowCardInput = row.querySelector('.yellow-card');
+                    const roleSelect = row.querySelector('.coach-role-select');
+                    
+                    const playerData = {
+                        number: numberInput ? numberInput.value : '',
+                        name: name,
+                        mevki: mevkiSelect ? mevkiSelect.value : '',
+                        role: roleSelect ? roleSelect.value : '',
+                        match: matchInput ? matchInput.value : '',
+                        goal: goalInput ? goalInput.value : '',
+                        assist: assistInput ? assistInput.value : '',
+                        yellowCard: yellowCardInput ? yellowCardInput.checked : false
+                    };
+                    
+                    squadData[tableTitle].push(playerData);
+                });
+            });
+            
+            return squadData;
+        }
+
+        // Kadro verilerini yükleme fonksiyonu
+        function loadSquadData(team, squadData) {
+            if (!squadData) return;
+            const sectionClass = team === 'left' ? 'left-section' : 'right-section';
+            const squadTables = document.querySelectorAll(`.${sectionClass} .squad-table`);
+            squadTables.forEach((table, idx) => {
+                const tableTitle = table.querySelector('h4') ? table.querySelector('h4').textContent.trim() : `Tablo${idx+1}`;
+                const rows = table.querySelectorAll('tbody tr');
+                const dataArr = squadData[tableTitle] || [];
+                dataArr.forEach((player, index) => {
+                    if (rows[index]) {
+                        const numberInput = rows[index].querySelector('.number-input');
+                        let nameInput = rows[index].querySelector('.name-input');
+                        let playerSelect = rows[index].querySelector('.player-select');
+                        const mevkiSelect = rows[index].querySelector('.mevki-select');
+                        const matchInput = rows[index].querySelector('.match-input');
+                        const goalInput = rows[index].querySelector('.goal-input');
+                        const assistInput = rows[index].querySelector('.assist-input');
+                        const yellowCardInput = rows[index].querySelector('.yellow-card');
+                        const roleSelect = rows[index].querySelector('.coach-role-select');
+                        
+                        if (numberInput) numberInput.value = player.number || '';
+                        if (nameInput) nameInput.value = player.name || '';
+                        if (playerSelect) playerSelect.value = player.name || '';
+                        if (mevkiSelect) mevkiSelect.value = player.mevki || '';
+                        if (matchInput) matchInput.value = player.match || '';
+                        if (goalInput) goalInput.value = player.goal || '';
+                        if (assistInput) assistInput.value = player.assist || '';
+                        if (yellowCardInput) yellowCardInput.checked = player.yellowCard || false;
+                        if (roleSelect) roleSelect.value = player.role || '';
+                    }
+                });
+            });
+        }
+
+        // Form verilerini yükleme fonksiyonu
+        function loadFormData() {
+            const savedData = localStorage.getItem('teamSettings');
+            if (savedData) {
+                const formData = JSON.parse(savedData);
+                
+                // Ev sahibi takım verileri
+                if (formData.homeTeam) {
+                    document.getElementById('home-team-name').value = formData.homeTeam.name || '';
+                    document.getElementById('home-team-short').value = formData.homeTeam.short || '';
+                    document.getElementById('home-team-transfermarkt').value = formData.homeTeam.transfermarkt || '';
+                    document.getElementById('home-primary-color').value = formData.homeTeam.primaryColor || '#ffcc00';
+                    document.getElementById('home-formation').value = formData.homeTeam.formation || '';
+                    loadTeamLogo('home', formData.homeTeam.logo);
+                    loadSquadData('left', formData.homeTeam.squad);
+                    
+                    // Son 5 maç verilerini yükle
+                    if (formData.homeTeam.last5Matches) {
+                        formData.homeTeam.last5Matches.forEach((result, index) => {
+                            const select = document.getElementById(`home-match-${index + 1}`);
+                            if (select) {
+                                select.value = result;
+                                updateMatchResultColor(select);
+                            }
+                        });
+                    }
+                }
+                
+                // Deplasman takım verileri
+                if (formData.awayTeam) {
+                    document.getElementById('away-team-name').value = formData.awayTeam.name || '';
+                    document.getElementById('away-team-short').value = formData.awayTeam.short || '';
+                    document.getElementById('away-team-transfermarkt').value = formData.awayTeam.transfermarkt || '';
+                    document.getElementById('away-primary-color').value = formData.awayTeam.primaryColor || '#0033ff';
+                    document.getElementById('away-formation').value = formData.awayTeam.formation || '';
+                    loadTeamLogo('away', formData.awayTeam.logo);
+                    loadSquadData('right', formData.awayTeam.squad);
+                    
+                    // Son 5 maç verilerini yükle
+                    if (formData.awayTeam.last5Matches) {
+                        formData.awayTeam.last5Matches.forEach((result, index) => {
+                            const select = document.getElementById(`away-match-${index + 1}`);
+                            if (select) {
+                                select.value = result;
+                                updateMatchResultColor(select);
+                            }
+                        });
+                    }
+                }
+                
+                // Maç bilgileri
+                if (formData.matchInfo) {
+                    document.getElementById('ev-stadyum').value = formData.matchInfo.evStadyum || '';
+                    document.getElementById('orta-hakem').value = formData.matchInfo.ortaHakem || '';
+                    document.getElementById('yardimci-hakem-1').value = formData.matchInfo.yardimciHakem1 || '';
+                    document.getElementById('yardimci-hakem-2').value = formData.matchInfo.yardimciHakem2 || '';
+                    document.getElementById('dorduncu-hakem').value = formData.matchInfo.dorduncuHakem || '';
+                    document.getElementById('var-hakem').value = formData.matchInfo.varHakem || '';
+                    document.getElementById('avar-hakem').value = formData.matchInfo.avarHakem || '';
+                    document.getElementById('hava-durumu').value = formData.matchInfo.havaDurumu || '';
+                    document.getElementById('mac-tarihi').value = formData.matchInfo.macTarihi || '';
+                }
+                
+                // Teknik ekip bilgileri
+                if (formData.coaches) {
+                                    document.getElementById('home-coach-role').value = formData.coaches.homeCoachRole || '';
+                document.getElementById('away-coach-role').value = formData.coaches.awayCoachRole || '';
+                document.getElementById('home-assistant-coach-role').value = formData.coaches.homeAssistantCoachRole || '';
+                document.getElementById('away-assistant-coach-role').value = formData.coaches.awayAssistantCoachRole || '';
+                    document.getElementById('home-coach-name').value = formData.coaches.homeCoachName || '';
+                    document.getElementById('away-coach-name').value = formData.coaches.awayCoachName || '';
+                    document.getElementById('home-assistant-coach-name').value = formData.coaches.homeAssistantCoachName || '';
+                    document.getElementById('away-assistant-coach-name').value = formData.coaches.awayAssistantCoachName || '';
+                    document.getElementById('home-coach-yellow').checked = formData.coaches.homeCoachYellow || false;
+                    document.getElementById('away-coach-yellow').checked = formData.coaches.awayCoachYellow || false;
+                    document.getElementById('home-assistant-coach-yellow').checked = formData.coaches.homeAssistantCoachYellow || false;
+                    document.getElementById('away-assistant-coach-yellow').checked = formData.coaches.awayAssistantCoachYellow || false;
+                }
+            }
+        }
+
+        // Takım logosunu yükleme fonksiyonu
+        function loadTeamLogo(team, logoData) {
+            if (!logoData) return;
+            
+            const preview = document.getElementById(`${team}-team-logo`).parentElement.querySelector('.logo-preview');
+            const removeBtn = document.getElementById(`${team}-team-logo`).parentElement.querySelector('.logo-remove-btn');
+            const uploadText = document.getElementById(`${team}-team-logo`).parentElement.querySelector('.logo-upload-text');
+            
+            preview.innerHTML = `<img src="${logoData}" alt="Takım Logosu">`;
+            preview.classList.add('has-image');
+            removeBtn.style.display = 'block';
+            uploadText.textContent = 'Logo yüklendi';
+        }
+
+        // Form değişikliklerini dinleme
+        function setupFormListeners() {
+            // Tüm input alanlarını dinle (form alanları ve tablo alanları)
+            const inputs = document.querySelectorAll('input[type="text"], input[type="color"], input[type="checkbox"], input[type="number"], input[type="url"]');
+            inputs.forEach(input => {
+                input.addEventListener('change', saveFormData);
+                input.addEventListener('blur', saveFormData);
+                input.addEventListener('input', saveFormData);
+            });
+            
+
+            
+                    // Transfermarkt linkleri değiştiğinde eski verileri temizle
+            const transfermarktInputs = document.querySelectorAll('#home-team-transfermarkt, #away-team-transfermarkt');
+            transfermarktInputs.forEach(input => {
+                input.addEventListener('input', function() {
+                    const team = this.id.includes('home') ? 'home' : 'away';
+                    const currentUrl = this.value;
+                    
+                    // Kaydedilen verileri kontrol et
+                    const transfermarktData = JSON.parse(localStorage.getItem('transfermarktData') || '{}');
+                    const teamData = transfermarktData[team];
+                    
+                    // URL değiştiyse eski verileri temizle
+                    if (teamData && teamData.url !== currentUrl) {
+                        console.log(`${team} takımı için URL değişti, eski veriler temizlendi`);
+                        transfermarktPlayers[team] = [];
+                        updatePlayerSelects(team);
+                        
+                        // localStorage'dan da temizle
+                        delete transfermarktData[team];
+                        localStorage.setItem('transfermarktData', JSON.stringify(transfermarktData));
+                    }
+                });
+            });
+            
+            // Takım adı ve kısaltma alanları için büyük harf dönüşümü
+            const teamNameInputs = document.querySelectorAll('#home-team-name, #away-team-name, #home-team-short, #away-team-short');
+            teamNameInputs.forEach(input => {
+                input.addEventListener('input', function() {
+                    this.value = this.value.toUpperCase();
+                });
+            });
+        }
+
+        // Tüm yükleme fonksiyonlarını tek bir yerde çağır
+        window.addEventListener('DOMContentLoaded', function() {
+            loadFormData();
+            loadMatchInfo();
+            loadCoaches();
+            loadFormations();
+            loadMatchResults();
+            
+            // Mevki seçeneklerini güncelle
+            updateMevkiOptions();
+
+            
+            // Logo yükleme fonksiyonlarını başlat
+            handleLogoUpload('home');
+            handleLogoUpload('away');
+            
+            // Form event listener'larını başlat
+            setupFormListeners();
+            // Diziliş event listener'larını başlat
+            setupFormationListeners();
+            
+            // Son 5 maç event listener'larını başlat
+            setupMatchResultListeners();
+            
+            // Oyuncu input'larını select'e çevir
+            convertPlayerInputsToSelects();
+            
+            // Kaydedilen Transfermarkt verilerini yükle
+            setTimeout(() => {
+                const homeLink = document.getElementById('home-team-transfermarkt').value;
+                const awayLink = document.getElementById('away-team-transfermarkt').value;
+                
+                if (homeLink && homeLink.includes('transfermarkt.com')) {
+                    const loaded = loadTransfermarktData('home');
+                    if (loaded) {
+                        console.log('Ev sahibi takım için kaydedilen veriler yüklendi');
+                    }
+                }
+                
+                if (awayLink && awayLink.includes('transfermarkt.com')) {
+                    const loaded = loadTransfermarktData('away');
+                    if (loaded) {
+                        console.log('Deplasman takımı için kaydedilen veriler yüklendi');
+                    }
+                }
+            }, 500);
+            
+            // Gerçek zamanlı güncelleme sistemi başlat
+            startRealTimeUpdates();
+        });
+
+        // Maç bilgileri yükleme fonksiyonu (geriye uyumluluk için)
+        function loadMatchInfo() {
+            // Bu fonksiyon artık loadFormData içinde çağrılıyor
+        }
+
+        // Teknik ekip yükleme fonksiyonu (geriye uyumluluk için)
+        function loadCoaches() {
+            // Bu fonksiyon artık loadFormData içinde çağrılıyor
+        }
+
+        // İsim inputlarına büyük harf zorlaması kaldırıldı - hem büyük hem küçük harf kabul ediliyor
+
+        // Forma no, maç, gol, asist inputlarına sadece sayı zorlama
+        document.querySelectorAll('.number-input, .match-input, .goal-input, .assist-input').forEach(function(input){
+            input.addEventListener('input',function(){
+                this.value=this.value.replace(/[^0-9]/g,'');
+            });
+        });
+        
+        // Gerçek zamanlı güncelleme sistemi
+        function startRealTimeUpdates() {
+            let lastTeamSettings = localStorage.getItem('teamSettings');
+            
+            // Her 2 saniyede bir kontrol et
+            setInterval(() => {
+                const currentTeamSettings = localStorage.getItem('teamSettings');
+                
+                // Eğer teamSettings değiştiyse güncelle
+                if (currentTeamSettings !== lastTeamSettings) {
+                    console.log('🔄 Ayarlar sayfası güncelleniyor...');
+                    lastTeamSettings = currentTeamSettings;
+                    
+                    try {
+                        const formData = JSON.parse(currentTeamSettings);
+                        
+                        // Ev sahibi takım oyuncu istatistiklerini güncelle
+                        if (formData.homeTeam && formData.homeTeam.squad) {
+                            loadSquadData('left', formData.homeTeam.squad);
+                        }
+                        
+                        // Deplasman takım oyuncu istatistiklerini güncelle
+                        if (formData.awayTeam && formData.awayTeam.squad) {
+                            loadSquadData('right', formData.awayTeam.squad);
+                        }
+                        
+                        console.log('✅ Ayarlar sayfası güncellendi');
+                    } catch (error) {
+                        console.error('❌ Ayarlar sayfası güncellenirken hata:', error);
+                    }
+                }
+            }, 2000); // 2 saniye
+        }
+
+        // Diziliş yükleme fonksiyonu (geriye uyumluluk için)
+        function loadFormations() {
+            // Bu fonksiyon artık loadFormData içinde çağrılıyor
+        }
+        
+        // Diziliş seçimlerine event listener'ları ekle
+        function setupFormationListeners() {
+            const homeFormation = document.getElementById('home-formation');
+            const awayFormation = document.getElementById('away-formation');
+            
+            if (homeFormation) {
+                homeFormation.addEventListener('change', function() {
+                    console.log('Ev sahibi diziliş değişti:', this.value);
+                    saveFormData();
+                });
+            }
+            
+            if (awayFormation) {
+                awayFormation.addEventListener('change', function() {
+                    console.log('Deplasman diziliş değişti:', this.value);
+                    saveFormData();
+                });
+            }
+        }
+
+        document.getElementById('home-team-name').addEventListener('input', function() {
+            this.value = this.value.replace(/[^a-zA-ZçÇğĞıİöÖşŞüÜ0-9.\- ]/g, '').toUpperCase();
+        });
+        document.getElementById('away-team-name').addEventListener('input', function() {
+            this.value = this.value.replace(/[^a-zA-ZçÇğĞıİöÖşŞüÜ0-9.\- ]/g, '').toUpperCase();
+        });
+        document.getElementById('home-team-short').addEventListener('input', function() {
+            this.value = this.value.replace(/[^a-zA-ZçÇğĞıİöÖşŞüÜ]/g, '').toUpperCase().slice(0,3);
+        });
+        document.getElementById('away-team-short').addEventListener('input', function() {
+            this.value = this.value.replace(/[^a-zA-ZçÇğĞıİöÖşŞüÜ]/g, '').toUpperCase().slice(0,3);
+        });
+
+        // Son 5 maç seçimi için event listener'ları
+        function setupMatchResultListeners() {
+            // Ev sahibi takım son 5 maç
+            for (let i = 1; i <= 5; i++) {
+                const select = document.getElementById(`home-match-${i}`);
+                if (select) {
+                    select.addEventListener('change', function() {
+                        updateMatchResultColor(this);
+                        saveMatchResults();
+                    });
+                }
+            }
+            
+            // Deplasman takım son 5 maç
+            for (let i = 1; i <= 5; i++) {
+                const select = document.getElementById(`away-match-${i}`);
+                if (select) {
+                    select.addEventListener('change', function() {
+                        updateMatchResultColor(this);
+                        saveMatchResults();
+                    });
+                }
+            }
+        }
+
+        // Maç sonucu rengini güncelle
+        function updateMatchResultColor(select) {
+            // Önce tüm renk sınıflarını kaldır
+            select.classList.remove('result-G', 'result-B', 'result-M');
+            
+            // Seçilen değere göre renk sınıfı ekle
+            if (select.value === 'G') {
+                select.classList.add('result-G');
+            } else if (select.value === 'B') {
+                select.classList.add('result-B');
+            } else if (select.value === 'M') {
+                select.classList.add('result-M');
+            }
+        }
+
+        // Son 5 maç sonuçlarını al
+        function getLast5Matches(team) {
+            const matches = [];
+            for (let i = 1; i <= 5; i++) {
+                const select = document.getElementById(`${team}-match-${i}`);
+                if (select) {
+                    matches.push(select.value || '-');
+                }
+            }
+            return matches;
+        }
+
+        // Son 5 maç sonuçlarını kaydet
+        function saveMatchResults() {
+            const matchResults = {
+                home: {},
+                away: {}
+            };
+            
+            // Ev sahibi takım sonuçları
+            for (let i = 1; i <= 5; i++) {
+                const select = document.getElementById(`home-match-${i}`);
+                if (select) {
+                    matchResults.home[`match${i}`] = select.value;
+                }
+            }
+            
+            // Deplasman takım sonuçları
+            for (let i = 1; i <= 5; i++) {
+                const select = document.getElementById(`away-match-${i}`);
+                if (select) {
+                    matchResults.away[`match${i}`] = select.value;
+                }
+            }
+            
+            localStorage.setItem('matchResults', JSON.stringify(matchResults));
+        }
+
+        // Son 5 maç sonuçlarını yükle
+        function loadMatchResults() {
+            const savedResults = localStorage.getItem('matchResults');
+            if (savedResults) {
+                const matchResults = JSON.parse(savedResults);
+                
+                // Ev sahibi takım sonuçları
+                if (matchResults.home) {
+                    for (let i = 1; i <= 5; i++) {
+                        const select = document.getElementById(`home-match-${i}`);
+                        if (select && matchResults.home[`match${i}`]) {
+                            select.value = matchResults.home[`match${i}`];
+                            updateMatchResultColor(select);
+                        }
+                    }
+                }
+                
+                // Deplasman takım sonuçları
+                if (matchResults.away) {
+                    for (let i = 1; i <= 5; i++) {
+                        const select = document.getElementById(`away-match-${i}`);
+                        if (select && matchResults.away[`match${i}`]) {
+                            select.value = matchResults.away[`match${i}`];
+                            updateMatchResultColor(select);
+                        }
+                    }
+                }
+            }
+        }
+
+        // Transfermarkt oyuncu verilerini saklama
+        let transfermarktPlayers = {
+            home: [],
+            away: []
+        };
+
+        // Transfermarkt linkinden oyuncuları çek
+        async function fetchTransfermarktPlayers(team) {
+            const transfermarktInput = document.getElementById(`${team}-team-transfermarkt`);
+            const updateBtn = transfermarktInput.parentElement.querySelector('.update-btn');
+            const url = transfermarktInput.value;
+            
+            if (!url || !url.includes('transfermarkt.com')) {
+                console.log('Geçerli Transfermarkt linki değil');
+                return;
+            }
+
+            // Butonu loading durumuna getir
+            if (updateBtn) {
+                updateBtn.disabled = true;
+                updateBtn.textContent = 'Yükleniyor...';
+            }
+
+            console.log(`${team} takımı için Transfermarkt verileri çekiliyor:`, url);
+
+            try {
+                // CORS proxy kullanarak Transfermarkt verilerini çek
+                const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`;
+                console.log('Proxy URL:', proxyUrl);
+                
+                const response = await fetch(proxyUrl);
+                
+                if (!response.ok) {
+                    throw new Error('Transfermarkt verileri çekilemedi');
+                }
+                
+                const html = await response.text();
+                console.log('HTML alındı, uzunluk:', html.length);
+                
+                // HTML'den oyuncu verilerini parse et
+                const players = parseTransfermarktPlayers(html);
+                transfermarktPlayers[team] = players;
+                
+                // Verileri localStorage'a kaydet
+                saveTransfermarktData(team, url, players);
+                
+                // Oyuncu seçim listelerini güncelle
+                updatePlayerSelects(team);
+                
+                console.log(`${team} takımı için ${players.length} oyuncu yüklendi ve kaydedildi:`, players);
+                
+                // Başarılı mesajı göster
+                if (updateBtn) {
+                    updateBtn.textContent = 'Başarılı!';
+                    setTimeout(() => {
+                        updateBtn.textContent = 'Güncelle';
+                        updateBtn.disabled = false;
+                    }, 2000);
+                }
+                
+            } catch (error) {
+                console.error('Transfermarkt verileri çekilemedi:', error);
+                
+                // Hata durumunda butonu eski haline getir
+                if (updateBtn) {
+                    updateBtn.textContent = 'Hata!';
+                    setTimeout(() => {
+                        updateBtn.textContent = 'Güncelle';
+                        updateBtn.disabled = false;
+                    }, 2000);
+                }
+            }
+        }
+        
+        // Transfermarkt verilerini localStorage'a kaydet
+        function saveTransfermarktData(team, url, players) {
+            const transfermarktData = JSON.parse(localStorage.getItem('transfermarktData') || '{}');
+            transfermarktData[team] = {
+                url: url,
+                players: players,
+                timestamp: Date.now()
+            };
+            localStorage.setItem('transfermarktData', JSON.stringify(transfermarktData));
+        }
+        
+        // Transfermarkt verilerini localStorage'dan yükle
+        function loadTransfermarktData(team) {
+            const transfermarktData = JSON.parse(localStorage.getItem('transfermarktData') || '{}');
+            const teamData = transfermarktData[team];
+            
+            if (teamData && teamData.players) {
+                const currentUrl = document.getElementById(`${team}-team-transfermarkt`).value;
+                
+                // URL aynıysa kaydedilen verileri kullan
+                if (teamData.url === currentUrl) {
+                    transfermarktPlayers[team] = teamData.players;
+                    updatePlayerSelects(team);
+                    console.log(`${team} takımı için kaydedilen veriler yüklendi:`, teamData.players.length, 'oyuncu');
+                    return true;
+                }
+            }
+            
+            return false;
+        }
+
+        // HTML'den oyuncu verilerini parse et
+        function parseTransfermarktPlayers(html) {
+            const players = [];
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(html, 'text/html');
+            
+            console.log('HTML parse ediliyor...');
+            
+            // Transfermarkt oyuncu tablosunu bul (farklı seçiciler dene)
+            let playerRows = doc.querySelectorAll('table.items tbody tr');
+            console.log('table.items tbody tr bulundu:', playerRows.length);
+            
+            // Eğer bulunamazsa alternatif seçicileri dene
+            if (playerRows.length === 0) {
+                playerRows = doc.querySelectorAll('.responsive-table tbody tr');
+                console.log('.responsive-table tbody tr bulundu:', playerRows.length);
+            }
+            if (playerRows.length === 0) {
+                playerRows = doc.querySelectorAll('table tbody tr');
+                console.log('table tbody tr bulundu:', playerRows.length);
+            }
+            if (playerRows.length === 0) {
+                playerRows = doc.querySelectorAll('tr');
+                console.log('tr bulundu:', playerRows.length);
+            }
+            
+            // HTML içeriğini kontrol et
+            if (html.includes('transfermarkt')) {
+                console.log('Transfermarkt içeriği tespit edildi');
+            } else {
+                console.log('Transfermarkt içeriği bulunamadı');
+            }
+            
+            playerRows.forEach((row, index) => {
+                console.log(`Satır ${index} işleniyor:`, row.innerHTML.substring(0, 100));
+                
+                // Farklı seçicilerle oyuncu bilgilerini bul
+                let nameElement = row.querySelector('td.hauptlink a');
+                if (!nameElement) {
+                    nameElement = row.querySelector('a.spielprofil_tooltip');
+                }
+                if (!nameElement) {
+                    nameElement = row.querySelector('td a[href*="/spieler/"]');
+                }
+                if (!nameElement) {
+                    nameElement = row.querySelector('a[href*="/spieler/"]');
+                }
+                if (!nameElement) {
+                    nameElement = row.querySelector('td a');
+                }
+                
+                let numberElement = row.querySelector('td.zentriert');
+                if (!numberElement) {
+                    numberElement = row.querySelector('td:first-child');
+                }
+                
+                let positionElement = row.querySelector('td.zentriert:nth-child(2)');
+                if (!positionElement) {
+                    positionElement = row.querySelector('td:nth-child(2)');
+                }
+                if (!positionElement) {
+                    positionElement = row.querySelector('td[title*="Kaleci"], td[title*="Bek"], td[title*="Stoper"], td[title*="Orta Saha"], td[title*="Kanat"], td[title*="Santrafor"]');
+                }
+                if (!positionElement) {
+                    positionElement = row.querySelector('td[title*="Goalkeeper"], td[title*="Back"], td[title*="Centre"], td[title*="Midfield"], td[title*="Winger"], td[title*="Striker"]');
+                }
+                
+                if (nameElement) {
+                    const name = nameElement.textContent.trim();
+                    const number = numberElement ? numberElement.textContent.trim() : '';
+                    const position = positionElement ? positionElement.textContent.trim() : '';
+                    
+                    console.log(`Oyuncu bulundu: ${name} (${number}) - ${position}`);
+                    
+                    // Geçerli oyuncu verisi ise ekle
+                    if (name && name.length > 0 && name !== 'Name') {
+                        players.push({
+                            name: name,
+                            number: number,
+                            position: position,
+                            selected: false
+                        });
+                    }
+                }
+            });
+            
+            console.log('Parse edilen oyuncular:', players);
+            
+            // Aynı isimli oyuncuları filtrele - her oyuncudan sadece bir tane olsun
+            const uniquePlayers = [];
+            const seenNames = new Set();
+            
+            players.forEach(player => {
+                if (!seenNames.has(player.name)) {
+                    seenNames.add(player.name);
+                    uniquePlayers.push(player);
+                } else {
+                    console.log(`Tekrar eden oyuncu silindi: ${player.name}`);
+                }
+            });
+            
+            console.log('Tekrar eden oyuncular filtrelendi. Kalan oyuncular:', uniquePlayers);
+            return uniquePlayers;
+        }
+
+        // Oyuncu seçim listelerini güncelle (sadece ilk 11 ve yedekler için)
+        function updatePlayerSelects(team) {
+            const players = transfermarktPlayers[team];
+            const sectionClass = team === 'home' ? 'left-section' : 'right-section';
+            const section = document.querySelector(`.${sectionClass}`);
+            
+            // Sadece ilk 11 ve yedekler tablolarındaki oyuncu seçimlerini güncelle
+            const squadTables = section.querySelectorAll('.squad-table');
+            
+            squadTables.forEach(table => {
+                const tableTitle = table.querySelector('h4');
+                if (tableTitle && (tableTitle.textContent === 'İlk 11' || tableTitle.textContent === 'Yedekler')) {
+                    const playerSelects = table.querySelectorAll('.player-select');
+                    
+                                            playerSelects.forEach(select => {
+                            // Mevcut seçimi koru
+                            const currentValue = select.value;
+                            
+                            // Seçenekleri temizle
+                            select.innerHTML = '<option value="">Oyuncu Seç</option>';
+                            
+                            // Kullanılabilir oyuncuları ekle - seçilen oyuncular listeden kaldırılsın
+                            players.forEach(player => {
+                                // Oyuncu seçili değilse veya bu select'te seçiliyse göster
+                                if (!player.selected || player.name === currentValue) {
+                                    const option = document.createElement('option');
+                                    option.value = player.name;
+                                    option.textContent = player.name; // Sadece oyuncu adı
+                                    option.dataset.number = player.number;
+                                    option.dataset.position = player.position;
+                                    select.appendChild(option);
+                                }
+                            });
+                            
+                            // Eğer mevcut seçim varsa, o seçimi tekrar ayarla
+                            if (currentValue) {
+                                select.value = currentValue;
+                            }
+                        });
+                }
+            });
+        }
+
+        // Oyuncu seçildiğinde otomatik doldur
+        function onPlayerSelect(select, team) {
+            const selectedPlayerName = select.value;
+            
+            if (!selectedPlayerName) {
+                // Boş seçim ise önceki seçimi temizle
+                const row = select.closest('tr');
+                const numberInput = row.querySelector('.number-input');
+                const mevkiSelect = row.querySelector('.mevki-select');
+                
+                // Önceki seçimi temizle - oyuncuyu tekrar listeye ekle
+                const teamPlayers = transfermarktPlayers[team];
+                // Bu satırda daha önce seçili olan oyuncuyu bul ve temizle
+                const previouslySelectedPlayer = teamPlayers.find(p => p.selected && p.name === select.dataset.previousSelection);
+                if (previouslySelectedPlayer) {
+                    previouslySelectedPlayer.selected = false;
+                    console.log(`Oyuncu tekrar listeye eklendi: ${previouslySelectedPlayer.name}`);
+                }
+                
+                if (numberInput) {
+                    numberInput.value = '';
+                    numberInput.readOnly = false;
+                    numberInput.style.backgroundColor = '#ffffff';
+                    numberInput.style.borderColor = '#ffffff';
+                    numberInput.style.color = 'rgb(0, 0, 0)';
+                    numberInput.style.cursor = 'text';
+                    numberInput.style.pointerEvents = 'auto';
+                }
+                
+                if (mevkiSelect) {
+                    mevkiSelect.innerHTML = '<option value="">Mevki</option>';
+                    mevkiSelect.disabled = false;
+                }
+                
+                updatePlayerSelects(team);
+                saveFormData();
+                return;
+            }
+            
+            const players = transfermarktPlayers[team];
+            const player = players.find(p => p.name === selectedPlayerName);
+            
+            if (player) {
+                const row = select.closest('tr');
+                const numberInput = row.querySelector('.number-input');
+                const mevkiSelect = row.querySelector('.mevki-select');
+                
+                // Forma numarasını doldur ve dokunulamaz yap
+                if (numberInput) {
+                    numberInput.value = player.number;
+                    numberInput.readOnly = true;
+                    numberInput.style.backgroundColor = '#f0f0f0';
+                    numberInput.style.borderColor = '#cccccc';
+                    numberInput.style.color = '#666666';
+                    numberInput.style.cursor = 'not-allowed';
+                    numberInput.style.pointerEvents = 'none';
+                }
+                
+                // Mevkiyi doldur - Transfermarkt'taki Türkçe pozisyon yazısını kullan
+                if (mevkiSelect) {
+                    // Transfermarkt'taki pozisyon yazısını doğrudan kullan
+                    const positionText = player.position;
+                    
+                    // Pozisyon yazısına göre mevki seç - sitedeki isimlerle eşleştir
+                    let selectedMevki = '';
+                    if (positionText.includes('Kaleci') || positionText.includes('Goalkeeper')) {
+                        selectedMevki = 'KL';
+                    } else if (positionText.includes('Sol Bek') || positionText.includes('Left-Back')) {
+                        selectedMevki = 'SLB';
+                    } else if (positionText.includes('Sağ Bek') || positionText.includes('Right-Back')) {
+                        selectedMevki = 'SB';
+                    } else if (positionText.includes('Stoper') || positionText.includes('Centre-Back')) {
+                        selectedMevki = 'ST';
+                    } else if (positionText.includes('Ön Libero') || positionText.includes('Defensive Midfield')) {
+                        selectedMevki = 'DOS';
+                    } else if (positionText.includes('Orta Saha') || positionText.includes('Central Midfield')) {
+                        selectedMevki = 'OS';
+                    } else if (positionText.includes('Sol Kanat') || positionText.includes('Left Winger')) {
+                        selectedMevki = 'SLK';
+                    } else if (positionText.includes('Sağ Kanat') || positionText.includes('Right Winger')) {
+                        selectedMevki = 'SA';
+                    } else if (positionText.includes('Ofansif Orta Saha') || positionText.includes('Attacking Midfield')) {
+                        selectedMevki = 'MOS';
+                    } else if (positionText.includes('Santrafor') || positionText.includes('Striker') || positionText.includes('Centre-Forward')) {
+                        selectedMevki = 'FV';
+                    } else if (positionText.includes('İkinci Forvet') || positionText.includes('Second Striker')) {
+                        selectedMevki = 'SF';
+                    } else {
+                        // Bilinmeyen pozisyon için orta saha varsayılanı
+                        selectedMevki = 'OS';
+                    }
+                    
+                    // Mevki metnini belirle
+                    let mevkiText = '';
+                    switch(selectedMevki) {
+                        case 'KL': mevkiText = 'Kaleci'; break;
+                        case 'SB': mevkiText = 'Sağ Bek'; break;
+                        case 'SLB': mevkiText = 'Sol Bek'; break;
+                        case 'ST': mevkiText = 'Stoper'; break;
+                        case 'DOS': mevkiText = 'Ön Libero'; break;
+                        case 'OS': mevkiText = 'Orta Saha'; break;
+                        case 'MOS': mevkiText = 'Ofansif Orta Saha'; break;
+                        case 'SLK': mevkiText = 'Sol Kanat'; break;
+                        case 'SA': mevkiText = 'Sağ Kanat'; break;
+                        case 'FV': mevkiText = 'Santrafor'; break;
+                        case 'SF': mevkiText = 'İkinci Forvet'; break;
+                        default: mevkiText = 'Orta Saha'; break;
+                    }
+                    
+                    mevkiSelect.innerHTML = `<option value="${selectedMevki}" selected>${mevkiText}</option>`;
+                    mevkiSelect.disabled = true;
+                    
+
+                }
+                
+                // Oyuncuyu seçili olarak işaretle
+                player.selected = true;
+                
+                // Bu seçimi kaydet (gelecekte temizlemek için)
+                select.dataset.previousSelection = player.name;
+                
+                // Oyuncu seçildiği anda listeden kaldır - diğer seçimleri güncelle
+                updatePlayerSelects(team);
+                
+                // Form verilerini kaydet
+                saveFormData();
+            }
+        }
+
+        // Mevki seçeneklerini güncelle - sadece metin göster
+        function updateMevkiOptions() {
+            const mevkiSelects = document.querySelectorAll('.mevki-select');
+            mevkiSelects.forEach(select => {
+                select.innerHTML = '<option value="">Mevki</option>';
+            });
+        }
+
+
+        // Oyuncu input'larını select'e çevir (sadece ilk 11 ve yedekler için)
+        function convertPlayerInputsToSelects() {
+            const sections = ['left-section', 'right-section'];
+            
+            sections.forEach(sectionClass => {
+                const section = document.querySelector(`.${sectionClass}`);
+                
+                // Sadece ilk 11 ve yedekler tablolarını bul
+                const squadTables = section.querySelectorAll('.squad-table');
+                
+                squadTables.forEach(table => {
+                    const tableTitle = table.querySelector('h4');
+                    if (tableTitle && (tableTitle.textContent === 'İlk 11' || tableTitle.textContent === 'Yedekler')) {
+                        const playerRows = table.querySelectorAll('tbody tr');
+                        
+                        playerRows.forEach(row => {
+                            const nameInput = row.querySelector('.name-input');
+                            const numberInput = row.querySelector('.number-input');
+                            const mevkiSelect = row.querySelector('.mevki-select');
+                            
+                            if (nameInput && !nameInput.classList.contains('converted')) {
+                                // Input'u select'e çevir
+                                const select = document.createElement('select');
+                                select.className = 'player-select';
+                                select.innerHTML = '<option value="">Oyuncu Seç</option>';
+                                
+                                // Event listener ekle
+                                const team = sectionClass === 'left-section' ? 'home' : 'away';
+                                select.addEventListener('change', function() {
+                                    onPlayerSelect(this, team);
+                                });
+                                
+                                // Input'u değiştir
+                                nameInput.parentNode.replaceChild(select, nameInput);
+                                
+                                // Forma numarasını dokunulamaz yap
+                                if (numberInput) {
+                                    numberInput.readOnly = true;
+                                    numberInput.style.backgroundColor = '#f0f0f0';
+                                    numberInput.style.borderColor = '#cccccc';
+                                    numberInput.style.color = '#666666';
+                                    numberInput.style.cursor = 'not-allowed';
+                                    numberInput.style.pointerEvents = 'none';
+                                }
+                                
+                                // Mevki select'i dokunulamaz yap
+                                if (mevkiSelect) {
+                                    mevkiSelect.disabled = true;
+                                    mevkiSelect.innerHTML = '<option value="">Mevki</option>';
+                                }
+                                
+                                // İşaretle
+                                nameInput.classList.add('converted');
+                            }
+                        });
+                    }
+                });
+            });
+        }
+    </script>
+    <script>
+        function updateIstanbulDateTime() {
+            const now = new Date();
+            // İstanbul için UTC+3
+            const istanbul = new Date(now.toLocaleString('en-US', { timeZone: 'Europe/Istanbul' }));
+            const gunler = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+            const aylar = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+            const gun = gunler[istanbul.getDay()];
+            const tarih = istanbul.getDate() + ' ' + aylar[istanbul.getMonth()] + ' ' + istanbul.getFullYear();
+            document.getElementById('istanbul-tarih').textContent = tarih + ', ' + gun;
+            const saat = istanbul.getHours().toString().padStart(2, '0') + ':' + istanbul.getMinutes().toString().padStart(2, '0') + ':' + istanbul.getSeconds().toString().padStart(2, '0');
+            document.getElementById('istanbul-saat').textContent = saat;
+        }
+        setInterval(updateIstanbulDateTime, 1000);
+        updateIstanbulDateTime();
+    </script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      function updateKurtarisInput(select) {
+        const kurtarisCell = select.closest('tr').querySelector('.kurtaris-cell');
+        if (select.value === 'KL') {
+          kurtarisCell.style.display = '';
+        } else {
+          kurtarisCell.style.display = 'none';
+        }
+      }
+      document.querySelectorAll('.mevki-select').forEach(function(select) {
+        updateKurtarisInput(select);
+        select.addEventListener('change', function() {
+          updateKurtarisInput(this);
+        });
+      });
+    });
+    </script>
+    <script>
+        // Diziliş seçimlerine event listener'ları ekle
+        function setupFormationListeners() {
+            const homeFormation = document.getElementById('home-formation');
+            const awayFormation = document.getElementById('away-formation');
+            
+            if (homeFormation) {
+                homeFormation.addEventListener('change', function() {
+                    console.log('Ev sahibi diziliş değişti:', this.value);
+                    saveFormData();
+                });
+            }
+            
+            if (awayFormation) {
+                awayFormation.addEventListener('change', function() {
+                    console.log('Deplasman diziliş değişti:', this.value);
+                    saveFormData();
+                });
+            }
+        }
+    </script>
+</body>
+</html>

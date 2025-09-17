@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futbol Yayın Kiti</title>
+    <link rel="icon" type="image/png" href="images/trendyol_super_lig_logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: black;
+            color: white;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+        }
+        .top-bar {
+            background-color: #A6A9AA;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+        .logo-text {
+            color: rgb(0, 0, 0);
+            font-size: 24px;
+            font-weight: 900;
+            font-family: 'Poppins', sans-serif;
+        }
+        .nav-button {
+            display: inline-block;
+            margin: 0 10px;
+            padding: 10px 20px;
+            background-color: rgb(0, 0, 0);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 400;
+            font-family: 'Poppins', sans-serif;
+        }
+        .nav-button:hover:not(.active) {
+            background-color: #D7B85B;
+        }
+        .nav-button.active {
+            background-color: #D7B85B;
+        }
+        .main-content {
+            text-align: center;
+            padding: 50px;
+            font-family: 'Poppins', sans-serif;
+        }
+        .main-content h1 {
+            font-weight: 900;
+        }
+        .nav-center {
+            display: flex;
+            align-items: center;
+        }
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo-image {
+            height: 40px;
+            width: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <a href="ana-sayfa.html" class="nav-button">Ana Sayfa</a>
+        <div id="istanbul-tarih" style="color: #000000; font-size: 28px; font-weight: 600; margin-left: 16px; min-width: 180px;"></div>
+        <div class="nav-center">
+            <a href="canli-yayin.html" class="nav-button">Canlı Yayın</a>
+            <a href="istatistikler.html" class="nav-button">İstatistikler</a>
+            <a href="kontrol-paneli.html" class="nav-button">Kontrol Paneli</a>
+        </div>
+        <div id="istanbul-saat" style="color: #000000; font-size: 28px; font-weight: 700; margin-right: 16px; min-width: 80px; text-align: right;"></div>
+        <div class="logo-section">
+            <a href="ayarlar.html" class="nav-button">Ayarlar</a>
+            <div class="logo-text">Futbol Yayın Kiti</div>
+            <img src="images/trendyol_super_lig_logo.png" alt="Trendyol Süper Lig" class="logo-image">
+        </div>
+    </div>
+    <div class="main-content">
+        <h1>Futbol Yayın Kitine Hoş Geldiniz!</h1>
+        <div style="font-size: 18px; color: #ffffff; margin-top: 18px; font-weight: 400; text-align: center;">Canlı yayın sayfasını yayın programınıza ekleyiniz. Ayarlar sayfasından maç bilgilerini giriniz. Daha sonra kontrol paneli sayfasından tüm işlemleri gerçekleştirebilirsiniz.</div>
+    </div>
+    <div style="position: fixed; bottom: 0; left: 0; right: 0; background-color: rgba(0, 0, 0, 0.8); padding: 10px; text-align: center;">
+        <p style="font-size: 14px; margin: 5px 0;">Alper Ege Öztürk</p>
+        <p style="font-size: 10px; margin: 5px 0;">ver. 1.0.0</p>
+    </div>
+    <script>
+    function updateIstanbulDateTime() {
+        const now = new Date();
+        // İstanbul için UTC+3
+        const istanbul = new Date(now.toLocaleString('en-US', { timeZone: 'Europe/Istanbul' }));
+        const gunler = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+        const aylar = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+        const gun = gunler[istanbul.getDay()];
+        const tarih = istanbul.getDate() + ' ' + aylar[istanbul.getMonth()] + ' ' + istanbul.getFullYear();
+        document.getElementById('istanbul-tarih').textContent = tarih + ', ' + gun;
+        const saat = istanbul.getHours().toString().padStart(2, '0') + ':' + istanbul.getMinutes().toString().padStart(2, '0') + ':' + istanbul.getSeconds().toString().padStart(2, '0');
+        document.getElementById('istanbul-saat').textContent = saat;
+    }
+    setInterval(updateIstanbulDateTime, 1000);
+    updateIstanbulDateTime();
+    </script>
+</body>
+</html>
